@@ -1,23 +1,27 @@
-# NO TE QUITES LA VIDA
+# Aurora Alma
 
-**Crea una nueva que sí quieras vivir.** / *Don't take your life, build a new one you actually want to live.*
+**Siempre hay un nuevo amanecer.** / *There is always a new dawn.*
 
-Web gratuita de apoyo emocional, información de salud mental y hábitos saludables, en español e inglés.
+Web gratuita de bienestar emocional en español e inglés, con **Aurora**, una asistente automática que acompaña en todas las secciones y también por Telegram.
 
 - Web: https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/
 - Propietario: Community16 LLC (Albuquerque, Nuevo México, EE. UU.)
 - Contacto: community16jalda@gmail.com
 
-## Qué hay dentro
+## Motores automáticos
 
-| Carpeta / archivo | Para qué sirve |
-|---|---|
-| `index.html` | La web completa |
-| `data/` | Contenidos: teléfonos de ayuda, temas, hábitos, libros, historias, píldoras |
-| `scripts/mind_hub_engine.py` | Motor diario: revisa la web, elige la píldora, prepara redes y el panel |
-| `scripts/telegram_notifier.py` | Envía la píldora diaria a Telegram |
-| `.github/workflows/mind_update.yml` | Ejecuta los motores cada día automáticamente |
+| Motor | Cuándo | Qué hace |
+|---|---|---|
+| Mantenimiento (`scripts/maintenance_engine.py`) | Cada día, dos veces | Busca errores y los corrige solo, recuperando la última versión buena |
+| Mejora diaria (`scripts/improvement_engine.py`) | Cada día | Añade mantras y consejos nuevos (con Gemini) y elige el tema destacado |
+| Contenido, redes y Google (`scripts/mind_hub_engine.py`) | Cada día | Píldora y mantra del día, publicación para redes, mapa del sitio y panel |
+| Aurora en Telegram (`scripts/telegram_bot.py`) | Cada 10 minutos y cada mañana | Contesta a cada persona y la saluda por su nombre cada día |
+
+## Claves (Settings → Secrets and variables → Actions)
+
+- `TELEGRAM_BOT_TOKEN`: el token del bot de Aurora (se crea con @BotFather).
+- `GEMINI_API_KEY`: clave gratuita de Google AI Studio para la mejora diaria.
 
 ## Aviso
 
-Esta web no sustituye a un profesional sanitario. Si estás en peligro, llama al número de emergencias de tu país.
+Aurora es una asistente automática. No es una persona ni un profesional sanitario. Si estás en peligro, llama al número de emergencias de tu país.

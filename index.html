@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NO TE QUITES LA VIDA · Crea una nueva que sí quieras vivir</title>
-<meta name="description" content="Apoyo emocional gratuito, herramientas para la ansiedad y el estrés, información de psicología y psiquiatría y teléfonos de ayuda 24 h en España, México, Argentina, EE. UU. y más.">
+<title>Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h</title>
+<meta name="description" content="Apoyo emocional gratuito, herramientas para la ansiedad y el estrés, información de salud mental, mantras y teléfonos de ayuda 24 h en España, México, Argentina, EE. UU. y más.">
 <meta name="theme-color" content="#0b111c">
 <link rel="canonical" href="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NO TE QUITES LA VIDA · Crea una nueva que sí quieras vivir">
-<meta property="og:description" content="Apoyo, herramientas y teléfonos de ayuda gratis 24 h.">
+<meta property="og:title" content="Aurora Alma · Siempre hay un nuevo amanecer">
+<meta property="og:description" content="Habla con Aurora, tu asistente de bienestar. Herramientas, mantras y teléfonos de ayuda gratis 24 h.">
 <meta property="og:url" content="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/">
 <meta property="og:image" content="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/assets/social-card.svg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","name":"NO TE QUITES LA VIDA","url":"https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/","logo":"https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/assets/logo.svg","email":"community16jalda@gmail.com","parentOrganization":{"@type":"Organization","name":"Community16 LLC"}},
- {"@type":"WebSite","name":"NO TE QUITES LA VIDA","url":"https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/","inLanguage":["es","en"]}
+ {"@type":"Organization","name":"Aurora Alma","url":"https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/","logo":"https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/assets/logo.svg","email":"community16jalda@gmail.com","parentOrganization":{"@type":"Organization","name":"Community16 LLC"}},
+ {"@type":"WebSite","name":"Aurora Alma","alternateName":"Aurora Alma · Bienestar emocional","url":"https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/","inLanguage":["es","en"]}
 ]}
 </script>
 <!-- Cloudflare Web Analytics (sin cookies): pega aquí tu token cuando lo tengas
@@ -93,7 +93,6 @@ h3{font-size:1.12rem;margin-bottom:6px}
 .stat span{color:var(--muted);font-size:.9rem}
 /* asistente */
 .chat{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}
-.chatbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;height:min(70vh,640px)}
 .msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
 .m{max-width:80%;padding:12px 16px;border-radius:16px;white-space:pre-line}
 .m.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start}
@@ -127,6 +126,20 @@ textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px 
 .admin{border-color:var(--gold)}
 .lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
 .line a.tel{font-size:1.5rem;font-weight:900;color:var(--gold);text-decoration:none;display:block;margin:4px 0}
+/* Aurora flotante */
+.fab{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:40;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#7cf0d2,#9ab8ff);color:#071024;border:none;border-radius:99px;padding:8px 18px 8px 8px;font-weight:800;box-shadow:0 10px 40px #7cf0d244}
+.fab img{width:40px;height:40px;border-radius:12px}
+.drawer{position:fixed;right:clamp(0px,2vw,28px);bottom:clamp(0px,2vw,28px);z-index:45;width:min(460px,100vw);height:min(720px,100vh);background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 30px 80px #000c;overflow:hidden}
+.drawer.on{display:flex}
+.dhead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#1b2550,#101a2a)}
+.dhead img{width:40px;height:40px}
+.dhead div{flex:1}.dhead small{display:block;color:var(--muted);font-size:.8rem}
+.dhead button{background:#ffffff12;border:1px solid #ffffff22;color:var(--text);border-radius:10px;width:38px;height:38px}
+.dquick{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--line)}
+.dquick button{background:var(--card);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:6px 12px;white-space:nowrap;font-size:.88rem}
+.talk{margin-top:12px;background:none;border:1px solid #7cf0d255;color:var(--green);border-radius:10px;padding:8px 12px;font-weight:700}
+.mantra{font-size:1.35rem;font-style:italic;color:#e9e3ff;margin:14px 0}
+@media (max-width:600px){.drawer{border-radius:0;right:0;bottom:0;height:100vh}.fab span{display:none}.fab{padding:8px}}
 /* modal */
 .modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
@@ -157,7 +170,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 
 <header><div class="wrap">
   <a class="brand" href="#" onclick="go('inicio');return false"><img src="assets/logo.svg" alt="">
-    <span>NO TE QUITES LA VIDA<small data-i18n="brandsub">Apoyo emocional y bienestar</small></span></a>
+    <span>AURORA ALMA<small data-i18n="brandsub">Bienestar emocional · siempre hay un nuevo amanecer</small></span></a>
   <nav id="nav"></nav>
   <div class="lang"><button id="l-es" onclick="setLang('es')">ES</button><button id="l-en" onclick="setLang('en')">EN</button></div>
 </div></header>
@@ -168,35 +181,36 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 <section id="inicio">
   <div class="hero">
     <div>
-      <div class="tag" data-i18n="tag">ESPACIO GRATUITO DE APOYO · 24 H</div>
-      <h1 data-i18n-html="manifest">NO TE QUITES LA VIDA,<br><span>CREA UNA NUEVA QUE SÍ QUIERAS VIVIR</span> DESDE AQUÍ.</h1>
+      <div class="tag" data-i18n="tag">AURORA ALMA · APOYO EMOCIONAL GRATUITO 24 H</div>
+      <h1 data-i18n-html="manifest">SIEMPRE HAY UN NUEVO AMANECER.<br><span>CREA UNA VIDA QUE SÍ QUIERAS VIVIR</span>, DESDE AQUÍ.</h1>
       <p class="lead" style="margin-top:18px" data-i18n="herotext">Lo que sientes hoy no es para siempre. Aquí tienes con quién hablar, herramientas para calmarte ahora mismo e información clara para empezar a cambiar tu vida paso a paso.</p>
       <div class="row">
-        <button class="btn main" onclick="go('asistente')" data-i18n="cta1">💬 Hablar ahora</button>
+        <button class="btn main" onclick="openAurora()" data-i18n="cta1">💬 Hablar con Aurora</button>
         <button class="btn warm" onclick="openLines()" data-i18n="cta2">☎️ Teléfonos de ayuda</button>
         <button class="btn ghost" onclick="go('herramientas')" data-i18n="cta3">🌬️ Calmarme en 2 minutos</button>
       </div>
-      <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p></div>
+      <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p><small style="display:block;margin-top:12px" data-i18n="mantratitle">MANTRA DE HOY</small><p class="mantra" id="mantraToday" style="margin:6px 0 0">…</p></div>
     </div>
     <div class="sunbox"><img src="assets/logo.svg" alt="Logo"></div>
   </div>
   <div class="stats">
     <div class="stat"><b id="s-lines">7</b><span data-i18n="st1">países con teléfono de ayuda</span></div>
-    <div class="stat"><b id="s-topics">7</b><span data-i18n="st2">temas de psicología y psiquiatría</span></div>
+    <div class="stat"><b id="s-topics">7</b><span data-i18n="st2">temas de salud mental</span></div>
     <div class="stat"><b id="s-prot">6</b><span data-i18n="st3">guías de hábitos naturales</span></div>
-    <div class="stat"><b>24/7</b><span data-i18n="st4">asistente y herramientas gratis</span></div>
+    <div class="stat"><b>24/7</b><span data-i18n="st4">Aurora te acompaña gratis</span></div>
   </div>
   <div class="grid" id="home-cards"></div>
 </section>
 
 <!-- ASISTENTE -->
 <section id="asistente">
-  <h2 data-i18n="n_asistente">Asistente</h2>
-  <p class="lead" data-i18n="chatlead">Escribe cómo te sientes. El asistente es automático: te escucha, te propone herramientas y, si estás en peligro, te muestra al momento a quién llamar. No es una persona ni un profesional sanitario.</p>
-  <div class="chat">
-    <div class="chatbox">
-      <div class="msgs" id="msgs"></div>
-      <form class="chatin" onsubmit="send(event)"><input id="chatin" autocomplete="off" data-i18n-ph="chatph" placeholder="Escribe aquí cómo te sientes…"><button class="btn main" data-i18n="sendbtn">Enviar</button></form>
+  <div class="hero" style="min-height:auto">
+    <div>
+      <div class="tag" data-i18n="auroratag">TU ASISTENTE DE BIENESTAR</div>
+      <h2 style="font-size:clamp(2rem,4.5vw,3.4rem)" data-i18n="auroratitle">Hola, soy Aurora 🌅</h2>
+      <p class="lead" data-i18n="chatlead">Estoy aquí para escucharte, sin juzgarte, a cualquier hora. Te propongo herramientas, mantras y hábitos sanos y, si estás en peligro, te enseño al momento a quién llamar. Soy una asistente automática: no soy una persona ni un profesional sanitario.</p>
+      <div class="row"><button class="btn main" onclick="openAurora()" data-i18n="talknow">💬 Empezar a hablar</button><button class="btn ghost" onclick="go('planes')" data-i18n="tgme">✈️ Aurora en mi Telegram</button></div>
+      <p class="src" data-i18n="privacy1">Lo que escribes se queda en tu dispositivo. No se envía a ningún sitio.</p>
     </div>
     <div class="card">
       <h3 data-i18n="quick">Accesos rápidos</h3>
@@ -205,9 +219,9 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
         <button class="btn ghost" onclick="say('triste')" data-i18n="q2">😔 Me siento triste</button>
         <button class="btn ghost" onclick="say('dormir')" data-i18n="q3">🌙 No puedo dormir</button>
         <button class="btn ghost" onclick="say('solo')" data-i18n="q4">🫂 Me siento solo</button>
-        <button class="btn warm" onclick="crisis()" data-i18n="q5">🆘 Estoy en peligro</button>
+        <button class="btn ghost" onclick="say('mantra')" data-i18n="q6">🧘 Dame un mantra</button>
+        <button class="btn warm" onclick="openAurora();crisis()" data-i18n="q5">🆘 Estoy en peligro</button>
       </div>
-      <p class="src" data-i18n="privacy1">Lo que escribes se queda en tu dispositivo. No se envía a ningún sitio.</p>
     </div>
   </div>
 </section>
@@ -217,6 +231,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
   <h2 data-i18n="n_herramientas">Herramientas</h2>
   <p class="lead" data-i18n="toolslead">Técnicas sencillas para calmar el cuerpo y ordenar la mente en este momento.</p>
   <div class="grid">
+    <div class="card"><h3 data-i18n="t0">🧘 Mantra del momento</h3><p class="mantra" id="mantraBox">…</p><div class="row"><button class="btn ghost" onclick="newMantra()" data-i18n="another">Otro mantra</button><button class="btn ghost" onclick="say('mantra')" data-i18n="withaurora">Repetirlo con Aurora</button></div><p class="src" data-i18n="mantrahow">Léelo despacio tres veces mientras respiras.</p></div>
     <div class="card"><h3 data-i18n="t1">🌬️ Respiración guiada</h3>
       <div class="breath"><div class="circle" id="circle" data-i18n="ready">Listo</div>
       <button class="btn main" id="bbtn" onclick="breathe()" data-i18n="start">Empezar</button></div></div>
@@ -238,7 +253,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 
 <!-- APRENDE -->
 <section id="aprende">
-  <h2 data-i18n="n_aprende">Psicología y psiquiatría</h2>
+  <h2 data-i18n="n_aprende">Salud mental</h2>
   <p class="lead" data-i18n="learnlead">Información clara y basada en fuentes oficiales (OMS, NHS, NIMH, ministerios de salud). Sirve para entender, no para diagnosticarte.</p>
   <div class="grid" id="learn"></div>
 </section>
@@ -265,7 +280,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
   <div class="grid" id="stories"></div>
   <div class="card" style="margin-top:20px"><h3 data-i18n="sharetitle">¿Quieres compartir tu historia?</h3>
     <p data-i18n="sharetext">Tu experiencia puede ser lo que otra persona necesita leer hoy. Puedes firmar con tu nombre o de forma anónima.</p>
-    <div class="row"><a class="btn main" href="mailto:community16jalda@gmail.com?subject=Mi%20historia%20-%20NO%20TE%20QUITES%20LA%20VIDA" data-i18n="sharebtn">✉️ Enviar mi historia</a></div></div>
+    <div class="row"><a class="btn main" href="mailto:community16jalda@gmail.com?subject=Mi%20historia%20-%20Aurora%20Alma" data-i18n="sharebtn">✉️ Enviar mi historia</a></div></div>
 </section>
 
 <!-- PLANES -->
@@ -278,10 +293,10 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
       <div class="row"><button class="btn ghost" onclick="go('miespacio')" data-i18n="p1btn">Crear mi espacio</button></div></div>
     <div class="card plan best"><span class="badge" data-i18n="soon">PRÓXIMAMENTE</span><h3>Premium</h3><div class="price">5 € <small data-i18n="month">/ mes</small></div>
       <ul><li data-i18n="p2a">Píldora diaria por Telegram y correo</li><li data-i18n="p2b">Programas guiados de 30 días (sueño, ansiedad, hábitos)</li><li data-i18n="p2c">Recordatorios personalizados</li><li data-i18n="p2d">Contenido extra y novedades antes que nadie</li></ul>
-      <div class="row"><a class="btn warm" href="mailto:community16jalda@gmail.com?subject=Quiero%20Premium%20-%20NO%20TE%20QUITES%20LA%20VIDA" data-i18n="p2btn">Avísame cuando abra</a></div></div>
-    <div class="card plan"><h3 data-i18n="p3">Telegram gratis</h3><div class="price">0 €</div>
-      <ul><li data-i18n="p3a">Canal con una píldora de fortaleza al día</li><li data-i18n="p3b">Retos mentales y hábitos sencillos</li><li data-i18n="p3c">Sin poder escribir: un espacio tranquilo</li></ul>
-      <div class="row"><button class="btn ghost" id="tgbtn" onclick="tg()" data-i18n="p3btn">Unirme al canal</button></div></div>
+      <div class="row"><a class="btn warm" href="mailto:community16jalda@gmail.com?subject=Quiero%20Premium%20-%20Aurora%20Alma" data-i18n="p2btn">Avísame cuando abra</a></div></div>
+    <div class="card plan"><h3 data-i18n="p3">Aurora en tu Telegram</h3><div class="price">0 €</div>
+      <ul><li data-i18n="p3a">Aurora te saluda cada mañana por tu nombre</li><li data-i18n="p3b">Mensaje de ánimo, mantra y consejo de vida sana cada día</li><li data-i18n="p3c">Puedes escribirle cuando quieras y te contesta</li><li data-i18n="p3d">Teléfonos de ayuda con /ayuda</li></ul>
+      <div class="row"><button class="btn ghost" id="tgbtn" onclick="tg()" data-i18n="p3btn">Hablar con Aurora en Telegram</button></div></div>
   </div>
 </section>
 
@@ -306,8 +321,17 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 
 </main>
 
+<button id="auroraFab" class="fab" onclick="openAurora()" aria-label="Aurora"><img src="assets/logo.svg" alt=""><span data-i18n="fab">Habla con Aurora</span></button>
+<div id="auroraDrawer" class="drawer" aria-hidden="true">
+  <div class="dhead"><img src="assets/logo.svg" alt=""><div><b>Aurora</b><small data-i18n="dsub">Tu asistente de bienestar · responde al momento</small></div>
+    <button class="dsos" onclick="openLines()">☎️</button><button class="dx" onclick="closeAurora()" aria-label="Cerrar">✕</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="dquick"><button onclick="say('ansiedad')" data-i18n="dq1">Ansiedad</button><button onclick="say('triste')" data-i18n="dq2">Tristeza</button><button onclick="say('dormir')" data-i18n="dq3">Sueño</button><button onclick="say('mantra')" data-i18n="dq4">Mantra</button><button onclick="crisis()" data-i18n="dq5">🆘 Ayuda</button></div>
+  <form class="chatin" onsubmit="send(event)"><input id="chatin" autocomplete="off" data-i18n-ph="chatph" placeholder="Escribe aquí cómo te sientes…"><button class="btn main" data-i18n="sendbtn">Enviar</button></form>
+</div>
+
 <footer><div class="wrap">
-  <div><div class="brand"><img src="assets/logo.svg" alt=""><span>NO TE QUITES LA VIDA</span></div>
+  <div><div class="brand"><img src="assets/logo.svg" alt=""><span>AURORA ALMA</span></div>
     <p style="margin-top:10px" data-i18n="foot1">Espacio de apoyo e información. No sustituye a un profesional sanitario. Si estás en peligro, llama al número de emergencias de tu país.</p>
     <p style="margin-top:8px">© <span id="yr"></span> Community16 LLC · Albuquerque, NM, USA · <a href="mailto:community16jalda@gmail.com">community16jalda@gmail.com</a></p></div>
   <div><ul><li><button onclick="legal('aviso')" data-i18n="l1">Aviso legal</button></li><li><button onclick="legal('privacidad')" data-i18n="l2">Privacidad</button></li><li><button onclick="legal('medico')" data-i18n="l3">Descargo médico</button></li><li><button onclick="openLines()" data-i18n="l4">Teléfonos de ayuda</button></li></ul></div>
@@ -318,16 +342,16 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 
 <script>
 const ADMIN_EMAIL="community16jalda@gmail.com";
-const TELEGRAM_URL=""; // pega aquí el enlace del canal cuando exista, por ejemplo https://t.me/notequiteslavida
+const TELEGRAM_URL=""; // enlace del bot de Aurora cuando exista, por ejemplo https://t.me/AuroraAlmaBot
 const D={};
 let L=(new URLSearchParams(location.search).get("lang"))||localStorage.getItem("ntqlv_lang")||((navigator.language||"es").startsWith("es")?"es":"en");
 const SECTIONS=["inicio","asistente","herramientas","aprende","habitos","biblioteca","historias","planes","miespacio"];
 const T={
- es:{n_inicio:"Inicio",n_asistente:"Asistente",n_herramientas:"Herramientas",n_aprende:"Psicología y psiquiatría",n_habitos:"Hábitos naturales",n_biblioteca:"Biblioteca",n_historias:"Historias",n_planes:"Planes",n_miespacio:"Mi espacio",
+ es:{n_inicio:"Inicio",n_asistente:"Habla con Aurora",n_herramientas:"Herramientas",n_aprende:"Salud mental",n_habitos:"Hábitos naturales",n_biblioteca:"Biblioteca",n_historias:"Historias",n_planes:"Planes",n_miespacio:"Mi espacio",
+  fab:"Habla con Aurora",dsub:"Tu asistente de bienestar · responde al momento",dq1:"Ansiedad",dq2:"Tristeza",dq3:"Sueño",dq4:"Mantra",dq5:"🆘 Ayuda",talk:"💬 Hablar con Aurora sobre esto",b_mantra:"Aquí tienes un mantra. Léelo despacio tres veces, respirando entre cada una:",b_topic:"Hablemos de «{t}». En pocas palabras:",b_topic2:"¿Quieres contarme cómo lo vives tú?",tgsoon:"Muy pronto podrás hablar con Aurora en Telegram. Mientras, está aquí en la web siempre que la necesites.",maintT:"🔧 Mantenimiento automático",improvT:"🌱 Mejora diaria",fixedL:"Corregido hoy",noissues:"Sin errores. Todo en orden.",tgusers:"Personas con Aurora en Telegram",aiOn:"Mejora con inteligencia artificial: activa",aiOff:"Mejora básica activa (la inteligencia artificial se activa con la clave de Gemini)",totalM:"mantras",totalT:"consejos",
   noStories:"Muy pronto publicaremos las primeras historias reales que nos enviéis.",source:"Fuente",nofav:"Pulsa el ❤️ en cualquier tema, hábito o libro para guardarlo aquí.",nonote:"Aún no has guardado notas.",
   saved:"Guardado ✔",hello:"Hola, ",linesT:"Teléfonos de ayuda gratuitos",emerg:"Emergencias",close:"Cerrar",
-  tgsoon:"El canal de Telegram abrirá muy pronto. Mientras, la píldora diaria está en la portada.",
-  inhale:"Inspira…",exhale:"Suelta…",done:"Bien hecho 💚",
+    inhale:"Inspira…",exhale:"Suelta…",done:"Bien hecho 💚",
   b_hi:"Hola. Estoy aquí para escucharte, sin juzgarte. ¿Cómo te sientes ahora mismo?",
   b_crisis:"Gracias por decírmelo. Lo que sientes importa y no tienes que pasarlo solo.\nAhora mismo, por favor, habla con una persona que puede ayudarte. Es gratis y confidencial:",
   b_crisis2:"Si estás en peligro inmediato, llama a emergencias. Si puedes, aléjate de cualquier cosa con la que puedas hacerte daño y busca a alguien cerca.",
@@ -342,13 +366,13 @@ const T={
   legal_aviso:"<h2>Aviso legal</h2><p>Titular: Community16 LLC, sociedad registrada en Nuevo México (EE. UU.). Dirección: 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA. Correo: community16jalda@gmail.com.</p><p>Esta web ofrece información general y herramientas de bienestar de forma gratuita. El uso de la web implica la aceptación de estas condiciones.</p><h3>Propiedad</h3><p>Los textos y el diseño pertenecen a Community16 LLC, salvo los contenidos de terceros citados con su fuente.</p>",
   legal_privacidad:"<h2>Política de privacidad</h2><p>Lo que escribes en el asistente, en el desahogo, en tus notas o en tu perfil se guarda únicamente en tu propio dispositivo (almacenamiento del navegador). No lo recibimos ni lo vendemos.</p><p>Usamos, si está activa, una analítica de visitas sin cookies que solo cuenta visitas de forma anónima.</p><p>Si nos escribes por correo, usaremos tu dirección solo para responderte. Puedes pedir que borremos tus datos en community16jalda@gmail.com.</p>",
   legal_medico:"<h2>Descargo de responsabilidad médica</h2><p>El contenido de esta web es informativo y de apoyo. No es un diagnóstico, ni un tratamiento, ni sustituye la consulta con un médico, psicólogo o psiquiatra.</p><p>No empieces, cambies ni dejes ninguna medicación sin hablar con tu médico. Los suplementos naturales también pueden tener efectos secundarios e interacciones.</p><p>El asistente es un programa automático, no una persona ni un profesional sanitario.</p><p>Si estás en peligro, llama al número de emergencias de tu país o a una línea de ayuda.</p>"},
- en:{n_inicio:"Home",n_asistente:"Assistant",n_herramientas:"Tools",n_aprende:"Psychology & psychiatry",n_habitos:"Natural habits",n_biblioteca:"Library",n_historias:"Stories",n_planes:"Plans",n_miespacio:"My space",
-  sos:"In danger right now? Call for free:",sosmore:"See all countries",brandsub:"Emotional support & wellbeing",tag:"FREE SUPPORT SPACE · 24/7",
-  manifest:"DON'T TAKE YOUR LIFE,<br><span>BUILD A NEW ONE YOU ACTUALLY WANT TO LIVE</span> FROM HERE.",
+ en:{n_inicio:"Home",n_asistente:"Talk to Aurora",n_herramientas:"Tools",n_aprende:"Mental health",n_habitos:"Natural habits",n_biblioteca:"Library",n_historias:"Stories",n_planes:"Plans",n_miespacio:"My space",
+  sos:"In danger right now? Call for free:",sosmore:"See all countries",brandsub:"Emotional wellbeing · there is always a new dawn",tag:"AURORA ALMA · FREE EMOTIONAL SUPPORT 24/7",
+  manifest:"THERE IS ALWAYS A NEW DAWN.<br><span>BUILD A LIFE YOU ACTUALLY WANT TO LIVE</span>, FROM HERE.",
   herotext:"What you feel today is not forever. Here you'll find someone to talk to, tools to calm down right now and clear information to start changing your life step by step.",
-  cta1:"💬 Talk now",cta2:"☎️ Helplines",cta3:"🌬️ Calm down in 2 minutes",pilltitle:"TODAY'S STRENGTH PILL",
-  st1:"countries with a helpline",st2:"psychology & psychiatry topics",st3:"natural habit guides",st4:"free assistant & tools",
-  chatlead:"Write how you feel. The assistant is automatic: it listens, suggests tools and, if you are in danger, shows you right away who to call. It is not a person or a health professional.",
+  cta1:"💬 Talk to Aurora",cta2:"☎️ Helplines",cta3:"🌬️ Calm down in 2 minutes",pilltitle:"TODAY'S STRENGTH PILL",
+  st1:"countries with a helpline",st2:"mental health topics",st3:"natural habit guides",st4:"Aurora is with you for free",
+  chatlead:"I'm here to listen, without judging, any time. I suggest tools, mantras and healthy habits and, if you are in danger, I show you right away who to call. I'm an automatic assistant: not a person or a health professional.",
   chatph:"Write how you feel…",sendbtn:"Send",quick:"Quick access",q1:"😰 I feel anxious",q2:"😔 I feel sad",q3:"🌙 I can't sleep",q4:"🫂 I feel lonely",q5:"🆘 I'm in danger",
   privacy1:"What you write stays on your device. It is not sent anywhere.",
   toolslead:"Simple techniques to calm your body and settle your mind right now.",t1:"🌬️ Guided breathing",ready:"Ready",start:"Start",
@@ -363,15 +387,16 @@ const T={
   planlead:"Crisis support, helplines and the assistant are and always will be free for everyone.",
   p1:"Free",p1a:"24/7 automatic assistant",p1b:"Helplines for 7 countries",p1c:"All tools and guides",p1d:"My space with favourites and mood diary",p1btn:"Create my space",
   soon:"COMING SOON",month:"/ month",p2a:"Daily pill by Telegram and email",p2b:"Guided 30-day programmes (sleep, anxiety, habits)",p2c:"Personal reminders",p2d:"Extra content and early access",p2btn:"Notify me when it opens",
-  p3:"Free Telegram",p3a:"Channel with one strength pill a day",p3b:"Mental challenges and simple habits",p3c:"Read-only: a calm space",p3btn:"Join the channel",
+  p3:"Aurora on your Telegram",p3a:"Aurora greets you every morning by name",p3b:"Encouragement, a mantra and a healthy-living tip every day",p3c:"Write to her any time and she replies",p3btn:"Talk to Aurora on Telegram",
   mylead:"Your personal corner. Everything is saved only on this device.",profile:"👤 My profile",name:"Name or nickname",email:"Email (optional)",save:"Save",
   moodt:"📈 How are you today?",moodnote:"Your last 14 check-ins.",favs:"❤️ My favourites",notes:"📝 My notes",
   foot1:"A support and information space. It does not replace a health professional. If you are in danger, call your local emergency number.",
   l1:"Legal notice",l2:"Privacy",l3:"Medical disclaimer",l4:"Helplines",foot2:"No tracking cookies.",
+  fab:"Talk to Aurora",dsub:"Your wellbeing assistant · replies instantly",dq1:"Anxiety",dq2:"Sadness",dq3:"Sleep",dq4:"Mantra",dq5:"🆘 Help",talk:"💬 Talk to Aurora about this",b_mantra:"Here is a mantra. Read it slowly three times, breathing between each:",b_topic:"Let's talk about “{t}”. In a few words:",b_topic2:"Would you like to tell me how you experience it?",tgsoon:"Very soon you will be able to talk to Aurora on Telegram. Meanwhile, she is here on the site whenever you need her.",maintT:"🔧 Automatic maintenance",improvT:"🌱 Daily improvement",fixedL:"Fixed today",noissues:"No errors. All in order.",tgusers:"People with Aurora on Telegram",aiOn:"AI-powered improvement: active",aiOff:"Basic improvement active (AI turns on with the Gemini key)",totalM:"mantras",totalT:"tips",
+  auroratag:"YOUR WELLBEING ASSISTANT",auroratitle:"Hi, I'm Aurora 🌅",talknow:"💬 Start talking",tgme:"✈️ Aurora on my Telegram",q6:"🧘 Give me a mantra",t0:"🧘 Mantra for this moment",another:"Another mantra",withaurora:"Repeat it with Aurora",mantrahow:"Read it slowly three times while you breathe.",mantratitle:"TODAY'S MANTRA",p3d:"Helplines with /help",
   noStories:"We will soon publish the first real stories you send us.",source:"Source",nofav:"Tap ❤️ on any topic, habit or book to save it here.",nonote:"No saved notes yet.",
   saved:"Saved ✔",hello:"Hi, ",linesT:"Free helplines",emerg:"Emergency",close:"Close",
-  tgsoon:"The Telegram channel opens very soon. Meanwhile, the daily pill is on the home page.",
-  inhale:"Breathe in…",exhale:"Breathe out…",done:"Well done 💚",
+    inhale:"Breathe in…",exhale:"Breathe out…",done:"Well done 💚",
   b_hi:"Hi. I'm here to listen, without judging. How are you feeling right now?",
   b_crisis:"Thank you for telling me. What you feel matters and you don't have to go through it alone.\nRight now, please talk to a person who can help. It's free and confidential:",
   b_crisis2:"If you are in immediate danger, call emergency services. If you can, move away from anything you could hurt yourself with and find someone nearby.",
@@ -398,7 +423,7 @@ function setLang(l){L=l;store.set("lang",l);try{localStorage.setItem("ntqlv_lang
   document.getElementById("l-es").classList.toggle("on",l==="es");document.getElementById("l-en").classList.toggle("on",l==="en");
   buildNav();renderAll();}
 function buildNav(){const cur=location.hash.slice(1)||"inicio";document.getElementById("nav").innerHTML=SECTIONS.map(s=>`<button class="${s===cur?"on":""}" onclick="go('${s}')">${t("n_"+s)}</button>`).join("")}
-function go(s){if(!SECTIONS.includes(s))s="inicio";SECTIONS.forEach(x=>document.getElementById(x).classList.toggle("on",x===s));history.replaceState(null,"","#"+s+(L==="en"?"":""));buildNav();window.scrollTo(0,0);if(s==="miespacio")renderMine();if(s==="asistente"&&!document.getElementById("msgs").children.length)bot(t("b_hi"),[["o_tools",()=>go("herramientas")],["o_lines",openLines]]);}
+function go(s){if(!SECTIONS.includes(s))s="inicio";SECTIONS.forEach(x=>document.getElementById(x).classList.toggle("on",x===s));history.replaceState(null,"","#"+s+(L==="en"?"":""));buildNav();window.scrollTo(0,0);if(s==="miespacio")renderMine();}
 
 async function load(n){try{const r=await fetch("data/"+n+".json?v="+Date.now());return await r.json()}catch(e){return null}}
 function favKey(type,id){return type+":"+id}
@@ -410,10 +435,12 @@ function renderAll(){
   const lines=D.crisis_lines?.lines||[],topics=D.learn?.topics||[],prots=D.natural_protocols?.protocols||[],books=D.books_library?.books||[],stories=D.success_stories?.stories||[];
   document.getElementById("s-lines").textContent=lines.length||7;document.getElementById("s-topics").textContent=topics.length||7;document.getElementById("s-prot").textContent=prots.length||6;
   const p=D.today?.pill||(D.daily_pills?.pills||[])[new Date().getDate()%14];if(p)document.getElementById("pill").textContent=p[L];
+  const mt=D.today?.mantra||(D.mantras?.mantras||[])[0];if(mt)document.getElementById("mantraToday").textContent="«"+mt[L]+"»";
+  if(document.getElementById("mantraBox").textContent==="…")newMantra();
   document.getElementById("home-cards").innerHTML=[["💬","n_asistente","asistente"],["🌬️","n_herramientas","herramientas"],["🩺","n_aprende","aprende"],["☀️","n_habitos","habitos"],["📚","n_biblioteca","biblioteca"],["🌱","n_historias","historias"]].map(([i,k,s])=>`<div class="card" style="cursor:pointer" onclick="go('${s}')"><div class="ic">${i}</div><h3>${t(k)}</h3></div>`).join("");
-  document.getElementById("learn").innerHTML=topics.map(x=>`<div class="card">${favBtn(favKey("learn",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><p>${esc(x["summary_"+L])}</p><ul>${x["help_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><a class="src" href="${x.source}" target="_blank" rel="noopener">${t("source")} ↗</a></div>`).join("");
+  document.getElementById("learn").innerHTML=topics.map(x=>`<div class="card">${favBtn(favKey("learn",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><p>${esc(x["summary_"+L])}</p><ul>${x["help_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><a class="src" href="${x.source}" target="_blank" rel="noopener">${t("source")} ↗</a><br><button class="talk" onclick="talkTopic('learn','${x.id}')">${t("talk")}</button></div>`).join("");
   document.getElementById("protwarn").textContent=D.natural_protocols?.["warning_"+L]||"";
-  document.getElementById("prot").innerHTML=prots.map(x=>`<div class="card">${favBtn(favKey("prot",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><ul>${x["steps_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>`).join("");
+  document.getElementById("prot").innerHTML=prots.map(x=>`<div class="card">${favBtn(favKey("prot",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><ul>${x["steps_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="talk" onclick="talkTopic('prot','${x.id}')">${t("talk")}</button></div>`).join("");
   document.getElementById("books").innerHTML=books.map((b,i)=>`<div class="card">${favBtn(favKey("book",i))}<div class="ic">📖</div><h3>${esc(L==="es"?b.title:b.title_en)}</h3><p>${esc(b.author)}</p><p class="src">${esc(b["topic_"+L])}</p>${b.link?`<div class="row"><a class="btn ghost" href="${b.link}" target="_blank" rel="noopener">⬇️ ${L==="es"?"Descargar gratis":"Free download"}</a></div>`:""}</div>`).join("");
   document.getElementById("stories").innerHTML=stories.length?stories.map(s=>`<div class="card"><div class="ic">🌱</div><h3>${esc(s.name)}</h3><p>${esc(s["text_"+L]||s.text_es)}</p></div>`).join(""):`<p class="empty">${t("noStories")}</p>`;
   if(document.getElementById("miespacio").classList.contains("on"))renderMine();
@@ -426,17 +453,28 @@ function closeM(){document.getElementById("modal").classList.remove("on")}
 
 /* Asistente */
 const CRISIS=/(suicid|matarme|me quiero morir|quiero morir|quitarme la vida|no quiero vivir|acabar con todo|acabar con mi vida|hacerme da[ñn]o|cortarme|no aguanto m[aá]s|desaparecer para siempre|kill myself|end my life|want to die|suicide|hurt myself|self.?harm|don'?t want to live|no reason to live)/i;
-const RULES=[[/(ansi|nervios|p[aá]nico|agobi|anxi|panic|nervous|stress|estr[eé]s)/i,"b_anx",[["o_breath",()=>{go("herramientas");breathe()}],["o_learn",()=>go("aprende")]]],
- [/(trist|deprim|vac[ií]o|llorar|sin ganas|sad|depress|empty|cry|hopeless)/i,"b_sad",[["o_tools",()=>go("herramientas")],["o_learn",()=>go("aprende")],["o_lines",openLines]]],
- [/(dormir|insomn|sue[ñn]o|sleep|insomnia|awake)/i,"b_sleep",[["o_learn",()=>go("habitos")]]],
+const G=s=>()=>{closeAurora();go(s)};
+const RULES=[[/(mantra)/i,"b_mantra",[]],[/(ansi|nervios|p[aá]nico|agobi|anxi|panic|nervous|stress|estr[eé]s)/i,"b_anx",[["o_breath",()=>{closeAurora();go("herramientas");breathe()}],["o_learn",G("aprende")]]],
+ [/(trist|deprim|vac[ií]o|llorar|sin ganas|sad|depress|empty|cry|hopeless)/i,"b_sad",[["o_tools",G("herramientas")],["o_learn",G("aprende")],["o_lines",openLines]]],
+ [/(dormir|insomn|sue[ñn]o|sleep|insomnia|awake)/i,"b_sleep",[["o_learn",G("habitos")]]],
  [/(solo|sola|soledad|nadie|alone|lonely|nobody)/i,"b_alone",[["o_lines",openLines],["o_more",()=>document.getElementById("chatin").focus()]]],
  [/(gracias|mejor|thank|better)/i,"b_thanks",[]]];
 function bot(text,opts,alert){const m=document.createElement("div");m.className="m bot"+(alert?" alert":"");m.textContent=text;if(opts&&opts.length){const o=document.createElement("div");o.className="opts";opts.forEach(([k,fn])=>{const b=document.createElement("button");b.textContent=t(k);b.onclick=fn;o.appendChild(b)});m.appendChild(o)}const box=document.getElementById("msgs");box.appendChild(m);box.scrollTop=box.scrollHeight}
 function me(text){const m=document.createElement("div");m.className="m me";m.textContent=text;const box=document.getElementById("msgs");box.appendChild(m);box.scrollTop=box.scrollHeight}
 function crisis(){const ls=D.crisis_lines?.lines||[];bot(t("b_crisis")+"\n\n"+ls.map(x=>`${x.flag} ${L==="es"?x.country:x.country_en}: ${x.phone}`).join("\n"),[["o_lines",openLines]],true);bot(t("b_crisis2"),[],true)}
-function reply(txt){if(CRISIS.test(txt))return crisis();for(const[re,k,o]of RULES)if(re.test(txt))return bot(t(k),o);bot(t("b_def"),[["o_tools",()=>go("herramientas")],["o_lines",openLines],["o_more",()=>document.getElementById("chatin").focus()]])}
+function reply(txt){if(CRISIS.test(txt))return crisis();for(const[re,k,o]of RULES)if(re.test(txt))return bot(k==="b_mantra"?t(k)+"\n\n«"+pickMantra()+"»":t(k),o);bot(t("b_def"),[["o_tools",G("herramientas")],["o_lines",openLines],["o_more",()=>document.getElementById("chatin").focus()]])}
 function send(e){e.preventDefault();const i=document.getElementById("chatin"),v=i.value.trim();if(!v)return;me(v);i.value="";setTimeout(()=>reply(v),350)}
-function say(k){go("asistente");const map={ansiedad:t("q1"),triste:t("q2"),dormir:t("q3"),solo:t("q4")};const txt=map[k].replace(/^\S+\s/,"");me(txt);setTimeout(()=>reply(txt),300)}
+function openAurora(){const d=document.getElementById("auroraDrawer");d.classList.add("on");d.setAttribute("aria-hidden","false");document.getElementById("auroraFab").style.display="none";
+  if(!document.getElementById("msgs").children.length){const pr=store.get("profile",{});bot((pr.name?(L==="es"?"Hola, "+pr.name+". ":"Hi, "+pr.name+". "):"")+t("b_hi"),[["o_tools",()=>{closeAurora();go("herramientas")}],["o_lines",openLines]])}
+  setTimeout(()=>document.getElementById("chatin").focus(),50)}
+function closeAurora(){const d=document.getElementById("auroraDrawer");d.classList.remove("on");d.setAttribute("aria-hidden","true");document.getElementById("auroraFab").style.display=""}
+function pickMantra(){const m=D.mantras?.mantras||[];return m.length?m[Math.floor(Math.random()*m.length)][L]:""}
+function newMantra(){const b=document.getElementById("mantraBox");const m=pickMantra();if(m)b.textContent="«"+m+"»"}
+function say(k){openAurora();if(k==="mantra"){me(t("dq4"));setTimeout(()=>bot(t("b_mantra")+"\n\n«"+pickMantra()+"»",[["o_breath",()=>{closeAurora();go("herramientas");breathe()}],["dq4",()=>say("mantra")]]),300);return}
+  const map={ansiedad:t("q1"),triste:t("q2"),dormir:t("q3"),solo:t("q4")};const txt=map[k].replace(/^\S+\s/,"");me(txt);setTimeout(()=>reply(txt),300)}
+function talkTopic(type,id){const list=type==="learn"?(D.learn?.topics||[]):(D.natural_protocols?.protocols||[]);const x=list.find(z=>z.id===id);if(!x)return;openAurora();
+  const title=x["title_"+L];me(title);const pts=(x["help_"+L]||x["steps_"+L]||[]).map(h=>"• "+h).join("\n");
+  setTimeout(()=>bot(t("b_topic").replace("{t}",title)+"\n"+(x["summary_"+L]?x["summary_"+L]+"\n\n":"")+pts+"\n\n"+t("b_topic2"),[["o_more",()=>document.getElementById("chatin").focus()],["o_lines",openLines]]),350)}
 
 /* Respiración */
 let breathing=false;
@@ -464,24 +502,29 @@ function renderMine(){
   renderAdmin(p.email===ADMIN_EMAIL);
 }
 async function renderAdmin(isAdmin){const box=document.getElementById("adminbox");if(!isAdmin){box.innerHTML="";return}
-  const s=await load("status")||{};const so=await load("social_today")||{};
-  const eng=(s.engines||[]).map(e=>`<div class="eng"><span><span class="dot ${e.state}"></span><b>${esc(e["name_"+L])}</b><br><small class="src">${esc(e["role_"+L])}</small></span><span>${e.state}</span></div>`).join("")||`<p class="empty">—</p>`;
-  const c=s.counts||{};const h=(s.history||[]).slice(-14).map(x=>`<div style="height:${x.ok?100:40}%;${x.ok?"":"background:var(--orange)"}" title="${x.date}"></div>`).join("");
+  const [s,so,mt,im,tgs]=await Promise.all(["status","social_today","maintenance_log","improvements","telegram_stats"].map(load));
+  const S=s||{},SO=so||{},MT=mt||{},IM=im||{},TG=tgs||{};
+  const eng=(S.engines||[]).map(e=>`<div class="eng"><span><span class="dot ${e.state==="ok"?"ok":e.state==="aviso"?"aviso":"pendiente"}"></span><b>${esc(e["name_"+L])}</b><br><small class="src">${esc(e["role_"+L])}</small></span><span>${esc(e.state)}</span></div>`).join("")||`<p class="empty">—</p>`;
+  const tot=IM.totals||{};const h=(S.history||[]).slice(-14).map(x=>`<div style="height:${x.ok?100:40}%;${x.ok?"":"background:var(--orange)"}" title="${x.date}"></div>`).join("");
+  const fixed=(MT.fixed||[]).map(x=>`<li>✅ ${esc(x)}</li>`).join(""),warns=(MT.warnings||[]).map(x=>`<li>⚠️ ${esc(x)}</li>`).join("");
+  const imp=(IM.history||[]).slice(-7).reverse().map(x=>`<li><b>${x.date}</b> · ${esc((x.changes||[]).join(", ")||"—")}</li>`).join("");
   box.innerHTML=`<div class="grid"><div class="card admin" style="grid-column:1/-1"><h2>${t("adminT")}</h2><p class="lead">${t("adminSub")}</p>
-   <div class="stats"><div class="stat"><b>${(s.engines||[]).length}</b><span>${t("engines")}</span></div><div class="stat"><b style="color:${s.ok===false?"var(--orange)":"#4ade80"}">${s.ok===false?t("warn"):t("allok")}</b><span>${t("review")}</span></div><div class="stat"><b>${(c.topics||0)+(c.protocols||0)+(c.books||0)}</b><span>${t("content")}</span></div><div class="stat"><b style="font-size:1rem">${esc(s.updated||"—")}</b><span>${t("lastrun")}</span></div></div></div>
-   <div class="card admin"><h3>⚙️ ${t("engines")}</h3>${eng}${(s.problems||[]).map(p=>`<p class="note">${esc(p)}</p>`).join("")}</div>
-   <div class="card admin"><h3>📅 ${t("hist")}</h3><div class="bars">${h}</div></div>
-   <div class="card admin"><h3>${t("socialT")}</h3><textarea id="soc" rows="8">${esc(so[L]||"")}</textarea>
+   <div class="stats"><div class="stat"><b>${(S.engines||[]).length}</b><span>${t("engines")}</span></div><div class="stat"><b style="color:${S.ok===false?"var(--orange)":"#4ade80"}">${S.ok===false?t("warn"):t("allok")}</b><span>${t("review")}</span></div><div class="stat"><b>${(tot.mantras||0)+(tot.tips||0)+(tot.topics||0)}</b><span>${t("content")}</span></div><div class="stat"><b>${TG.active_users||0}</b><span>${t("tgusers")}</span></div></div>
+   <p class="src">${t("lastrun")}: ${esc(S.updated||"—")}</p></div>
+   <div class="card admin"><h3>⚙️ ${t("engines")}</h3>${eng}</div>
+   <div class="card admin"><h3>${t("maintT")}</h3><p class="src">${esc(MT.updated||"")}</p><ul>${fixed}${warns}</ul>${!fixed&&!warns?`<p>${t("noissues")}</p>`:""}<h3 style="margin-top:14px">📅 ${t("hist")}</h3><div class="bars">${h}</div></div>
+   <div class="card admin"><h3>${t("improvT")}</h3><p class="src">${IM.ai_active?t("aiOn"):t("aiOff")}</p><p>${tot.mantras||0} ${t("totalM")} · ${tot.tips||0} ${t("totalT")}</p><ul>${imp}</ul></div>
+   <div class="card admin"><h3>${t("socialT")}</h3><textarea id="soc" rows="8">${esc(SO[L]||"")}</textarea>
     <div class="row"><button class="btn main" onclick="navigator.clipboard.writeText(document.getElementById('soc').value);this.textContent=t('copied')">${t("copy")}</button>
-    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(so.link||location.href)}&description=${encodeURIComponent((so[L]||"").slice(0,450))}">Pinterest</a>
-    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(so.link||location.href)}">Facebook</a></div></div></div>`;
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(SO.link||location.href)}&description=${encodeURIComponent((SO[L]||"").slice(0,450))}">Pinterest</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SO.link||location.href)}">Facebook</a></div></div></div>`;
 }
 function tg(){if(TELEGRAM_URL)window.open(TELEGRAM_URL,"_blank");else alert(t("tgsoon"))}
 
 (async()=>{document.getElementById("yr").textContent=new Date().getFullYear();
-  const names=["crisis_lines","learn","natural_protocols","books_library","success_stories","daily_pills","today"];
+  const names=["crisis_lines","learn","natural_protocols","books_library","success_stories","daily_pills","today","mantras"];
   const res=await Promise.all(names.map(load));names.forEach((n,i)=>D[n]=res[i]);
-  setLang(L);go(location.hash.slice(1)||"inicio");})();
+  setLang(L);go(location.hash.slice(1)||"inicio");document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAurora();closeM()}});})();
 </script>
 </body>
 </html>
