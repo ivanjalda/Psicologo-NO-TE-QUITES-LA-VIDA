@@ -21,12 +21,12 @@ DATA = os.path.join(ROOT, "data")
 REQUIRED_FILES = [
     "index.html", "assets/logo.svg", "robots.txt",
     "data/crisis_lines.json", "data/learn.json", "data/natural_protocols.json",
-    "data/books_library.json", "data/success_stories.json", "data/daily_pills.json", "data/mantras.json",
+    "data/books_library.json", "data/success_stories.json", "data/daily_pills.json", "data/mantras.json", "data/reflections.json",
 ]
 JSON_LISTS = {
     "data/crisis_lines.json": "lines", "data/learn.json": "topics", "data/natural_protocols.json": "protocols",
     "data/books_library.json": "books", "data/success_stories.json": "stories",
-    "data/daily_pills.json": "pills", "data/mantras.json": "mantras",
+    "data/daily_pills.json": "pills", "data/mantras.json": "mantras", "data/reflections.json": "reflections",
 }
 INDEX_MARKERS = ["setLang", "crisis_lines", "Aurora", "openLines", "auroraFab"]
 
