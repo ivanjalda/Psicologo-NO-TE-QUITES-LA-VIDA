@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/sitemap.xml
