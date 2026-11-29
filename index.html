@@ -129,7 +129,7 @@ textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px 
 /* Aurora flotante */
 .fab{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:40;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#7cf0d2,#9ab8ff);color:#071024;border:none;border-radius:99px;padding:8px 18px 8px 8px;font-weight:800;box-shadow:0 10px 40px #7cf0d244}
 .fab img{width:40px;height:40px;border-radius:12px}
-.drawer{position:fixed;right:clamp(0px,2vw,28px);bottom:clamp(0px,2vw,28px);z-index:45;width:min(460px,100vw);height:min(720px,100vh);background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 30px 80px #000c;overflow:hidden}
+.drawer{position:fixed;right:clamp(0px,2vw,28px);bottom:clamp(0px,2vw,28px);z-index:45;width:min(460px,100vw);height:min(720px,calc(100vh - 40px));max-height:calc(100dvh - 40px);background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 30px 80px #000c;overflow:hidden}
 .drawer.on{display:flex}
 .dhead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#1b2550,#101a2a)}
 .dhead img{width:40px;height:40px}
@@ -139,7 +139,7 @@ textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px 
 .dquick button{background:var(--card);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:6px 12px;white-space:nowrap;font-size:.88rem}
 .talk{margin-top:12px;background:none;border:1px solid #7cf0d255;color:var(--green);border-radius:10px;padding:8px 12px;font-weight:700}
 .mantra{font-size:1.35rem;font-style:italic;color:#e9e3ff;margin:14px 0}
-@media (max-width:600px){.drawer{border-radius:0;right:0;bottom:0;height:100vh}.fab span{display:none}.fab{padding:8px}}
+@media (max-width:600px){.drawer{border-radius:0;right:0;bottom:0;height:100vh;max-height:100dvh}.fab span{display:none}.fab{padding:8px}}
 /* modal */
 .modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
