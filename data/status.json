@@ -1,0 +1,62 @@
+{
+  "updated": "2026-11-29 01:21 UTC",
+  "ok": true,
+  "problems": [],
+  "counts": {
+    "lines": 7,
+    "topics": 7,
+    "protocols": 6,
+    "books": 7,
+    "stories": 0,
+    "pills": 14
+  },
+  "engines": [
+    {
+      "id": "revision",
+      "name_es": "Motor de revisión",
+      "name_en": "Review engine",
+      "role_es": "Revisa toda la web cada día",
+      "role_en": "Checks the whole site daily",
+      "state": "ok"
+    },
+    {
+      "id": "contenido",
+      "name_es": "Motor de contenido (escaparate)",
+      "name_en": "Content engine (showcase)",
+      "role_es": "Elige la píldora del día",
+      "role_en": "Picks the daily pill",
+      "state": "ok"
+    },
+    {
+      "id": "redes",
+      "name_es": "Motor de redes (distribución)",
+      "name_en": "Social engine (distribution)",
+      "role_es": "Prepara la publicación diaria",
+      "role_en": "Prepares the daily post",
+      "state": "ok"
+    },
+    {
+      "id": "telegram",
+      "name_es": "Motor de Telegram",
+      "name_en": "Telegram engine",
+      "role_es": "Envía la píldora al canal",
+      "role_en": "Sends the pill to the channel",
+      "state": "pendiente"
+    },
+    {
+      "id": "google",
+      "name_es": "Motor de Google (visibilidad)",
+      "name_en": "Google engine (visibility)",
+      "role_es": "Actualiza el mapa del sitio",
+      "role_en": "Updates the sitemap",
+      "state": "ok"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-29",
+      "ok": true,
+      "problems": 0
+    }
+  ]
+}

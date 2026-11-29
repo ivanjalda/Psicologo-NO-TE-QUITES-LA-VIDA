@@ -1,0 +1,25 @@
+{
+  "updated": "2026-11-29",
+  "warning_es": "Esto es información general, no un tratamiento. Consulta con tu médico o farmacéutico antes de tomar cualquier suplemento, sobre todo si tomas medicación, estás embarazada o tienes una enfermedad. Nunca dejes un tratamiento sin hablarlo con tu médico.",
+  "warning_en": "This is general information, not treatment. Ask your doctor or pharmacist before taking any supplement, especially if you take medication, are pregnant or have a health condition. Never stop a treatment without talking to your doctor.",
+  "protocols": [
+    {"id": "sueno", "icon": "🌙", "title_es": "Rutina de sueño", "title_en": "Sleep routine",
+     "steps_es": ["Misma hora de levantarte todos los días.", "Luz baja y sin pantallas la última hora.", "Habitación fresca, oscura y silenciosa.", "Nada de cafeína después de comer."],
+     "steps_en": ["Same wake-up time every day.", "Dim light and no screens in the last hour.", "Cool, dark, quiet bedroom.", "No caffeine after lunch."]},
+    {"id": "sol", "icon": "☀️", "title_es": "Luz del sol por la mañana", "title_en": "Morning sunlight",
+     "steps_es": ["Sal al exterior 10–20 minutos en la primera hora del día.", "Aunque esté nublado, la luz exterior es mucho más intensa que la de casa.", "Combínalo con un paseo."],
+     "steps_en": ["Go outside 10–20 minutes in the first hour of the day.", "Even cloudy daylight is far brighter than indoor light.", "Combine it with a walk."]},
+    {"id": "respiracion", "icon": "🌬️", "title_es": "Respiración para bajar el estrés", "title_en": "Breathing to lower stress",
+     "steps_es": ["Inspira por la nariz 4 segundos.", "Suelta el aire despacio 6 segundos.", "Repite 5 minutos. Úsalo con el ejercicio guiado de la web."],
+     "steps_en": ["Breathe in through the nose for 4 seconds.", "Breathe out slowly for 6 seconds.", "Repeat for 5 minutes. Use the guided exercise on this site."]},
+    {"id": "movimiento", "icon": "🚶", "title_es": "Movimiento diario", "title_en": "Daily movement",
+     "steps_es": ["Empieza con 10 minutos de caminar al día.", "Sube poco a poco hasta unos 150 minutos por semana.", "Elige algo que te guste: bailar, nadar, bici."],
+     "steps_en": ["Start with a 10-minute daily walk.", "Build up to about 150 minutes a week.", "Pick something you enjoy: dancing, swimming, cycling."]},
+    {"id": "nutricion", "icon": "🥗", "title_es": "Alimentación que cuida el ánimo", "title_en": "Food that supports mood",
+     "steps_es": ["Patrón tipo dieta mediterránea: verduras, fruta, legumbres, frutos secos, pescado y aceite de oliva.", "Menos ultraprocesados y azúcar.", "Comer a horas regulares."],
+     "steps_en": ["Mediterranean-style pattern: vegetables, fruit, legumes, nuts, fish and olive oil.", "Fewer ultra-processed foods and sugar.", "Eat at regular times."]},
+    {"id": "suplementos", "icon": "🌿", "title_es": "Suplementos: lo que debes saber", "title_en": "Supplements: what to know",
+     "steps_es": ["Magnesio: puede ayudar si tienes déficit; en dosis altas da molestias digestivas.", "Ashwagandha: algunos estudios muestran menos estrés; puede afectar al tiroides y al hígado y no se recomienda en el embarazo.", "Hipérico (hierba de San Juan): interfiere con antidepresivos, anticonceptivos y muchos otros fármacos.", "Compra en farmacia o tiendas con registro sanitario y pregunta siempre al farmacéutico."],
+     "steps_en": ["Magnesium: may help if you are deficient; high doses cause stomach upset.", "Ashwagandha: some studies show less stress; it can affect the thyroid and liver and is not advised in pregnancy.", "St John's wort: interacts with antidepressants, birth control and many other drugs.", "Buy from pharmacies or registered shops and always ask the pharmacist."]}
+  ]
+}

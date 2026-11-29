@@ -1,0 +1,12 @@
+{
+  "updated": "2026-11-29",
+  "books": [
+    {"title": "El hombre en busca de sentido", "title_en": "Man's Search for Meaning", "author": "Viktor E. Frankl", "topic_es": "Sentido de la vida", "topic_en": "Meaning in life"},
+    {"title": "Sentirse bien", "title_en": "Feeling Good", "author": "David D. Burns", "topic_es": "Terapia cognitiva para la depresión", "topic_en": "Cognitive therapy for depression"},
+    {"title": "El cerebro que se cambia a sí mismo", "title_en": "The Brain That Changes Itself", "author": "Norman Doidge", "topic_es": "Neuroplasticidad", "topic_en": "Neuroplasticity"},
+    {"title": "Por qué dormimos", "title_en": "Why We Sleep", "author": "Matthew Walker", "topic_es": "Sueño y salud", "topic_en": "Sleep and health"},
+    {"title": "Hábitos atómicos", "title_en": "Atomic Habits", "author": "James Clear", "topic_es": "Crear hábitos", "topic_en": "Building habits"},
+    {"title": "Mindfulness: guía práctica", "title_en": "Mindfulness: A Practical Guide", "author": "Mark Williams y Danny Penman", "topic_es": "Atención plena", "topic_en": "Mindfulness"},
+    {"title": "Meditaciones", "title_en": "Meditations", "author": "Marco Aurelio", "topic_es": "Filosofía práctica (descarga legal y gratuita)", "topic_en": "Practical philosophy (free legal download)", "link": "https://www.gutenberg.org/ebooks/2680"}
+  ]
+}

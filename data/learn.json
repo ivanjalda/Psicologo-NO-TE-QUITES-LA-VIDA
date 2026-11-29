@@ -1,0 +1,68 @@
+{
+  "updated": "2026-11-29",
+  "topics": [
+    {
+      "id": "depresion", "icon": "🌧️", "area": "psicologia",
+      "title_es": "Depresión", "title_en": "Depression",
+      "summary_es": "Tristeza o vacío casi todos los días durante al menos dos semanas, con pérdida de interés, cansancio, cambios de sueño o apetito y dificultad para concentrarse. Es frecuente y tiene tratamiento.",
+      "summary_en": "Sadness or emptiness most days for at least two weeks, with loss of interest, tiredness, sleep or appetite changes and poor concentration. It is common and treatable.",
+      "help_es": ["La psicoterapia (por ejemplo, terapia cognitivo-conductual o activación conductual) tiene mucha evidencia.", "En casos moderados o graves, el médico puede proponer medicación; nunca la empieces ni la dejes por tu cuenta.", "Moverte, dormir con horario fijo y hablar con alguien de confianza ayudan."],
+      "help_en": ["Psychotherapy (for example CBT or behavioural activation) has strong evidence.", "In moderate or severe cases a doctor may suggest medication; never start or stop it on your own.", "Moving, regular sleep and talking to someone you trust all help."],
+      "source": "https://www.who.int/es/news-room/fact-sheets/detail/depression"
+    },
+    {
+      "id": "ansiedad", "icon": "🌀", "area": "psicologia",
+      "title_es": "Ansiedad y ataques de pánico", "title_en": "Anxiety and panic attacks",
+      "summary_es": "Preocupación difícil de controlar, nervios, tensión, corazón acelerado o sensación de ahogo. Un ataque de pánico asusta mucho, pero suele pasar en minutos.",
+      "summary_en": "Hard-to-control worry, nervousness, tension, racing heart or feeling short of breath. A panic attack is very frightening but usually passes within minutes.",
+      "help_es": ["Respiración lenta (exhalar más largo que inhalar) calma el cuerpo.", "La terapia cognitivo-conductual es el tratamiento psicológico con más respaldo.", "Reducir cafeína y alcohol suele notarse."],
+      "help_en": ["Slow breathing (longer out-breath) calms the body.", "CBT is the best-supported psychological treatment.", "Cutting caffeine and alcohol often helps."],
+      "source": "https://www.who.int/es/news-room/fact-sheets/detail/anxiety-disorders"
+    },
+    {
+      "id": "estres", "icon": "⚡", "area": "habitos",
+      "title_es": "Estrés y cortisol", "title_en": "Stress and cortisol",
+      "summary_es": "El cortisol es la hormona que el cuerpo usa para responder al estrés. Es útil a corto plazo; el problema aparece cuando el estrés no se apaga durante semanas.",
+      "summary_en": "Cortisol is the hormone the body uses to respond to stress. It is useful short-term; problems start when stress never switches off for weeks.",
+      "help_es": ["Luz natural por la mañana y oscuridad por la noche ordenan el reloj interno.", "Ejercicio regular y pausas de respiración bajan la activación.", "Dormir 7–9 horas es la herramienta más potente."],
+      "help_en": ["Morning daylight and dark evenings reset your body clock.", "Regular exercise and breathing breaks lower arousal.", "Sleeping 7–9 hours is the most powerful tool."],
+      "source": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet"
+    },
+    {
+      "id": "insomnio", "icon": "🌙", "area": "habitos",
+      "title_es": "Insomnio", "title_en": "Insomnia",
+      "summary_es": "Dificultad para dormir o mantener el sueño varias noches por semana. Afecta mucho al ánimo y a la ansiedad.",
+      "summary_en": "Trouble falling or staying asleep several nights a week. It strongly affects mood and anxiety.",
+      "help_es": ["Levántate a la misma hora todos los días, también el fin de semana.", "Si no duermes en unos 20 minutos, levántate y haz algo tranquilo con luz baja.", "La terapia cognitivo-conductual para el insomnio es el tratamiento recomendado de primera línea."],
+      "help_en": ["Get up at the same time every day, weekends included.", "If you can't sleep after about 20 minutes, get up and do something calm in dim light.", "CBT for insomnia is the recommended first-line treatment."],
+      "source": "https://www.nhs.uk/conditions/insomnia/"
+    },
+    {
+      "id": "duelo", "icon": "🕯️", "area": "psicologia",
+      "title_es": "Duelo y pérdidas", "title_en": "Grief and loss",
+      "summary_es": "Perder a alguien, un trabajo o una relación duele. El duelo no tiene un orden fijo y cada persona lo vive a su ritmo.",
+      "summary_en": "Losing a person, a job or a relationship hurts. Grief has no fixed order and everyone goes at their own pace.",
+      "help_es": ["Hablar de la pérdida con alguien ayuda más que guardarla.", "Mantén rutinas básicas: comer, dormir, salir a la calle.", "Si tras muchos meses el dolor te impide vivir, pide ayuda profesional."],
+      "help_en": ["Talking about the loss helps more than holding it in.", "Keep basic routines: eating, sleeping, going outside.", "If after many months the pain stops you living, seek professional help."],
+      "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/"
+    },
+    {
+      "id": "psiquiatria", "icon": "🩺", "area": "psiquiatria",
+      "title_es": "¿Psicólogo o psiquiatra?", "title_en": "Psychologist or psychiatrist?",
+      "summary_es": "El psicólogo trata con terapia (conversación y técnicas). El psiquiatra es médico: diagnostica y puede recetar medicación. Muchas veces lo mejor es combinar ambos.",
+      "summary_en": "A psychologist treats with therapy (talking and techniques). A psychiatrist is a medical doctor who diagnoses and can prescribe. Often the best is a combination.",
+      "help_es": ["Tu médico de cabecera puede ser la primera puerta.", "La medicación psiquiátrica se ajusta poco a poco; los cambios siempre con el médico.", "Pedir ayuda es una decisión valiente, no una debilidad."],
+      "help_en": ["Your family doctor can be the first door.", "Psychiatric medication is adjusted gradually; changes always with your doctor.", "Asking for help is brave, not weak."],
+      "source": "https://www.nimh.nih.gov/health/topics/mental-health-medications"
+    },
+    {
+      "id": "senales", "icon": "🤝", "area": "psiquiatria",
+      "title_es": "Cómo ayudar a alguien en crisis", "title_en": "How to help someone in crisis",
+      "summary_es": "Preguntar directamente si alguien piensa en quitarse la vida no le da la idea: le abre una puerta para hablar.",
+      "summary_en": "Asking someone directly whether they are thinking about suicide does not put the idea in their head: it opens a door to talk.",
+      "help_es": ["Escucha sin juzgar y sin prisa.", "No le dejes solo si hay peligro y llama juntos a la línea de ayuda.", "Ayúdale a contactar con un profesional."],
+      "help_en": ["Listen without judging or rushing.", "Don't leave them alone if there is danger; call a helpline together.", "Help them reach a professional."],
+      "source": "https://988lifeline.org/help-someone-else/"
+    }
+  ]
+}
