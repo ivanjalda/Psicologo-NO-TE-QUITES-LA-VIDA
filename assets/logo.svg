@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NO TE QUITES LA VIDA">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16233a"/>
+      <stop offset="1" stop-color="#0b111c"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#f29a4a"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7c8"/>
+      <stop offset="1" stop-color="#22b38f"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)"/>
+  <circle cx="64" cy="82" r="30" fill="url(#sun)" opacity=".95"/>
+  <rect x="14" y="82" width="100" height="32" fill="#0b111c"/>
+  <path d="M64 96 V60" stroke="url(#leaf)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M64 70 C50 68 42 56 44 44 C56 46 64 56 64 70 Z" fill="url(#leaf)"/>
+  <path d="M64 62 C78 60 86 48 84 36 C72 38 64 48 64 62 Z" fill="url(#leaf)"/>
+  <path d="M30 96 H98" stroke="#6ee7c8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
