@@ -7,6 +7,11 @@
 <meta name="description" content="Apoyo emocional gratuito, herramientas para la ansiedad y el estrés, información de salud mental, mantras y teléfonos de ayuda 24 h en España, México, Argentina, EE. UU. y más.">
 <meta name="theme-color" content="#0b111c">
 <link rel="canonical" href="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/">
+<link rel="alternate" hreflang="es" href="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/">
+<link rel="alternate" hreflang="en" href="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.svg">
 <meta property="og:type" content="website">
@@ -420,6 +425,8 @@ function setLang(l){L=l;store.set("lang",l);try{localStorage.setItem("ntqlv_lang
   document.querySelectorAll("[data-i18n]").forEach(e=>{if(!e.dataset.es)e.dataset.es=e.textContent;e.textContent=l==="es"?e.dataset.es:(T.en[e.dataset.i18n]||e.dataset.es)});
   document.querySelectorAll("[data-i18n-html]").forEach(e=>{if(!e.dataset.es)e.dataset.es=e.innerHTML;e.innerHTML=l==="es"?e.dataset.es:(T.en[e.dataset.i18nHtml]||e.dataset.es)});
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{if(!e.dataset.es)e.dataset.es=e.placeholder;e.placeholder=l==="es"?e.dataset.es:(T.en[e.dataset.i18nPh]||e.dataset.es)});
+  const META={es:["Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h","Habla con Aurora, tu asistente de bienestar gratis 24 h. Herramientas para la ansiedad y el estrés, salud mental, mantras y teléfonos de ayuda en España, México, Argentina, EE. UU. y más."],en:["Aurora Alma · There is always a new dawn · Free emotional support 24/7","Talk to Aurora, your free 24/7 wellbeing assistant. Tools for anxiety and stress, mental health, mantras and helplines in the US, Spain, Mexico, Argentina and more."]};
+  document.title=META[l][0];const md=document.querySelector('meta[name=description]');if(md)md.content=META[l][1];const ot=document.querySelector('meta[property="og:title"]');if(ot)ot.content=META[l][0];
   document.getElementById("l-es").classList.toggle("on",l==="es");document.getElementById("l-en").classList.toggle("on",l==="en");
   buildNav();renderAll();}
 function buildNav(){const cur=location.hash.slice(1)||"inicio";document.getElementById("nav").innerHTML=SECTIONS.map(s=>`<button class="${s===cur?"on":""}" onclick="go('${s}')">${t("n_"+s)}</button>`).join("")}
@@ -447,7 +454,7 @@ function renderAll(){
 }
 
 /* Teléfonos */
-function openLines(){const ls=D.crisis_lines?.lines||[];document.getElementById("mbox").innerHTML=`<h2>☎️ ${t("linesT")}</h2><p class="lead">${esc(D.crisis_lines?.["note_"+L]||"")}</p><div class="lines">${ls.map(x=>`<div class="card line"><b>${x.flag} ${esc(L==="es"?x.country:x.country_en)}</b><a class="tel" href="tel:${x.tel}">${esc(x.phone)}</a><p>${esc(x.name)}</p><p class="src">${esc(x["hours_"+L])}</p><p class="src">${t("emerg")}: <a href="tel:${x.emergency}">${x.emergency}</a></p></div>`).join("")}</div><div class="row"><button class="btn ghost" onclick="closeM()">${t("close")}</button></div>`;document.getElementById("modal").classList.add("on")}
+function openLines(){const ls=D.crisis_lines?.lines||[];document.getElementById("mbox").innerHTML=`<h2>☎️ ${t("linesT")}</h2><p class="lead">${esc(D.crisis_lines?.["note_"+L]||"")}</p><div class="lines">${ls.map(x=>`<div class="card line"><b>${x.flag} ${esc(L==="es"?x.country:x.country_en)}</b><a class="tel" href="tel:${x.tel}">${esc(L==="es"?x.phone:(x.phone_en||x.phone))}</a><p>${esc(L==="es"?x.name:(x.name_en||x.name))}</p><p class="src">${esc(x["hours_"+L])}</p><p class="src">${t("emerg")}: <a href="tel:${x.emergency}">${x.emergency}</a></p></div>`).join("")}</div><div class="row"><button class="btn ghost" onclick="closeM()">${t("close")}</button></div>`;document.getElementById("modal").classList.add("on")}
 function legal(k){document.getElementById("mbox").innerHTML=t("legal_"+k)+`<div class="row"><button class="btn ghost" onclick="closeM()">${t("close")}</button></div>`;document.getElementById("modal").classList.add("on")}
 function closeM(){document.getElementById("modal").classList.remove("on")}
 
@@ -461,7 +468,7 @@ const RULES=[[/(mantra)/i,"b_mantra",[]],[/(ansi|nervios|p[aá]nico|agobi|anxi|p
  [/(gracias|mejor|thank|better)/i,"b_thanks",[]]];
 function bot(text,opts,alert){const m=document.createElement("div");m.className="m bot"+(alert?" alert":"");m.textContent=text;if(opts&&opts.length){const o=document.createElement("div");o.className="opts";opts.forEach(([k,fn])=>{const b=document.createElement("button");b.textContent=t(k);b.onclick=fn;o.appendChild(b)});m.appendChild(o)}const box=document.getElementById("msgs");box.appendChild(m);box.scrollTop=box.scrollHeight}
 function me(text){const m=document.createElement("div");m.className="m me";m.textContent=text;const box=document.getElementById("msgs");box.appendChild(m);box.scrollTop=box.scrollHeight}
-function crisis(){const ls=D.crisis_lines?.lines||[];bot(t("b_crisis")+"\n\n"+ls.map(x=>`${x.flag} ${L==="es"?x.country:x.country_en}: ${x.phone}`).join("\n"),[["o_lines",openLines]],true);bot(t("b_crisis2"),[],true)}
+function crisis(){const ls=D.crisis_lines?.lines||[];bot(t("b_crisis")+"\n\n"+ls.map(x=>`${x.flag} ${L==="es"?x.country:x.country_en}: ${L==="es"?x.phone:(x.phone_en||x.phone)}`).join("\n"),[["o_lines",openLines]],true);bot(t("b_crisis2"),[],true)}
 function reply(txt){if(CRISIS.test(txt))return crisis();for(const[re,k,o]of RULES)if(re.test(txt))return bot(k==="b_mantra"?t(k)+"\n\n«"+pickMantra()+"»":t(k),o);bot(t("b_def"),[["o_tools",G("herramientas")],["o_lines",openLines],["o_more",()=>document.getElementById("chatin").focus()]])}
 function send(e){e.preventDefault();const i=document.getElementById("chatin"),v=i.value.trim();if(!v)return;me(v);i.value="";setTimeout(()=>reply(v),350)}
 function openAurora(){const d=document.getElementById("auroraDrawer");d.classList.add("on");d.setAttribute("aria-hidden","false");document.getElementById("auroraFab").style.display="none";
