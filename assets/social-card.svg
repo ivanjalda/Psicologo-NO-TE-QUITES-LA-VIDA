@@ -1,19 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b111c"/>
-      <stop offset="1" stop-color="#132238"/>
+      <stop offset="0" stop-color="#0b1022"/>
+      <stop offset="1" stop-color="#1b2550"/>
+    </linearGradient>
+    <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7cf0d2"/>
+      <stop offset=".5" stop-color="#9ab8ff"/>
+      <stop offset="1" stop-color="#d7a8ff"/>
     </linearGradient>
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd27a"/>
-      <stop offset="1" stop-color="#f29a4a"/>
+      <stop offset="0" stop-color="#ffe0a3"/>
+      <stop offset="1" stop-color="#f6a35b"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="1020" cy="470" r="230" fill="url(#sun)" opacity=".18"/>
-  <text x="80" y="200" fill="#6ee7c8" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="4">NO TE QUITES LA VIDA</text>
-  <text x="80" y="300" fill="#f3f6fb" font-family="Arial, sans-serif" font-size="64" font-weight="800">Crea una nueva</text>
-  <text x="80" y="375" fill="#f3f6fb" font-family="Arial, sans-serif" font-size="64" font-weight="800">que sí quieras vivir.</text>
-  <text x="80" y="470" fill="#9fb0c8" font-family="Arial, sans-serif" font-size="30">Apoyo, herramientas y teléfonos de ayuda gratis 24 h</text>
-  <text x="80" y="540" fill="#ffd27a" font-family="Arial, sans-serif" font-size="28" font-weight="700">España 024 · México 800 911 2000 · EE. UU. 988</text>
+  <path d="M0 150 C300 60 500 220 800 110 S1150 70 1200 80" fill="none" stroke="url(#aur)" stroke-width="10" opacity=".7"/>
+  <path d="M780 630 A250 250 0 0 1 1280 630 Z" fill="url(#sun)" opacity=".35"/>
+  <text x="80" y="250" fill="url(#aur)" font-family="Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="6">AURORA ALMA</text>
+  <text x="80" y="340" fill="#f3f6fb" font-family="Arial, sans-serif" font-size="62" font-weight="800">Siempre hay un nuevo amanecer.</text>
+  <text x="80" y="410" fill="#c7d2ea" font-family="Arial, sans-serif" font-size="36">There is always a new dawn.</text>
+  <text x="80" y="500" fill="#9fb0d8" font-family="Arial, sans-serif" font-size="30">Habla con Aurora · Herramientas · Ayuda gratis 24 h</text>
+  <text x="80" y="560" fill="#ffd8a0" font-family="Arial, sans-serif" font-size="28" font-weight="700">España 024 · México 800 911 2000 · EE. UU. 988</text>
 </svg>
