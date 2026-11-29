@@ -1,30 +1,37 @@
 {
-  "updated": "2026-11-29 01:24 UTC",
+  "updated": "2026-11-29 02:04 UTC",
   "ok": true,
   "problems": [],
+  "fixed": [],
   "counts": {
-    "lines": 7,
-    "topics": 7,
-    "protocols": 6,
-    "books": 7,
-    "stories": 0,
-    "pills": 14
+    "mantras": 12,
+    "tips": 8,
+    "topics": 7
   },
+  "telegram": {},
   "engines": [
     {
-      "id": "revision",
-      "name_es": "Motor de revisión",
-      "name_en": "Review engine",
-      "role_es": "Revisa toda la web cada día",
-      "role_en": "Checks the whole site daily",
+      "id": "mantenimiento",
+      "name_es": "Motor de mantenimiento",
+      "name_en": "Maintenance engine",
+      "role_es": "Busca errores y los corrige solo · hoy: 0 arreglos, 0 avisos",
+      "role_en": "Finds and fixes errors · today: 0 fixes, 0 warnings",
       "state": "ok"
+    },
+    {
+      "id": "mejora",
+      "name_es": "Motor de mejora diaria",
+      "name_en": "Daily improvement engine",
+      "role_es": "Hace crecer la web cada día · hoy: tema destacado: depresion",
+      "role_en": "Grows the site every day · today: tema destacado: depresion",
+      "state": "basico"
     },
     {
       "id": "contenido",
       "name_es": "Motor de contenido (escaparate)",
       "name_en": "Content engine (showcase)",
-      "role_es": "Elige la píldora del día",
-      "role_en": "Picks the daily pill",
+      "role_es": "Píldora y mantra del día",
+      "role_en": "Daily pill and mantra",
       "state": "ok"
     },
     {
@@ -37,10 +44,10 @@
     },
     {
       "id": "telegram",
-      "name_es": "Motor de Telegram",
-      "name_en": "Telegram engine",
-      "role_es": "Envía la píldora al canal",
-      "role_en": "Sends the pill to the channel",
+      "name_es": "Motor de Telegram (Aurora personal)",
+      "name_en": "Telegram engine (personal Aurora)",
+      "role_es": "Habla cada día con cada usuario · 0 personas",
+      "role_en": "Talks daily with each user · 0 people",
       "state": "pendiente"
     },
     {
@@ -55,13 +62,7 @@
   "history": [
     {
       "date": "2026-11-29",
-      "ok": true,
-      "problems": 0
-    },
-    {
-      "date": "2026-11-29",
-      "ok": true,
-      "problems": 0
+      "ok": true
     }
   ]
 }

@@ -3,5 +3,10 @@
   "pill": {
     "es": "Reto: camina 15 minutos sin el móvil. Solo mira a tu alrededor.",
     "en": "Challenge: walk 15 minutes without your phone. Just look around."
+  },
+  "mantra": {
+    "es": "Pedir ayuda es un acto de fuerza.",
+    "en": "Asking for help is an act of strength.",
+    "origin": "base"
   }
 }
