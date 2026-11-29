@@ -1,12 +1,15 @@
 {
-  "updated": "2026-11-29 15:28 UTC",
+  "updated": "2026-11-29 16:55 UTC",
   "ok": true,
   "problems": [],
   "fixed": [],
   "counts": {
     "mantras": 12,
     "tips": 8,
-    "topics": 7
+    "pills": 14,
+    "reflections": 7,
+    "topics": 7,
+    "content": 54
   },
   "telegram": {},
   "engines": [
@@ -22,8 +25,8 @@
       "id": "mejora",
       "name_es": "Motor de mejora diaria",
       "name_en": "Daily improvement engine",
-      "role_es": "Hace crecer la web cada día · hoy: tema destacado: depresion",
-      "role_en": "Grows the site every day · today: tema destacado: depresion",
+      "role_es": "Hace crecer la web cada día · hoy: portada renovada: tema «depresion», hábito «suplementos» y reflexión nueva",
+      "role_en": "Grows the site every day · today: portada renovada: tema «depresion», hábito «suplementos» y reflexión nueva",
       "state": "basico"
     },
     {
@@ -60,6 +63,10 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-11-29",
+      "ok": true
+    },
     {
       "date": "2026-11-29",
       "ok": true
