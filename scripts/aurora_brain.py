@@ -63,7 +63,8 @@ def lines_text(lang):
     out = []
     for x in data.get("lines", []):
         country = x["country"] if lang == "es" else x.get("country_en", x["country"])
-        out.append(f"{x['flag']} {country}: {x['phone']}")
+        phone = x["phone"] if lang == "es" else x.get("phone_en", x["phone"])
+        out.append(f"{x['flag']} {country}: {phone}")
     return "\n".join(out)
 
 
