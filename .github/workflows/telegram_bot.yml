@@ -1,0 +1,36 @@
+name: Aurora en Telegram (responde mensajes)
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aurora-telegram
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar la lista privada de Telegram
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: aurora-tg-${{ github.run_id }}
+          restore-keys: aurora-tg-
+      - name: Contestar a cada persona
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 scripts/telegram_bot.py
+      - name: Guardar la lista privada de Telegram
+        if: always() && hashFiles('.state/telegram_state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: aurora-tg-${{ github.run_id }}-r

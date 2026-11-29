@@ -1,36 +1,59 @@
-name: Motor diario
+name: Motores diarios
 
 on:
   schedule:
-    - cron: "17 7 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: aurora-telegram
+  cancel-in-progress: false
+
 jobs:
-  update:
+  daily:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Revisar la web y preparar el contenido del día
+      - name: 1. Mantenimiento (busca y corrige errores)
+        run: python scripts/maintenance_engine.py
+      - name: 2. Mejora diaria
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/improvement_engine.py
+      - name: 3. Contenido, redes, Google y panel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/mind_hub_engine.py
-      - name: Enviar la píldora a Telegram
+      - name: Recuperar la lista privada de Telegram
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: aurora-tg-${{ github.run_id }}
+          restore-keys: aurora-tg-
+      - name: 4. Aurora saluda a cada usuario de Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_CHAT_ID_EN: ${{ secrets.TELEGRAM_CHAT_ID_EN }}
-        run: python scripts/telegram_notifier.py
+        run: python scripts/telegram_bot.py --daily
+      - name: Guardar la lista privada de Telegram
+        if: always() && hashFiles('.state/telegram_state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: aurora-tg-${{ github.run_id }}-d
+      - name: 5. Revisión final tras los cambios
+        run: python scripts/maintenance_engine.py
       - name: Guardar cambios
         run: |
-          git config user.name "motor-diario"
+          git config user.name "motores-aurora"
           git config user.email "actions@users.noreply.github.com"
-          git add data sitemap.xml
-          git diff --cached --quiet || git commit -m "Actualización diaria automática"
+          git add -A data index.html sitemap.xml assets robots.txt
+          git diff --cached --quiet || git commit -m "Motores diarios: mantenimiento, mejora y contenido"
           git push
