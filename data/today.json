@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "pill": {
-    "es": "Reto: camina 15 minutos sin el móvil. Solo mira a tu alrededor.",
-    "en": "Challenge: walk 15 minutes without your phone. Just look around."
+    "es": "Apunta tres cosas que hoy han salido bien, por pequeñas que sean.",
+    "en": "Write down three things that went well today, however small."
   },
   "mantra": {
-    "es": "Pedir ayuda es un acto de fuerza.",
-    "en": "Asking for help is an act of strength.",
+    "es": "Hoy elijo una cosa pequeña que me haga bien.",
+    "en": "Today I choose one small thing that does me good.",
     "origin": "base"
   }
 }
