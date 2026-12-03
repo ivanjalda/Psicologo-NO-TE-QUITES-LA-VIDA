@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pill": {
-    "es": "El dolor de hoy no es el de siempre. Las cosas cambian, y tú también.",
-    "en": "Today's pain is not forever. Things change, and so do you."
+    "es": "Reto: ordena un solo cajón. El orden pequeño da sensación de control.",
+    "en": "Challenge: tidy just one drawer. Small order brings a sense of control."
   },
   "mantra": {
-    "es": "Cada amanecer es una oportunidad nueva.",
-    "en": "Every dawn is a new chance.",
+    "es": "Suelto lo que no puedo controlar.",
+    "en": "I let go of what I cannot control.",
     "origin": "base"
   }
 }
