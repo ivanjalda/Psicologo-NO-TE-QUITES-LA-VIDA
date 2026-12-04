@@ -32,175 +32,174 @@
  ]}
 ]}
 </script>
-<!-- Cloudflare Web Analytics (sin cookies): pega aquí tu token cuando lo tengas
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TU_TOKEN"}'></script>
--->
+<!-- Cloudflare Web Analytics (sin cookies) -->
 <style>
 :root{
   --bg:#0b111c;--bg2:#101a2a;--card:#132034;--card2:#182841;--line:#24364f;
   --text:#eef3fa;--muted:#9fb0c8;--soft:#c9d5e6;
   --green:#6ee7c8;--green2:#22b38f;--gold:#ffd27a;--orange:#f29a4a;--red:#ff7a7a;
-  --radius:18px;--pad:clamp(16px,3vw,40px);
+  --radius:20px;--pad:clamp(20px,4vw,60px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;width:100%;overflow-x:hidden}
 a{color:var(--green)}
 button{font:inherit;cursor:pointer}
-.wrap{width:100%;padding:0 var(--pad)}
+.full-w{width:100%;max-width:100%;padding-left:var(--pad);padding-right:var(--pad)}
 /* barra de ayuda */
-.sos{background:linear-gradient(90deg,#3a1420,#2a1830);border-bottom:1px solid #5a2433;font-size:.92rem}
-.sos .wrap{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;text-align:center}
+.sos{background:linear-gradient(90deg,#3a1420,#2a1830);border-bottom:1px solid #5a2433;font-size:.95rem;width:100%}
+.sos .full-w{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;text-align:center}
 .sos b{color:#ffb3b3}
-.sos a{color:#fff;font-weight:700;text-decoration:none;background:#ffffff14;border:1px solid #ffffff2a;padding:3px 10px;border-radius:99px}
+.sos a{color:#fff;font-weight:700;text-decoration:none;background:#ffffff14;border:1px solid #ffffff2a;padding:4px 12px;border-radius:99px}
 .sos button{background:none;border:none;color:#ffd0d0;text-decoration:underline}
 /* cabecera */
-header{position:sticky;top:0;z-index:20;background:#0b111cee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.5px;white-space:nowrap}
-.brand img{width:38px;height:38px}
-.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:0}
-nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+header{position:sticky;top:0;z-index:20;background:#0b111cee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);width:100%}
+header .full-w{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.brand img{width:42px;height:42px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.75rem;letter-spacing:0}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;justify-content:center}
 nav::-webkit-scrollbar{display:none}
-nav button{background:none;border:none;color:var(--soft);padding:8px 12px;border-radius:10px;white-space:nowrap;font-size:.95rem}
+nav button{background:none;border:none;color:var(--soft);padding:10px 16px;border-radius:12px;white-space:nowrap;font-size:1rem;font-weight:600}
 nav button.on,nav button:hover{background:var(--card);color:var(--text)}
-.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.lang button{background:none;border:none;color:var(--muted);padding:6px 10px;font-weight:700}
+.lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lang button{background:none;border:none;color:var(--muted);padding:8px 12px;font-weight:700}
 .lang button.on{background:var(--green2);color:#04120d}
-/* secciones */
-main section{display:none;padding:clamp(24px,4vw,56px) 0}
+/* secciones 100% ancho */
+main section{display:none;padding:clamp(32px,5vw,80px) 0;width:100%}
 main section.on{display:block}
-h1{font-size:clamp(2rem,5.5vw,4.4rem);line-height:1.05;font-weight:900;letter-spacing:-.5px}
-h2{font-size:clamp(1.5rem,3vw,2.3rem);margin-bottom:8px}
-h3{font-size:1.12rem;margin-bottom:6px}
-.lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.2rem);max-width:70ch}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
-.card p{color:var(--soft)}
-.card ul{margin:10px 0 0 18px;color:var(--soft)}
-.card li{margin:4px 0}
-.ic{font-size:1.8rem;margin-bottom:8px}
-.fav{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;width:36px;height:36px;font-size:1.05rem}
+h1{font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.08;font-weight:900;letter-spacing:-.5px;width:100%}
+h2{font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:12px;width:100%}
+h3{font-size:1.25rem;margin-bottom:8px}
+.lead{color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);max-width:100%;width:100%}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:32px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;width:100%;display:flex;flex-direction:column;justify-content:space-between}
+.card p,.card ul{color:var(--soft);width:100%}
+.card ul{margin:14px 0 0 20px}
+.card li{margin:6px 0}
+.ic{font-size:2.2rem;margin-bottom:12px}
+.fav{position:absolute;top:18px;right:18px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;width:40px;height:40px;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
 .fav.on{color:var(--red);border-color:#ff7a7a66;background:#ff7a7a14}
-.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none}
-.btn.main{background:linear-gradient(90deg,var(--green),var(--green2));color:#04120d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:14px 24px;font-weight:700;text-decoration:none;font-size:1.05rem;transition:all .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:linear-gradient(90deg,var(--green),var(--green2));color:#04120d;box-shadow:0 8px 25px #6ee7c833}
 .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
-.btn.warm{background:linear-gradient(90deg,var(--gold),var(--orange));color:#2a1400}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.src{display:inline-block;margin-top:10px;font-size:.85rem;color:var(--muted)}
-.note{background:#ffd27a12;border:1px solid #ffd27a44;color:#ffe7b5;border-radius:14px;padding:14px 18px;margin-top:18px}
+.btn.warm{background:linear-gradient(90deg,var(--gold),var(--orange));color:#2a1400;box-shadow:0 8px 25px #ffd27a33}
+.row{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px;width:100%}
+.src{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.note{background:#ffd27a12;border:1px solid #ffd27a44;color:#ffe7b5;border-radius:var(--radius);padding:20px 24px;margin-top:24px;width:100%}
 /* portada */
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;min-height:calc(100vh - 200px)}
-.hero .tag{color:var(--green);font-weight:800;letter-spacing:3px;font-size:.85rem;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;min-height:calc(100vh - 220px);width:100%}
+.hero .tag{color:var(--green);font-weight:800;letter-spacing:3px;font-size:.9rem;margin-bottom:16px}
 .hero h1 span{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sunbox{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 50% 70%,#f29a4a55,transparent 55%),linear-gradient(180deg,#16233a,#0b111c);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.sunbox img{width:62%}
-.pill{background:linear-gradient(135deg,#123c33,#132034);border:1px solid #2c6b5b;border-radius:var(--radius);padding:22px;margin-top:26px}
+.sunbox{aspect-ratio:1;border-radius:36px;background:radial-gradient(circle at 50% 70%,#f29a4a55,transparent 55%),linear-gradient(180deg,#16233a,#0b111c);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;width:100%;max-width:550px;margin:0 auto}
+.sunbox img{width:65%}
+.pill{background:linear-gradient(135deg,#123c33,#132034);border:1px solid #2c6b5b;border-radius:var(--radius);padding:28px;margin-top:32px;width:100%}
 .pill small{color:var(--green);font-weight:800;letter-spacing:2px}
-.pill p{font-size:1.2rem;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.stat b{font-size:1.6rem;color:var(--gold);display:block}
-.stat span{color:var(--muted);font-size:.9rem}
+.pill p{font-size:1.25rem;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;width:100%}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;width:100%}
+.stat b{font-size:1.8rem;color:var(--gold);display:block}
+.stat span{color:var(--muted);font-size:.95rem}
 /* asistente */
-.chat{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}
-.msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
-.m{max-width:80%;padding:12px 16px;border-radius:16px;white-space:pre-line}
+.chat{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:28px;width:100%}
+.msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;width:100%}
+.m{max-width:85%;padding:14px 18px;border-radius:18px;white-space:pre-line}
 .m.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start}
 .m.me{background:#1d4a3f;align-self:flex-end}
 .m.alert{background:#3a1420;border:1px solid #7a2a3a}
-.m .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.m .opts button{background:#ffffff10;border:1px solid #ffffff26;color:var(--text);border-radius:99px;padding:6px 12px;font-size:.9rem}
-.chatin{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
-.chatin input{flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font-size:1rem}
+.m .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.m .opts button{background:#ffffff10;border:1px solid #ffffff26;color:var(--text);border-radius:99px;padding:8px 16px;font-size:.95rem}
+.chatin{display:flex;gap:12px;padding:18px;border-top:1px solid var(--line);width:100%}
+.chatin input{flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px 18px;font-size:1.05rem}
 /* respiración */
-.breath{display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px}
-.circle{width:min(260px,60vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#6ee7c855,#22b38f22);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;transform:scale(.6);transition:transform 4s ease-in-out}
-textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit}
-.field{margin-top:12px}
-.field label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.breath{display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px;width:100%}
+.circle{width:min(280px,65vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#6ee7c855,#22b38f22);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;transform:scale(.6);transition:transform 4s ease-in-out}
+textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px;font:inherit}
+.field{margin-top:16px;width:100%}
+.field label{display:block;color:var(--muted);font-size:.95rem;margin-bottom:8px}
 /* planes */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-.plan h3{font-size:1.4rem}
-.price{font-size:2.2rem;font-weight:900;margin:8px 0}
-.price small{font-size:1rem;color:var(--muted);font-weight:500}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;width:100%}
+.plan h3{font-size:1.5rem}
+.price{font-size:2.5rem;font-weight:900;margin:12px 0}
+.price small{font-size:1.1rem;color:var(--muted);font-weight:500}
 .plan.best{border-color:var(--gold);box-shadow:0 0 0 1px #ffd27a55,0 20px 60px #f29a4a22}
-.badge{display:inline-block;background:var(--gold);color:#2a1400;font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.badge{display:inline-block;background:var(--gold);color:#2a1400;font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:99px;margin-bottom:10px}
 /* panel */
-.mood{display:flex;gap:8px;margin-top:10px}
-.mood button{font-size:1.7rem;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
-.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:12px}
-.bars div{flex:1;background:linear-gradient(180deg,var(--green),var(--green2));border-radius:4px 4px 0 0;min-height:4px}
-.eng{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.mood{display:flex;gap:12px;margin-top:14px}
+.mood button{font-size:2rem;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:16px;width:100%}
+.bars div{flex:1;background:linear-gradient(180deg,var(--green),var(--green2));border-radius:6px 6px 0 0;min-height:6px}
+.eng{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);width:100%}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
 .ok{background:#4ade80}.aviso{background:var(--orange)}.pendiente{background:#64748b}
 .admin{border-color:var(--gold)}
-.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
-.line a.tel{font-size:1.5rem;font-weight:900;color:var(--gold);text-decoration:none;display:block;margin:4px 0}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:24px;width:100%}
+.line a.tel{font-size:1.7rem;font-weight:900;color:var(--gold);text-decoration:none;display:block;margin:8px 0}
 /* Aurora flotante */
-.fab{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:40;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#7cf0d2,#9ab8ff);color:#071024;border:none;border-radius:99px;padding:8px 18px 8px 8px;font-weight:800;box-shadow:0 10px 40px #7cf0d244}
-.fab img{width:40px;height:40px;border-radius:12px}
-.drawer{position:fixed;right:clamp(0px,2vw,28px);bottom:clamp(0px,2vw,28px);z-index:45;width:min(460px,100vw);height:min(720px,calc(100vh - 40px));max-height:calc(100dvh - 40px);background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 30px 80px #000c;overflow:hidden}
+.fab{position:fixed;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,36px);z-index:40;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#7cf0d2,#9ab8ff);color:#071024;border:none;border-radius:99px;padding:10px 22px 10px 10px;font-weight:800;box-shadow:0 12px 45px #7cf0d255;cursor:pointer}
+.fab img{width:44px;height:44px;border-radius:14px}
+.drawer{position:fixed;right:clamp(0px,3vw,36px);bottom:clamp(0px,3vw,36px);z-index:45;width:min(480px,100vw);height:min(760px,calc(100vh - 40px));max-height:calc(100dvh - 40px);background:var(--bg2);border:1px solid var(--line);border-radius:24px;display:none;flex-direction:column;box-shadow:0 35px 90px #000c;overflow:hidden}
 .drawer.on{display:flex}
-.dhead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#1b2550,#101a2a)}
-.dhead img{width:40px;height:40px}
-.dhead div{flex:1}.dhead small{display:block;color:var(--muted);font-size:.8rem}
-.dhead button{background:#ffffff12;border:1px solid #ffffff22;color:var(--text);border-radius:10px;width:38px;height:38px}
-.dquick{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--line)}
-.dquick button{background:var(--card);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:6px 12px;white-space:nowrap;font-size:.88rem}
-.talk{margin-top:12px;background:none;border:1px solid #7cf0d255;color:var(--green);border-radius:10px;padding:8px 12px;font-weight:700}
-.mantra{font-size:1.35rem;font-style:italic;color:#e9e3ff;margin:14px 0}
-@media (max-width:600px){.drawer{border-radius:0;right:0;bottom:0;height:100vh;max-height:100dvh}.fab span{display:none}.fab{padding:8px}}
+.dhead{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#1b2550,#101a2a)}
+.dhead img{width:44px;height:44px}
+.dhead div{flex:1}.dhead small{display:block;color:var(--muted);font-size:.85rem}
+.dhead button{background:#ffffff12;border:1px solid #ffffff22;color:var(--text);border-radius:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.dquick{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--line)}
+.dquick button{background:var(--card);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:8px 14px;white-space:nowrap;font-size:.9rem}
+.talk{margin-top:14px;background:none;border:1px solid #7cf0d255;color:var(--green);border-radius:12px;padding:10px 16px;font-weight:700;display:inline-block}
+.mantra{font-size:1.45rem;font-style:italic;color:#e9e3ff;margin:16px 0;width:100%}
+@media (max-width:600px){.drawer{border-radius:0;right:0;bottom:0;height:100vh;max-height:100dvh}.fab span{display:none}.fab{padding:10px}}
 /* modal */
-.modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex}
-.modal .box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);width:min(1100px,100%);max-height:90vh;overflow-y:auto;padding:clamp(18px,3vw,36px)}
-.modal .box h3{margin-top:18px}
-.modal .box p{color:var(--soft);margin-top:6px}
-footer{border-top:1px solid var(--line);background:var(--bg2);padding:30px 0;margin-top:30px}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
-footer p,footer li{color:var(--muted);font-size:.92rem}
+.modal .box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);width:min(1200px,100%);max-height:92vh;overflow-y:auto;padding:clamp(24px,4vw,48px)}
+.modal .box h3{margin-top:22px}
+.modal .box p{color:var(--soft);margin-top:8px}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:40px 0;margin-top:50px;width:100%}
+footer .full-w{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer p,footer li{color:var(--muted);font-size:.95rem}
 footer ul{list-style:none}
-footer button{background:none;border:none;color:var(--green);padding:2px 0}
+footer button{background:none;border:none;color:var(--green);padding:4px 0;cursor:pointer}
 .empty{color:var(--muted);font-style:italic}
 @media (max-width:900px){
-  .hero,.chat,.plans,footer .wrap{grid-template-columns:1fr}
+  .hero,.chat,.plans,footer .full-w{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .sunbox{max-width:320px;margin:auto}
+  .sunbox{max-width:360px;margin:auto}
   .brand small{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="sos"><div class="wrap">
+<div class="sos"><div class="full-w">
   <b data-i18n="sos">¿Estás en peligro ahora? Llama gratis:</b>
   <a href="tel:024">🇪🇸 024</a><a href="tel:8009112000">🇲🇽 800 911 2000</a><a href="tel:988">🇺🇸 988</a><a href="tel:135">🇦🇷 135</a>
   <button onclick="openLines()" data-i18n="sosmore">Ver todos los países</button>
 </div></div>
 
-<header><div class="wrap">
+<header><div class="full-w">
   <a class="brand" href="#" onclick="go('inicio');return false"><img src="assets/logo.svg" alt="">
     <span>AURORA ALMA<small data-i18n="brandsub">Bienestar emocional · siempre hay un nuevo amanecer</small></span></a>
   <nav id="nav"></nav>
   <div class="lang"><button id="l-es" onclick="setLang('es')">ES</button><button id="l-en" onclick="setLang('en')">EN</button></div>
 </div></header>
 
-<main class="wrap">
+<main>
 
 <!-- INICIO -->
-<section id="inicio">
+<section id="inicio" class="full-w">
   <div class="hero">
     <div>
       <div class="tag" data-i18n="tag">AURORA ALMA · APOYO EMOCIONAL GRATUITO 24 H</div>
       <h1 data-i18n-html="manifest">SIEMPRE HAY UN NUEVO AMANECER.<br><span>CREA UNA VIDA QUE SÍ QUIERAS VIVIR</span>, DESDE AQUÍ.</h1>
-      <p class="lead" style="margin-top:18px" data-i18n="herotext">Lo que sientes hoy no es para siempre. Aquí tienes con quién hablar, herramientas para calmarte ahora mismo e información clara para empezar a cambiar tu vida paso a paso.</p>
+      <p class="lead" style="margin-top:22px" data-i18n="herotext">Lo que sientes hoy no es para siempre. Aquí tienes con quién hablar, herramientas para calmarte ahora mismo e información clara para empezar a cambiar tu vida paso a paso.</p>
       <div class="row">
         <button class="btn main" onclick="openAurora()" data-i18n="cta1">💬 Hablar con Aurora</button>
         <button class="btn warm" onclick="openLines()" data-i18n="cta2">☎️ Teléfonos de ayuda</button>
         <button class="btn ghost" onclick="go('herramientas')" data-i18n="cta3">🌬️ Calmarme en 2 minutos</button>
       </div>
-      <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p><small style="display:block;margin-top:12px" data-i18n="mantratitle">MANTRA DE HOY</small><p class="mantra" id="mantraToday" style="margin:6px 0 0">…</p></div>
+      <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p><small style="display:block;margin-top:16px" data-i18n="mantratitle">MANTRA DE HOY</small><p class="mantra" id="mantraToday" style="margin:8px 0 0">…</p></div>
     </div>
     <div class="sunbox"><img src="assets/logo.svg" alt="Logo"></div>
   </div>
@@ -210,24 +209,24 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
     <div class="stat"><b id="s-prot">6</b><span data-i18n="st3">guías de hábitos naturales</span></div>
     <div class="stat"><b>24/7</b><span data-i18n="st4">Aurora te acompaña gratis</span></div>
   </div>
-  <h2 style="margin-top:40px" data-i18n="todayT">Hoy en Aurora</h2>
+  <h2 style="margin-top:50px" data-i18n="todayT">Hoy en Aurora</h2>
   <div class="grid" id="todaybox"></div>
   <div class="grid" id="home-cards"></div>
 </section>
 
 <!-- ASISTENTE -->
-<section id="asistente">
+<section id="asistente" class="full-w">
   <div class="hero" style="min-height:auto">
     <div>
       <div class="tag" data-i18n="auroratag">TU ASISTENTE DE BIENESTAR</div>
-      <h2 style="font-size:clamp(2rem,4.5vw,3.4rem)" data-i18n="auroratitle">Hola, soy Aurora 🌅</h2>
+      <h2 style="font-size:clamp(2.2rem,5vw,3.6rem)" data-i18n="auroratitle">Hola, soy Aurora 🌅</h2>
       <p class="lead" data-i18n="chatlead">Estoy aquí para escucharte, sin juzgarte, a cualquier hora. Te propongo herramientas, mantras y hábitos sanos y, si estás en peligro, te enseño al momento a quién llamar. Soy una asistente automática: no soy una persona ni un profesional sanitario.</p>
       <div class="row"><button class="btn main" onclick="openAurora()" data-i18n="talknow">💬 Empezar a hablar</button><button class="btn ghost" onclick="go('planes')" data-i18n="tgme">✈️ Aurora en mi Telegram</button></div>
       <p class="src" data-i18n="privacy1">Lo que escribes se queda en tu dispositivo. No se envía a ningún sitio.</p>
     </div>
     <div class="card">
       <h3 data-i18n="quick">Accesos rápidos</h3>
-      <div class="row" style="margin-top:10px;flex-direction:column">
+      <div class="row" style="margin-top:14px;flex-direction:column">
         <button class="btn ghost" onclick="say('ansiedad')" data-i18n="q1">😰 Tengo ansiedad</button>
         <button class="btn ghost" onclick="say('triste')" data-i18n="q2">😔 Me siento triste</button>
         <button class="btn ghost" onclick="say('dormir')" data-i18n="q3">🌙 No puedo dormir</button>
@@ -240,7 +239,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 </section>
 
 <!-- HERRAMIENTAS -->
-<section id="herramientas">
+<section id="herramientas" class="full-w">
   <h2 data-i18n="n_herramientas">Herramientas</h2>
   <p class="lead" data-i18n="toolslead">Técnicas sencillas para calmar el cuerpo y ordenar la mente en este momento.</p>
   <div class="grid">
@@ -265,14 +264,14 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 </section>
 
 <!-- APRENDE -->
-<section id="aprende">
+<section id="aprende" class="full-w">
   <h2 data-i18n="n_aprende">Salud mental</h2>
   <p class="lead" data-i18n="learnlead">Información clara y basada en fuentes oficiales (OMS, NHS, NIMH, ministerios de salud). Sirve para entender, no para diagnosticarte.</p>
   <div class="grid" id="learn"></div>
 </section>
 
 <!-- HÁBITOS -->
-<section id="habitos">
+<section id="habitos" class="full-w">
   <h2 data-i18n="n_habitos">Hábitos naturales y cortisol</h2>
   <p class="lead" data-i18n="habitslead">Sueño, luz del sol, respiración, movimiento y alimentación: lo natural que más ayuda al sistema nervioso.</p>
   <div class="note" id="protwarn"></div>
@@ -280,24 +279,24 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 </section>
 
 <!-- BIBLIOTECA -->
-<section id="biblioteca">
+<section id="biblioteca" class="full-w">
   <h2 data-i18n="n_biblioteca">Biblioteca</h2>
   <p class="lead" data-i18n="booklead">Lecturas que han ayudado a millones de personas. Búscalas en tu librería o biblioteca pública.</p>
   <div class="grid" id="books"></div>
 </section>
 
 <!-- HISTORIAS -->
-<section id="historias">
+<section id="historias" class="full-w">
   <h2 data-i18n="n_historias">Historias de salida</h2>
   <p class="lead" data-i18n="storylead">Personas reales que salieron de la depresión, la ansiedad o una crisis. Solo publicamos historias verdaderas, enviadas por sus protagonistas y con su permiso.</p>
   <div class="grid" id="stories"></div>
-  <div class="card" style="margin-top:20px"><h3 data-i18n="sharetitle">¿Quieres compartir tu historia?</h3>
+  <div class="card" style="margin-top:24px"><h3 data-i18n="sharetitle">¿Quieres compartir tu historia?</h3>
     <p data-i18n="sharetext">Tu experiencia puede ser lo que otra persona necesita leer hoy. Puedes firmar con tu nombre o de forma anónima.</p>
     <div class="row"><a class="btn main" href="mailto:community16jalda@gmail.com?subject=Mi%20historia%20-%20Aurora%20Alma" data-i18n="sharebtn">✉️ Enviar mi historia</a></div></div>
 </section>
 
 <!-- PLANES -->
-<section id="planes">
+<section id="planes" class="full-w">
   <h2 data-i18n="n_planes">Planes</h2>
   <p class="lead" data-i18n="planlead">El apoyo en crisis, los teléfonos de ayuda y el asistente son y serán siempre gratis para todo el mundo.</p>
   <div class="plans">
@@ -314,7 +313,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 </section>
 
 <!-- MI ESPACIO -->
-<section id="miespacio">
+<section id="miespacio" class="full-w">
   <h2 data-i18n="n_miespacio">Mi espacio</h2>
   <p class="lead" data-i18n="mylead">Tu rincón personal. Todo se guarda solo en este dispositivo.</p>
   <div class="grid">
@@ -343,10 +342,10 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
   <form class="chatin" onsubmit="send(event)"><input id="chatin" autocomplete="off" data-i18n-ph="chatph" placeholder="Escribe aquí cómo te sientes…"><button class="btn main" data-i18n="sendbtn">Enviar</button></form>
 </div>
 
-<footer><div class="wrap">
+<footer><div class="full-w">
   <div><div class="brand"><img src="assets/logo.svg" alt=""><span>AURORA ALMA</span></div>
-    <p style="margin-top:10px" data-i18n="foot1">Espacio de apoyo e información. No sustituye a un profesional sanitario. Si estás en peligro, llama al número de emergencias de tu país.</p>
-    <p style="margin-top:8px">© <span id="yr"></span> Community16 LLC · Albuquerque, NM, USA · <a href="mailto:community16jalda@gmail.com">community16jalda@gmail.com</a></p></div>
+    <p style="margin-top:12px" data-i18n="foot1">Espacio de apoyo e información. No sustituye a un profesional sanitario. Si estás en peligro, llama al número de emergencias de tu país.</p>
+    <p style="margin-top:10px">© <span id="yr"></span> Community16 LLC · Albuquerque, NM, USA · <a href="mailto:community16jalda@gmail.com">community16jalda@gmail.com</a></p></div>
   <div><ul><li><button onclick="legal('aviso')" data-i18n="l1">Aviso legal</button></li><li><button onclick="legal('privacidad')" data-i18n="l2">Privacidad</button></li><li><button onclick="legal('medico')" data-i18n="l3">Descargo médico</button></li><li><button onclick="openLines()" data-i18n="l4">Teléfonos de ayuda</button></li></ul></div>
   <div><p data-i18n="foot2">Sin cookies de seguimiento.</p></div>
 </div></footer>
@@ -355,7 +354,7 @@ footer button{background:none;border:none;color:var(--green);padding:2px 0}
 
 <script>
 const ADMIN_EMAIL="community16jalda@gmail.com";
-const TELEGRAM_URL=""; // enlace del bot de Aurora cuando exista, por ejemplo https://t.me/AuroraAlmaBot
+const TELEGRAM_URL="";
 const D={};
 let L=(new URLSearchParams(location.search).get("lang"))||localStorage.getItem("ntqlv_lang")||((navigator.language||"es").startsWith("es")?"es":"en");
 const SECTIONS=["inicio","asistente","herramientas","aprende","habitos","biblioteca","historias","planes","miespacio"];
