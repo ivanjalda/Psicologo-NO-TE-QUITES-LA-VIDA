@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-04",
-  "topic": "psiquiatria",
-  "habit": "nutricion",
+  "date": "2026-12-05",
+  "topic": "senales",
+  "habit": "suplementos",
   "reflection": {
-    "es": "¿Qué parte de tu día quieres cuidar mañana?",
-    "en": "Which part of your day do you want to look after tomorrow?",
+    "es": "¿Qué has hecho bien esta semana, aunque sea pequeño?",
+    "en": "What have you done well this week, however small?",
     "origin": "base"
   }
 }

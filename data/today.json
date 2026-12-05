@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "pill": {
-    "es": "Menos pantalla la última hora antes de dormir. Mañana lo agradecerás.",
-    "en": "Less screen in the last hour before bed. You'll thank yourself tomorrow."
+    "es": "Haz hoy algo que antes te gustaba, aunque no tengas ganas. Las ganas llegan después.",
+    "en": "Do something you used to enjoy today, even without the urge. Motivation follows action."
   },
   "mantra": {
-    "es": "Soy más que mis pensamientos.",
-    "en": "I am more than my thoughts.",
+    "es": "Me hablo como le hablaría a alguien que quiero.",
+    "en": "I speak to myself as I would to someone I love.",
     "origin": "base"
   }
 }
