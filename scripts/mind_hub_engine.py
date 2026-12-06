@@ -14,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-SITE_URL = "https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/"
+SITE_URL = "https://auroraalma.com/"
 
 
 def load(name, default=None):

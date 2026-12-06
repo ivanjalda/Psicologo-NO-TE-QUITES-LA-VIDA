@@ -4,7 +4,7 @@
 
 Web gratuita de bienestar emocional en español e inglés, con **Aurora**, una asistente automática que acompaña en todas las secciones y también por Telegram.
 
-- Web: https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/
+- Web: https://auroraalma.com/
 - Propietario: Community16 LLC (Albuquerque, Nuevo México, EE. UU.)
 - Contacto: community16jalda@gmail.com
 
