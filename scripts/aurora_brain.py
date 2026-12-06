@@ -12,9 +12,18 @@ DATA = os.path.join(ROOT, "data")
 SITE_URL = "https://auroraalma.com/"
 
 CRISIS = re.compile(
-    r"(suicid|matarme|me quiero morir|quiero morir|quitarme la vida|no quiero vivir|acabar con todo|"
-    r"acabar con mi vida|hacerme da[ñn]o|cortarme|no aguanto m[aá]s|desaparecer para siempre|"
-    r"kill myself|end my life|want to die|hurt myself|self.?harm|don'?t want to live|no reason to live)",
+    r"(suicid|matarme|me quiero matar|me voy a matar|quiero morir|me quiero morir|quitarme la vida|no quiero vivir|"
+    r"no quiero seguir viviendo|acabar con todo|acabar con mi vida|terminar con mi vida|hacerme da[ñn]o|lastimarme|cortarme|"
+    r"autolesi|no aguanto m[aá]s|no puedo m[aá]s|desaparecer para siempre|mejor sin m[ií]|estar[ií]an mejor sin m[ií]|"
+    r"despedirme de todos|carta de despedida|tirarme|ahorcarme|sobredosis|tomarme todas las pastillas|estoy en peligro|"
+    r"kill myself|killing myself|end my life|end it all|want to die|wanna die|suicide|hurt myself|harm myself|self.?harm|"
+    r"cut myself|don'?t want to live|no reason to live|better off without me|can'?t go on|overdose|i'?m in danger)",
+    re.I,
+)
+URGENT = re.compile(
+    r"(dolor (fuerte )?en el pecho|no puedo respirar|me ahogo|me est[aá]n pegando|me pega|me quiere matar|me va a matar|"
+    r"me han agredido|violaci[oó]n|me violaron|quiero matar a|hacer da[ñn]o a alguien|chest pain|can'?t breathe|"
+    r"someone is hurting me|being abused|raped|going to kill me|want to kill (him|her|someone)|hurt someone)",
     re.I,
 )
 
@@ -35,7 +44,8 @@ TEXT = {
         "thanks": "Me alegra mucho. Aquí estaré mañana también. 💚",
         "default": "Te leo y te agradezco que me lo cuentes. ¿Quieres contarme un poco más? También puedes escribir /mantra para un mantra o /ayuda para ver teléfonos de ayuda.",
         "crisis": "Gracias por decírmelo. Lo que sientes importa y no tienes que pasarlo solo.\n\nPor favor, habla AHORA con una persona que puede ayudarte. Es gratis y confidencial:\n{lines}\n\nSi estás en peligro inmediato, llama a emergencias (112 en España, 911 en México y EE. UU.).",
-        "note": "\n\n(Soy Aurora, una asistente automática. Respondo en pocos minutos; si es urgente, llama a una línea de ayuda.)",
+        "note": "\n\n(Soy Aurora, una asistente automática: no soy una persona ni un profesional sanitario. Si es urgente, llama a una línea de ayuda.)",
+        "urgent": "Esto suena a un peligro inmediato. Llama ahora a emergencias: 112 (España y Europa) o 911 (EE. UU. y México).",
     },
     "en": {
         "anx": "Anxiety is very unpleasant, but it passes. Let's try together: breathe in for 4 seconds and out for 6. Repeat five times and tell me how you feel.",
@@ -45,7 +55,8 @@ TEXT = {
         "thanks": "I'm really glad. I'll be here tomorrow too. 💚",
         "default": "I hear you, thank you for sharing. Would you like to tell me more? You can also type /mantra for a mantra or /help to see helplines.",
         "crisis": "Thank you for telling me. What you feel matters and you don't have to go through it alone.\n\nPlease talk to a person who can help RIGHT NOW. It's free and confidential:\n{lines}\n\nIf you are in immediate danger, call emergency services (911 in the US and Mexico, 112 in Spain).",
-        "note": "\n\n(I'm Aurora, an automatic assistant. I reply within a few minutes; if it's urgent, call a helpline.)",
+        "note": "\n\n(I'm Aurora, an automatic assistant: not a person or a health professional. If it's urgent, call a helpline.)",
+        "urgent": "This sounds like an emergency. Call emergency services now: 911 (US and Mexico) or 112 (Spain and Europe).",
     },
 }
 
@@ -71,6 +82,8 @@ def lines_text(lang):
 def reply(text, lang="es"):
     lang = "en" if lang == "en" else "es"
     t = TEXT[lang]
+    if URGENT.search(text or ""):
+        return t["urgent"], True
     if CRISIS.search(text or ""):
         return t["crisis"].format(lines=lines_text(lang)), True
     for pattern, key in RULES:

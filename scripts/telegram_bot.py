@@ -158,6 +158,15 @@ def daily(state):
 
 
 def main():
+    # SEGURIDAD: el bot personal NO se abre al público hasta pasar la revisión de seguridad
+    # y con permiso expreso del dueño. Además, los datos de los usuarios solo pueden guardarse
+    # en un almacenamiento privado (nunca en GitHub, tampoco en su caché).
+    if os.environ.get("AURORA_TELEGRAM_ABIERTO", "").strip().lower() != "si":
+        print("Aurora en Telegram está CERRADA al público (falta el permiso del dueño). No se hace nada.")
+        return
+    if not os.environ.get("AURORA_ALMACEN_PRIVADO", "").strip():
+        print("Falta el almacenamiento privado para los datos de los usuarios. No se hace nada.")
+        return
     if not TOKEN:
         print("Telegram sin configurar todavía (falta TELEGRAM_BOT_TOKEN). No se hace nada.")
         return
