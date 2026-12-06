@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","name":"Aurora Alma","url":"https://auroraalma.com/","logo":"https://auroraalma.com/assets/logo.svg","email":"community16jalda@gmail.com","parentOrganization":{"@type":"Organization","name":"Community16 LLC","address":{"@type":"PostalAddress","streetAddress":"500 4th St NW, Suite 102 #1327","addressLocality":"Albuquerque","addressRegion":"NM","postalCode":"87102","addressCountry":"US"},"telephone":"+1 505 437 5675","email":"community16jalda@gmail.com"}},
+ {"@type":"Organization","name":"Aurora Alma","url":"https://auroraalma.com/","logo":"https://auroraalma.com/assets/logo.svg","email":"info@auroraalma.com","parentOrganization":{"@type":"Organization","name":"Community16 LLC","address":{"@type":"PostalAddress","streetAddress":"500 4th St NW, Suite 102 #1327","addressLocality":"Albuquerque","addressRegion":"NM","postalCode":"87102","addressCountry":"US"},"telephone":"+1 505 437 5675","email":"info@auroraalma.com"}},
  {"@type":"WebSite","name":"Aurora Alma","alternateName":"Aurora Alma · Bienestar emocional","url":"https://auroraalma.com/","inLanguage":["es","en"]},
  {"@type":"MedicalWebPage","name":"Aurora Alma · Apoyo emocional gratuito 24 h","url":"https://auroraalma.com/","about":["Ansiedad","Salud mental","Apoyo emocional","Relaciones","Biología del bienestar"],"audience":{"@type":"MedicalAudience","audienceType":"General Public"}},
  {"@type":"FAQPage","mainEntity":[
@@ -48,19 +48,20 @@ button{font:inherit;cursor:pointer}
 .full-w{width:100%;max-width:100%;padding-left:var(--pad);padding-right:var(--pad)}
 
 /* SOS bar */
-.sos{background:linear-gradient(90deg,#450a1a,#2a133d);border-bottom:1px solid #701a33;font-size:.95rem;width:100%}
+.sos{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#450a1a,#2a133d);border-bottom:1px solid #701a33;font-size:.95rem;width:100%}
+.sos a.em{background:#ff4d6d33;border-color:#ff8fa3}
 .sos .full-w{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;text-align:center}
 .sos b{color:#fecdd3}
 .sos a{color:#fff;font-weight:700;background:#ffffff18;border:1px solid #ffffff33;padding:4px 12px;border-radius:99px;display:inline-block}
 .sos button{background:none;border:none;color:#fecdd3;text-decoration:underline;padding:4px}
 
 /* Header */
-header{position:sticky;top:0;z-index:30;background:#070d18f0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);width:100%}
+header{position:sticky;top:var(--sosH,46px);z-index:30;background:#070d18f0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);width:100%}
 header .full-w{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.5px;white-space:nowrap}
 .brand img{width:42px;height:42px;border-radius:12px}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:.75rem;letter-spacing:0}
-nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;justify-content:center;padding:4px 0}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;justify-content:safe center;padding:4px 0}
 nav::-webkit-scrollbar{display:none}
 nav button{background:none;border:none;color:var(--soft);padding:10px 14px;border-radius:12px;white-space:nowrap;font-size:1rem;font-weight:600;transition:all .15s}
 nav button.on,nav button:hover{background:var(--card);color:var(--text)}
@@ -108,15 +109,15 @@ h3{font-size:1.25rem;margin-bottom:8px}
 .stat span{color:var(--muted);font-size:.95rem}
 
 /* Chat Interfaz Moderna 100% Ancho */
-.chat-app{display:grid;grid-template-columns:300px 1fr;gap:20px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:780px;box-shadow:0 25px 70px #00000055;width:100%;margin-top:16px}
+.chat-app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:780px;box-shadow:0 25px 70px #00000055;width:100%;margin-top:16px}
 .chat-sidebar{background:#0a1220;border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px}
 .chat-sidebar h4{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
 .topic-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);color:var(--soft);padding:12px 14px;border-radius:14px;text-align:left;width:100%;transition:all .15s}
 .topic-btn:hover,.topic-btn.active{background:var(--card2);border-color:var(--green);color:var(--text);transform:translateX(3px)}
 .topic-btn span.emoji{font-size:1.4rem}
 .topic-btn small{display:block;color:var(--muted);font-size:.78rem}
-.chat-stage{display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#0d1727 0%,#070d18 100%)}
-.chat-head{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0c1524e6;backdrop-filter:blur(8px)}
+.chat-stage{display:flex;flex-direction:column;height:100%;min-width:0;background:linear-gradient(180deg,#0d1727 0%,#070d18 100%)}
+.chat-head{flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0c1524e6;backdrop-filter:blur(8px)}
 .chat-head-info{display:flex;align-items:center;gap:12px}
 .avatar-wrap{position:relative}
 .avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.6rem}
@@ -219,7 +220,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
 /* Responsivo Móvil 100% Ancho */
 @media (max-width:960px){
   .hero,.plans,footer .full-w{grid-template-columns:1fr}
-  .chat-app{grid-template-columns:1fr;min-height:700px}
+  .chat-app{grid-template-columns:minmax(0,1fr);min-height:700px}
   .chat-sidebar{display:none} /* en móvil priorizamos pantalla completa para el chat */
   .chat-sidebar.mobile-open{display:flex}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -235,6 +236,13 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
   .bubble{max-width:92%}
   .chat-app{border-radius:16px;margin-top:10px}
 }
+.crisis-panel{position:relative;width:100%;margin:16px 0;background:linear-gradient(90deg,#4a0d1f,#2a133d);border:1px solid #ff8fa3;border-radius:18px;padding:16px 50px 16px 18px}
+.crisis-panel b{color:#ffe4e6;font-size:1.05rem}
+.help-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.help-btns .btn{padding:9px 14px;font-size:.92rem;text-decoration:none}
+.cp-x{position:absolute;top:10px;right:10px;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:10px;width:32px;height:32px}
+.consent{background:var(--card2,#182841);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+@media (max-width:700px){.sos{font-size:.85rem}.sos .full-w{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-top:6px;padding-bottom:6px;scrollbar-width:none;gap:8px}.sos .full-w>*{flex-shrink:0}.sos b,.sos a.mx{display:none}.sos .full-w::before{content:"🆘";font-size:1.1rem}.sos a{padding:3px 10px}}
 </style>
 </head>
 <body>
@@ -242,7 +250,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
 <!-- BARRA SOS -->
 <div class="sos"><div class="full-w">
   <b data-i18n="sos">¿Estás en peligro ahora? Llama gratis:</b>
-  <a href="tel:024">🇪🇸 024</a><a href="tel:8009112000">🇲🇽 800 911 2000</a><a href="tel:988">🇺🇸 988</a><a href="tel:135">🇦🇷 135</a>
+  <a href="tel:988">🇺🇸 988</a><a href="tel:024">🇪🇸 024</a><a href="tel:8009112000" class="mx">🇲🇽 800 911 2000</a><a href="tel:112" class="em">🚨 112</a><a href="tel:911" class="em">🚨 911</a>
   <button onclick="openLines()" data-i18n="sosmore">Ver todos los países</button>
 </div></div>
 
@@ -262,7 +270,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
     <div>
       <div class="tag" data-i18n="tag">AURORA ALMA · APOYO EMOCIONAL GRATUITO 24 H</div>
       <h1 data-i18n-html="manifest">SIEMPRE HAY UN NUEVO AMANECER.<br><span>CREA UNA VIDA QUE SÍ QUIERAS VIVIR</span>, DESDE AQUÍ.</h1>
-      <p class="lead" style="margin-top:22px" data-i18n="herotext">Lo que sientes hoy no es para siempre. Aquí tienes un amigo leal y sabio con quien hablar, respuestas con rigor en relaciones, biología, medicina e historia, y herramientas para calmarte al instante.</p>
+      <p class="lead" style="margin-top:22px" data-i18n="herotext">Lo que sientes hoy no es para siempre. Aquí tienes a Aurora para desahogarte sin ser juzgado, herramientas para calmarte ahora mismo, información clara de salud mental y, si lo necesitas, el teléfono de una persona que puede ayudarte, gratis y a cualquier hora.</p>
       <div class="row">
         <button class="btn main" onclick="go('asistente')" data-i18n="cta1">💬 Hablar con Aurora</button>
         <button class="btn warm" onclick="openLines()" data-i18n="cta2">☎️ Teléfonos de ayuda</button>
@@ -283,113 +291,66 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
   <div class="grid" id="home-cards"></div>
 </section>
 
-<!-- ASISTENTE / CHAT MODERNO 100% ANCHO -->
+<!-- ASISTENTE · CHAT SEGURO A TODO LO ANCHO -->
 <section id="asistente" class="full-w">
   <div style="width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
     <div>
-      <div class="tag" data-i18n="auroratag">TU AMIGO Y APOYO EMOCIONAL EXPERTO</div>
+      <div class="tag" data-i18n="auroratag">TU ASISTENTE DE BIENESTAR · GRATIS 24 H</div>
       <h2 style="font-size:clamp(2rem,4.5vw,3.2rem)" data-i18n="auroratitle">Habla con Aurora 🌅</h2>
-      <p class="lead" style="max-width:850px" data-i18n="chatlead">Un espacio privado y seguro donde desahogarte sin ser juzgado. Pregúntame sobre relaciones de pareja, sexualidad, lo que le pasa a tu biología y sistema nervioso, medicina con base científica o cómo personas a lo largo de la historia superaron momentos difíciles.</p>
+      <p class="lead" style="max-width:900px" data-i18n="chatlead">Un espacio tranquilo para desahogarte sin ser juzgado. Aurora te propone herramientas para calmarte, hábitos sanos y, si estás en peligro, te pone al momento en contacto con una persona que puede ayudarte. Aurora es un asistente automático: no es una persona, no diagnostica y no receta.</p>
     </div>
-    <div class="privacy-badge">🔒 100% privado en tu dispositivo · Sin registros externos</div>
+    <div class="privacy-badge" data-i18n="privbadge">🔒 Esta conversación no sale de tu dispositivo y no se guarda</div>
   </div>
 
-  <!-- INTERFAZ DE CHAT DE PANTALLA COMPLETA -->
+  <div id="crisisPanel" class="crisis-panel" hidden></div>
+
   <div class="chat-app">
-    <!-- Barra lateral de temáticas clave -->
     <aside class="chat-sidebar" id="chatSidebar">
-      <h4>Áreas de Apoyo</h4>
-      <button class="topic-btn" onclick="selectTopic('pareja')">
-        <span class="emoji">💑</span>
-        <div><b>Pareja y Vínculos</b><small>Apego, límites, rupturas</small></div>
-      </button>
-      <button class="topic-btn" onclick="selectTopic('sexualidad')">
-        <span class="emoji">🌿</span>
-        <div><b>Sexualidad e Intimidad</b><small>Conexión, deseo, respeto</small></div>
-      </button>
-      <button class="topic-btn" onclick="selectTopic('biologia')">
-        <span class="emoji">🧬</span>
-        <div><b>Biología y Cerebro</b><small>Cortisol, nervio vago, dopamina</small></div>
-      </button>
-      <button class="topic-btn" onclick="selectTopic('medicina')">
-        <span class="emoji">🩺</span>
-        <div><b>Medicina y Hábitos</b><small>Sueño, microbiota, ejercicio</small></div>
-      </button>
-      <button class="topic-btn" onclick="selectTopic('historia')">
-        <span class="emoji">🏛️</span>
-        <div><b>Historia y Filosofía</b><small>Resiliencia de la humanidad</small></div>
-      </button>
-      <button class="topic-btn" onclick="selectTopic('desahogo')">
-        <span class="emoji">🕊️</span>
-        <div><b>Espacio de Desahogo</b><small>Suelto todo lo que llevo dentro</small></div>
-      </button>
+      <h4 data-i18n="topicsT">Temas</h4>
+      <button class="topic-btn" onclick="askKey('k_anx')"><span class="emoji">🌀</span><div><b data-i18n="tp_anx">Ansiedad y nervios</b><small data-i18n="tp_anx_s">Calmar el cuerpo ahora</small></div></button>
+      <button class="topic-btn" onclick="askKey('k_sad')"><span class="emoji">🌧️</span><div><b data-i18n="tp_sad">Tristeza y desánimo</b><small data-i18n="tp_sad_s">Pasos pequeños</small></div></button>
+      <button class="topic-btn" onclick="askKey('k_sleep')"><span class="emoji">🌙</span><div><b data-i18n="tp_sleep">Sueño</b><small data-i18n="tp_sleep_s">Cuando la cabeza no para</small></div></button>
+      <button class="topic-btn" onclick="askKey('k_alone')"><span class="emoji">🫂</span><div><b data-i18n="tp_alone">Soledad</b><small data-i18n="tp_alone_s">Volver a conectar</small></div></button>
+      <button class="topic-btn" onclick="askKey('k_rel')"><span class="emoji">💬</span><div><b data-i18n="tp_rel">Relaciones</b><small data-i18n="tp_rel_s">Hablar y poner límites</small></div></button>
+      <button class="topic-btn" onclick="askKey('k_grief')"><span class="emoji">🕯️</span><div><b data-i18n="tp_grief">Duelo y pérdidas</b><small data-i18n="tp_grief_s">A tu ritmo</small></div></button>
+      <button class="topic-btn" onclick="askKey('k_vent')"><span class="emoji">🕊️</span><div><b data-i18n="tp_vent">Desahogarme</b><small data-i18n="tp_vent_s">Sacarlo todo</small></div></button>
       <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">
-        <button class="btn warm" style="width:100%" onclick="mainCrisis()">🆘 ¿Crisis o Peligro?</button>
+        <button class="btn warm" style="width:100%" onclick="showCrisis('main')" data-i18n="crisisbtn">🆘 Estoy en peligro</button>
       </div>
     </aside>
 
-    <!-- Zona principal de conversación -->
     <div class="chat-stage">
       <div class="chat-head">
         <div class="chat-head-info">
-          <div class="avatar-wrap">
-            <div class="avatar">🌅</div>
-            <div class="status-dot"></div>
-          </div>
+          <div class="avatar-wrap"><div class="avatar">🌅</div></div>
           <div class="chat-head-titles">
-            <b>Aurora Alma</b>
-            <span><span class="dot ok" style="margin:0;width:8px;height:8px"></span> En línea · Escuchándote con empatía</span>
+            <b>Aurora</b>
+            <span data-i18n="botlabel">Asistente automático · no es una persona</span>
           </div>
         </div>
         <div class="chat-head-actions">
-          <button onclick="toggleMobileSidebar()" class="mobile-only-btn" title="Temas">📚 Temas</button>
-          <button onclick="clearMainChat()" title="Limpiar conversación">🧹 Reiniciar</button>
-          <button onclick="openLines()" title="Teléfonos SOS">☎️ SOS</button>
+          <button onclick="toggleMobileSidebar()" class="mobile-only-btn" data-i18n="topicsBtn">📚 Temas</button>
+          <button onclick="clearMainChat()" data-i18n="resetBtn">🧹 Empezar de nuevo</button>
+          <button onclick="showCrisis('main')" data-i18n="sosBtn">☎️ Ayuda ya</button>
         </div>
       </div>
 
-      <!-- Flujo de mensajes -->
-      <div class="chat-stream" id="mainChatStream">
-        <!-- Mensaje de bienvenida inicial -->
-        <div class="bubble-row bot">
-          <div class="bubble-avatar">🌅</div>
-          <div class="bubble bot">
-            ¡Hola! Soy Aurora, tu amiga y compañera de bienestar. 💚
-            <br><br>
-            Estoy aquí para escucharte sin juicio y ayudarte a encontrar claridad y paz. Podemos hablar de <b>relaciones de pareja</b>, <b>sexualidad e intimidad</b>, de la <b>biología</b> detrás de lo que sientes, de <b>medicina y hábitos saludables</b>, o de cómo grandes mujeres y hombres en la <b>historia</b> lograron salir adelante.
-            <br><br>
-            ¿Qué es lo que más pesa en tu mente o en tu corazón en este momento?
-            <div class="bubble-actions">
-              <button onclick="askMain('Tengo problemas en mi relación de pareja')">💑 Problemas en pareja</button>
-              <button onclick="askMain('¿Por qué mi cuerpo siente tanta ansiedad?')">🧬 Biología de la ansiedad</button>
-              <button onclick="askMain('Siento una tristeza muy profunda')">😔 Siento tristeza</button>
-              <button onclick="askMain('Necesito desahogarme sin juicio')">🕊️ Desahogarme</button>
-            </div>
-            <div class="meta"><span>Aurora Alma</span><span>Ahora</span></div>
-          </div>
-        </div>
-      </div>
+      <div class="chat-stream" id="mainChatStream" aria-live="polite"></div>
 
-      <!-- Indicador escribiendo -->
-      <div class="typing-indicator" id="mainTyping">
-        <span></span><span></span><span></span>
-        <small style="color:var(--muted);font-size:.8rem;margin-left:6px">Aurora está reflexionando…</small>
-      </div>
+      <div class="typing-indicator" id="mainTyping"><span></span><span></span><span></span></div>
 
-      <!-- Chips de sugerencias rápidas -->
       <div class="quick-prompts">
-        <button class="prompt-chip" onclick="askMain('¿Cómo comunicarle mis límites a mi pareja sin pelear?')">🗣️ Hablar de límites con mi pareja</button>
-        <button class="prompt-chip" onclick="askMain('¿Qué le hace el estrés crónico a mi cuerpo biológicamente?')">🧬 ¿Qué hace el cortisol?</button>
-        <button class="prompt-chip" onclick="askMain('¿Cómo superar la culpa o vergüenza con mi sexualidad?')">🌿 Sexualidad sana</button>
-        <button class="prompt-chip" onclick="askMain('¿Qué filósofos o personajes históricos pasaron por algo así?')">🏛️ Sabiduría histórica</button>
-        <button class="prompt-chip" onclick="askMain('No puedo dormir y la cabeza no para')">🌙 Insomnio y mente</button>
-        <button class="prompt-chip" onclick="askMain('¿Qué suplementos o hábitos naturales están respaldados por la ciencia?')">🩺 Medicina natural y ciencia</button>
+        <button class="prompt-chip" onclick="askKey('k_anx')" data-i18n="qp1">😰 Tengo ansiedad</button>
+        <button class="prompt-chip" onclick="askKey('k_sad')" data-i18n="qp2">😔 Me siento triste</button>
+        <button class="prompt-chip" onclick="askKey('k_sleep')" data-i18n="qp3">🌙 No puedo dormir</button>
+        <button class="prompt-chip" onclick="askKey('k_rel')" data-i18n="qp4">💬 Problemas con alguien</button>
+        <button class="prompt-chip" onclick="askKey('k_mantra')" data-i18n="qp5">🧘 Dame un mantra</button>
+        <button class="prompt-chip" onclick="askKey('k_breathe')" data-i18n="qp6">🌬️ Respirar 2 minutos</button>
       </div>
 
-      <!-- Formulario de entrada -->
       <form class="chat-form" onsubmit="handleMainSend(event)">
-        <textarea id="mainChatInput" placeholder="Escribe aquí con total libertad y confianza… (Enter para enviar)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleMainSend(event);}"></textarea>
-        <button type="submit" class="btn main" id="mainSendBtn">Enviar 💬</button>
+        <textarea id="mainChatInput" data-i18n-ph="mainph" placeholder="Escribe aquí cómo te sientes… (Enter para enviar)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleMainSend(event);}"></textarea>
+        <button type="submit" class="btn main" id="mainSendBtn" data-i18n="sendbtn">Enviar</button>
       </form>
     </div>
   </div>
@@ -449,7 +410,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
   <div class="grid" id="stories"></div>
   <div class="card" style="margin-top:24px"><h3 data-i18n="sharetitle">¿Quieres compartir tu historia?</h3>
     <p data-i18n="sharetext">Tu experiencia puede ser lo que otra persona necesita leer hoy. Puedes firmar con tu nombre o de forma anónima.</p>
-    <div class="row"><a class="btn main" href="mailto:community16jalda@gmail.com?subject=Mi%20historia%20-%20Aurora%20Alma" data-i18n="sharebtn">✉️ Enviar mi historia</a></div></div>
+    <div class="row"><a class="btn main" href="mailto:info@auroraalma.com?subject=Mi%20historia%20-%20Aurora%20Alma" data-i18n="sharebtn">✉️ Enviar mi historia</a></div></div>
 </section>
 
 <!-- PLANES -->
@@ -462,8 +423,8 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
       <div class="row"><button class="btn ghost" onclick="go('miespacio')" data-i18n="p1btn">Crear mi espacio</button></div></div>
     <div class="card plan best"><span class="badge" data-i18n="soon">PRÓXIMAMENTE</span><h3>Premium</h3><div class="price">5 € <small data-i18n="month">/ mes</small></div>
       <ul><li data-i18n="p2a">Píldora diaria por Telegram y correo</li><li data-i18n="p2b">Programas guiados de 30 días (sueño, ansiedad, hábitos)</li><li data-i18n="p2c">Recordatorios personalizados</li><li data-i18n="p2d">Contenido extra y novedades antes que nadie</li></ul>
-      <div class="row"><a class="btn warm" href="mailto:community16jalda@gmail.com?subject=Quiero%20Premium%20-%20Aurora%20Alma" data-i18n="p2btn">Avísame cuando abra</a></div></div>
-    <div class="card plan"><h3 data-i18n="p3">Aurora en tu Telegram</h3><div class="price">0 €</div>
+      <div class="row"><a class="btn warm" href="mailto:info@auroraalma.com?subject=Premium%20-%20Aurora%20Alma" data-i18n="p2btn">Avísame cuando abra</a></div></div>
+    <div class="card plan"><span class="badge" data-i18n="soon">PRÓXIMAMENTE</span><h3 data-i18n="p3">Aurora en tu Telegram</h3><div class="price">0 €</div>
       <ul><li data-i18n="p3a">Aurora te saluda cada mañana por tu nombre</li><li data-i18n="p3b">Mensaje de ánimo, mantra y consejo de vida sana cada día</li><li data-i18n="p3c">Puedes escribirle cuando quieras y te contesta</li><li data-i18n="p3d">Teléfonos de ayuda con /ayuda</li></ul>
       <div class="row"><button class="btn ghost" id="tgbtn" onclick="tg()" data-i18n="p3btn">Hablar con Aurora en Telegram</button></div></div>
   </div>
@@ -476,7 +437,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
   <div class="grid">
     <div class="card"><h3 data-i18n="profile">👤 Mi perfil</h3>
       <div class="field"><label data-i18n="name">Nombre o apodo</label><input id="pname"></div>
-      <div class="field"><label data-i18n="email">Correo (opcional)</label><input id="pemail" type="email"></div>
+      <div class="field"><label data-i18n="email">Correo (opcional, solo se guarda en este dispositivo)</label><input id="pemail" type="email"></div>
       <div class="row"><button class="btn main" onclick="saveProfile()" data-i18n="save">Guardar</button></div>
       <p class="src" id="hello"></p></div>
     <div class="card"><h3 data-i18n="moodt">📈 ¿Cómo estás hoy?</h3>
@@ -485,6 +446,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
     <div class="card"><h3 data-i18n="favs">❤️ Mis favoritos</h3><div id="favlist"></div></div>
     <div class="card"><h3 data-i18n="notes">📝 Mis notas y desahogos</h3><div id="notelist"></div></div>
   </div>
+  <div class="consent" id="consentBox"></div>
   <div id="adminbox"></div>
 </section>
 
@@ -504,15 +466,15 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
 <footer><div class="full-w">
   <div>
     <div class="brand"><img src="assets/logo.svg" alt=""><span>AURORA ALMA</span></div>
-    <p style="margin-top:12px" data-i18n="foot1">Espacio de apoyo emocional, orientación humana e información basada en evidencia. No sustituye la consulta o tratamiento con un profesional sanitario. Si estás en peligro inmediato, llama al número de emergencias de tu localidad.</p>
+    <p style="margin-top:12px" data-i18n="foot1">Espacio de apoyo emocional e información de bienestar. No sustituye la consulta o tratamiento con un profesional sanitario. Si estás en peligro inmediato, llama al número de emergencias de tu localidad.</p>
     <p style="margin-top:12px;font-size:.9rem;color:var(--muted)">
       <b>Community16 LLC</b> · 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA.<br>
-      Contacto: <a href="mailto:community16jalda@gmail.com">community16jalda@gmail.com</a> · Tel: +1 505 437 5675.<br>
-      © <span id="yr"></span> Community16 LLC. Todos los derechos reservados.
+      <span data-i18n="contactL">Contacto</span>: <a href="mailto:info@auroraalma.com">info@auroraalma.com</a> · Tel: +1 505 437 5675.<br>
+      © <span id="yr"></span> Community16 LLC. <span data-i18n="rights">Todos los derechos reservados.</span>
     </p>
   </div>
   <div>
-    <h4 style="color:var(--text);margin-bottom:10px">Legal y Ayuda</h4>
+    <h4 style="color:var(--text);margin-bottom:10px" data-i18n="footLegal">Legal y ayuda</h4>
     <ul>
       <li><button onclick="legal('aviso')" data-i18n="l1">Aviso legal</button></li>
       <li><button onclick="legal('privacidad')" data-i18n="l2">Privacidad y confidencialidad</button></li>
@@ -521,8 +483,8 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
     </ul>
   </div>
   <div>
-    <h4 style="color:var(--text);margin-bottom:10px">Privacidad Total</h4>
-    <p data-i18n="foot2">Sin cookies de seguimiento invasivas. Todo lo que conversas y anotas se almacena en el navegador de tu propio dispositivo para tu absoluta tranquilidad.</p>
+    <h4 style="color:var(--text);margin-bottom:10px" data-i18n="footPriv">Tu privacidad</h4>
+    <p data-i18n="foot2">Sin cookies de seguimiento. Las conversaciones con Aurora no se guardan. Tus notas y tu diario de ánimo solo se guardan en tu propio dispositivo si tú lo aceptas, y puedes borrarlos cuando quieras.</p>
   </div>
 </div></footer>
 
@@ -552,7 +514,7 @@ const T={
   b_thanks:"Me alegra haber podido acompañarte un rato. Vuelve cuando quieras. 💚",
   o_breath:"Respirar juntos",o_tools:"Ver herramientas",o_lines:"Teléfonos de ayuda",o_learn:"Entender lo que me pasa",o_more:"Seguir hablando",
   adminT:"🛠️ Panel de administración",adminSub:"Solo lo ves tú. Estado de los motores automáticos.",engines:"Motores",lastrun:"Última ejecución",review:"Revisión diaria",allok:"Todo correcto",warn:"Hay avisos",content:"Contenido publicado",socialT:"📣 Publicación de hoy para redes",copy:"Copiar texto",copied:"Copiado ✔",hist:"Últimos días",
-  legal_aviso:"<h2>Aviso legal</h2><p>Titular: Community16 LLC, sociedad registrada en Nuevo México (EE. UU.) en junio de 2023. Dirección: 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA. Correo de contacto: community16jalda@gmail.com. Teléfono: +1 505 437 5675.</p><p>Esta web ofrece información general, apoyo emocional y herramientas de bienestar de forma gratuita. El uso de la web implica la aceptación de estas condiciones.</p><h3>Propiedad Intelectual</h3><p>Los textos, software y diseño pertenecen a Community16 LLC, salvo los contenidos y citas de terceros con sus respectivas fuentes.</p>",
+  legal_aviso:"<h2>Aviso legal</h2><p>Titular: Community16 LLC, sociedad registrada en Nuevo México (EE. UU.) en junio de 2023. Dirección: 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA. Correo de contacto: info@auroraalma.com. Teléfono: +1 505 437 5675.</p><p>Esta web ofrece información general, apoyo emocional y herramientas de bienestar de forma gratuita. El uso de la web implica la aceptación de estas condiciones.</p><h3>Propiedad Intelectual</h3><p>Los textos, software y diseño pertenecen a Community16 LLC, salvo los contenidos y citas de terceros con sus respectivas fuentes.</p>",
   legal_privacidad:"<h2>Política de Privacidad y Confidencialidad</h2><p>Lo que escribes en el asistente, en el chat de pantalla completa, en el desahogo, en tus notas o en tu perfil se guarda únicamente en tu propio dispositivo (almacenamiento local del navegador). Ninguna de tus conversaciones se envía ni se vende a servidores externos de publicidad.</p><p>Usamos analítica de visitas sin cookies que cuenta visitas de forma puramente anónima y agregada.</p><p>Si nos contactas por correo electrónico, utilizaremos tu información exclusivamente para responderte. Puedes solicitar el borrado de cualquier dato escribiendo a community16jalda@gmail.com.</p>",
   legal_medico:"<h2>Descargo de Responsabilidad Médica y Psicológica</h2><p>El contenido de esta web y las respuestas de Aurora son de carácter informativo, educativo y de apoyo emocional humano. No constituyen un diagnóstico clínico, psicoterapia formal ni tratamiento médico, ni sustituyen la consulta personalizada con un médico, psicólogo o psiquiatra colegiado.</p><p>No inicies, modifiques ni interrumpas ningún tratamiento farmacológico sin supervisión médica directa.</p><p>Si sientes que estás en peligro inminente de dañarte a ti mismo o a otros, por favor contacta de inmediato con los teléfonos de emergencia o acude al centro de urgencias más cercano.</p>"},
  en:{n_inicio:"Home",n_asistente:"Talk to Aurora",n_herramientas:"Tools",n_aprende:"Mental health",n_habitos:"Natural habits",n_biblioteca:"Library",n_historias:"Stories",n_planes:"Plans",n_miespacio:"My space",
@@ -597,12 +559,43 @@ const T={
   b_thanks:"I'm glad I could keep you company for a while. Come back any time. 💚",
   o_breath:"Breathe together",o_tools:"See tools",o_lines:"Helplines",o_learn:"Understand what's happening",o_more:"Keep talking",
   adminT:"🛠️ Admin panel",adminSub:"Only you see this. Status of the automatic engines.",engines:"Engines",lastrun:"Last run",review:"Daily review",allok:"All correct",warn:"Warnings",content:"Published content",socialT:"📣 Today's social media post",copy:"Copy text",copied:"Copied ✔",hist:"Last days",
-  legal_aviso:"<h2>Legal Notice</h2><p>Owner: Community16 LLC, registered in New Mexico (USA) in June 2023. Address: 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA. Email: community16jalda@gmail.com. Phone: +1 505 437 5675.</p><p>This website offers general information, emotional support, and wellbeing tools free of charge.</p>",
+  legal_aviso:"<h2>Legal Notice</h2><p>Owner: Community16 LLC, registered in New Mexico (USA) in June 2023. Address: 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA. Email: info@auroraalma.com. Phone: +1 505 437 5675.</p><p>This website offers general information, emotional support, and wellbeing tools free of charge.</p>",
   legal_privacidad:"<h2>Privacy and Confidentiality Policy</h2><p>What you chat, vent, or write in your notes is stored only on your own local device browser storage. Nothing is sold or transmitted to third-party ad trackers.</p><p>Contact: community16jalda@gmail.com.</p>",
   legal_medico:"<h2>Medical & Psychological Disclaimer</h2><p>The content provided by Aurora Alma is supportive, educational, and informational. It does not replace medical diagnosis, psychiatry, or psychotherapeutic treatment.</p><p>If in imminent crisis, please call your local emergency service immediately.</p>"}
 };
 const t=k=>(T[L]&&T[L][k])||T.es[k]||k;
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("ntqlv_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("ntqlv_"+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("ntqlv_"+k))??d}catch(e){return d}},set(k,v){if(!["lang","consent"].includes(k)&&!hasConsent())return;try{localStorage.setItem("ntqlv_"+k,JSON.stringify(v))}catch(e){}}};
+
+Object.assign(T.es,{
+  legal_privacidad:"<h2>Política de privacidad</h2><p><b>Lo que escribes a Aurora no se guarda ni se envía a ningún servidor:</b> la conversación vive solo en la pantalla y desaparece al cerrar o recargar la página.</p><p><b>Mi espacio</b> (nombre, diario de ánimo, notas y favoritos) solo se guarda en el almacenamiento de tu propio navegador y solo si tú lo aceptas antes. Nosotros no lo recibimos. Puedes borrarlo todo en cualquier momento con el botón «Borrar todos mis datos».</p><p>No usamos cookies de seguimiento ni publicidad, y no vendemos datos. Si en el futuro activamos servicios con cuenta (correo diario, Telegram o chat con memoria), te pediremos permiso de forma clara antes, guardaremos los datos en un sitio privado y protegido (nunca en un repositorio público) y podrás borrarlos cuando quieras.</p><p>Si nos escribes por correo, usaremos tu dirección solo para responderte. Responsable: Community16 LLC · info@auroraalma.com.</p>",
+  legal_medico:"<h2>Descargo médico y psicológico</h2><p>Aurora Alma ofrece apoyo emocional, información general de bienestar y herramientas sencillas. No es un servicio médico ni psicológico: no diagnostica, no receta y no sustituye a un profesional sanitario.</p><p>Aurora es un asistente automático, no una persona. No empieces, cambies ni dejes ningún tratamiento sin hablar con tu médico.</p><p>Si estás en peligro, llama ahora: 988 (EE. UU.), 024 (España) o emergencias 112 / 911.</p>"
+});
+Object.assign(T.en,{
+  herotext:"What you feel today is not forever. Here you'll find Aurora to vent without judgment, tools to calm down right now, clear mental health information and, if you need it, the number of a person who can help you, free and any time.",
+  auroratag:"YOUR WELLBEING ASSISTANT · FREE 24/7",auroratitle:"Talk to Aurora 🌅",
+  chatlead:"A calm space to vent without judgment. Aurora suggests tools to calm down, healthy habits and, if you are in danger, connects you right away with a person who can help. Aurora is an automatic assistant: not a person, does not diagnose and does not prescribe.",
+  privbadge:"🔒 This conversation never leaves your device and is not saved",topicsT:"Topics",
+  tp_anx:"Anxiety and nerves",tp_anx_s:"Calm your body now",tp_sad:"Sadness and low mood",tp_sad_s:"Small steps",tp_sleep:"Sleep",tp_sleep_s:"When your mind won't stop",tp_alone:"Loneliness",tp_alone_s:"Reconnect",tp_rel:"Relationships",tp_rel_s:"Talking and boundaries",tp_grief:"Grief and loss",tp_grief_s:"At your own pace",tp_vent:"Let it out",tp_vent_s:"Get it all out",
+  crisisbtn:"🆘 I'm in danger",botlabel:"Automatic assistant · not a person",topicsBtn:"📚 Topics",resetBtn:"🧹 Start over",sosBtn:"☎️ Help now",
+  qp1:"😰 I feel anxious",qp2:"😔 I feel sad",qp3:"🌙 I can't sleep",qp4:"💬 Problems with someone",qp5:"🧘 Give me a mantra",qp6:"🌬️ Breathe for 2 minutes",
+  mainph:"Write how you feel… (Enter to send)",sendbtn:"Send",
+  sos:"In danger right now? Call for free:",contactL:"Contact",rights:"All rights reserved.",footLegal:"Legal and help",footPriv:"Your privacy",
+  foot1:"An emotional support and wellbeing information space. It does not replace a health professional. If you are in immediate danger, call your local emergency number.",
+  foot2:"No tracking cookies. Conversations with Aurora are not saved. Your notes and mood diary are only stored on your own device if you agree, and you can delete them at any time.",
+  email:"Email (optional, only stored on this device)",
+  consentT:"Save My space on this device?",consentP:"Your name, mood diary, notes and favourites will be stored only in this browser. We never receive them. You can delete everything at any time.",consentYes:"Yes, save on this device",consentNo:"No, thanks",consentOn:"✔ Saving on this device is on.",delAll:"🗑 Delete all my data",delDone:"All your data on this device has been deleted.",consentNeed:"To save this, first allow My space to store data on this device (at the bottom of My space).",
+  legal_privacidad:"<h2>Privacy policy</h2><p><b>What you write to Aurora is not saved or sent to any server:</b> the conversation only lives on screen and disappears when you close or reload the page.</p><p><b>My space</b> (name, mood diary, notes and favourites) is only stored in your own browser, and only if you agree first. We never receive it. You can delete everything at any time with the “Delete all my data” button.</p><p>We use no tracking cookies or ads, and we do not sell data. If we ever enable account-based services (daily email, Telegram or chat with memory), we will ask for your clear permission first, store the data in a private, protected place (never in a public repository) and let you delete it whenever you want.</p><p>If you email us, we only use your address to reply. Controller: Community16 LLC · info@auroraalma.com.</p>",
+  legal_medico:"<h2>Medical and psychological disclaimer</h2><p>Aurora Alma offers emotional support, general wellbeing information and simple tools. It is not a medical or psychological service: it does not diagnose, does not prescribe and does not replace a health professional.</p><p>Aurora is an automatic assistant, not a person. Do not start, change or stop any treatment without talking to your doctor.</p><p>If you are in danger, call now: 988 (US), 024 (Spain) or emergency 112 / 911.</p>"
+});
+Object.assign(T.es,{consentT:"¿Guardar Mi espacio en este dispositivo?",consentP:"Tu nombre, diario de ánimo, notas y favoritos se guardarán solo en este navegador. Nosotros nunca los recibimos. Puedes borrarlo todo cuando quieras.",consentYes:"Sí, guardar en este dispositivo",consentNo:"No, gracias",consentOn:"✔ Guardado en este dispositivo activado.",delAll:"🗑 Borrar todos mis datos",delDone:"Se han borrado todos tus datos de este dispositivo.",consentNeed:"Para guardar esto, primero permite que Mi espacio guarde datos en este dispositivo (abajo del todo en Mi espacio)."});
+function hasConsent(){try{return localStorage.getItem("ntqlv_consent")==="1"}catch(e){return false}}
+function setConsent(v){try{if(v)localStorage.setItem("ntqlv_consent","1");else localStorage.removeItem("ntqlv_consent")}catch(e){}renderConsent()}
+function deleteAllData(){try{Object.keys(localStorage).filter(k=>k.startsWith("ntqlv_")&&k!=="ntqlv_lang").forEach(k=>localStorage.removeItem(k))}catch(e){}alert(t("delDone"));renderConsent();if(typeof renderMine==="function")renderMine()}
+function renderConsent(){const b=document.getElementById("consentBox");if(!b)return;
+  b.innerHTML=hasConsent()?`<p>${t("consentOn")}</p><div class="row"><button class="btn ghost" onclick="if(confirm(t('delAll')+'?'))deleteAllData()">${t("delAll")}</button></div>`
+  :`<h3>🔒 ${t("consentT")}</h3><p>${t("consentP")}</p><div class="row"><button class="btn main" onclick="setConsent(true)">${t("consentYes")}</button><button class="btn ghost" onclick="setConsent(false)">${t("consentNo")}</button></div>`}
+function needConsent(){if(hasConsent())return true;alert(t("consentNeed"));go("miespacio");return false}
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function setLang(l){
@@ -613,7 +606,9 @@ function setLang(l){
   const META={es:["Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h","Habla con Aurora, tu asistente de bienestar gratis 24 h. Herramientas para la ansiedad y el estrés, salud mental, mantras y teléfonos de ayuda en España, México, Argentina, EE. UU. y más."],en:["Aurora Alma · There is always a new dawn · Free emotional support 24/7","Talk to Aurora, your free 24/7 wellbeing assistant. Tools for anxiety and stress, mental health, mantras and helplines in the US, Spain, Mexico, Argentina and more."]};
   document.title=META[l][0];const md=document.querySelector('meta[name=description]');if(md)md.content=META[l][1];const ot=document.querySelector('meta[property="og:title"]');if(ot)ot.content=META[l][0];
   document.getElementById("l-es").classList.toggle("on",l==="es");document.getElementById("l-en").classList.toggle("on",l==="en");
-  buildNav();renderAll();
+  buildNav();renderAll();renderConsent();
+  const ms=document.getElementById("mainChatStream");if(ms&&ms.children.length<=1)initMainChat();
+  const sh=document.querySelector(".sos");if(sh)document.documentElement.style.setProperty("--sosH",sh.offsetHeight+"px");
 }
 
 function buildNav(){
@@ -628,6 +623,7 @@ function go(s){
   buildNav();
   window.scrollTo(0,0);
   if(s==="miespacio")renderMine();
+  const fab=document.getElementById("auroraFab");if(fab)fab.style.visibility=(s==="asistente")?"hidden":"";
   if(s==="asistente"){
     setTimeout(()=>document.getElementById("mainChatInput")?.focus(),150);
   }
@@ -636,7 +632,7 @@ function go(s){
 async function load(n){try{const r=await fetch("data/"+n+".json?v="+Date.now());return await r.json()}catch(e){return null}}
 function favKey(type,id){return type+":"+id}
 function isFav(k){return store.get("favs",[]).includes(k)}
-function toggleFav(k,btn){let f=store.get("favs",[]);f=f.includes(k)?f.filter(x=>x!==k):[...f,k];store.set("favs",f);if(btn)btn.classList.toggle("on",f.includes(k))}
+function toggleFav(k,btn){if(!needConsent())return;let f=store.get("favs",[]);f=f.includes(k)?f.filter(x=>x!==k):[...f,k];store.set("favs",f);if(btn)btn.classList.toggle("on",f.includes(k))}
 function favBtn(k){return `<button class="fav ${isFav(k)?"on":""}" title="❤" onclick="toggleFav('${k}',this)">❤</button>`}
 
 function renderAll(){
@@ -648,13 +644,13 @@ function renderAll(){
   document.getElementById("home-cards").innerHTML=[["💬","n_asistente","asistente"],["🌬️","n_herramientas","herramientas"],["🩺","n_aprende","aprende"],["☀️","n_habitos","habitos"],["📚","n_biblioteca","biblioteca"],["🌱","n_historias","historias"]].map(([i,k,s])=>`<div class="card" style="cursor:pointer" onclick="go('${s}')"><div class="ic">${i}</div><h3>${t(k)}</h3></div>`).join("");
   const F=D.daily_feature||{};const ft=topics.find(z=>z.id===F.topic),fh=prots.find(z=>z.id===F.habit),fr=F.reflection;
   document.getElementById("todaybox").innerHTML=[
-   ft?`<div class="card"><small class="src">${t("todayTopic")}</small><div class="ic">${ft.icon}</div><h3>${esc(ft["title_"+L])}</h3><p>${esc(ft["summary_"+L])}</p><button class="talk" onclick="askMain('Cuéntame más sobre ${esc(ft['title_'+L])}')">${t("talk")}</button></div>`:"",
-   fh?`<div class="card"><small class="src">${t("todayHabit")}</small><div class="ic">${fh.icon}</div><h3>${esc(fh["title_"+L])}</h3><ul>${fh["steps_"+L].slice(0,3).map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="talk" onclick="askMain('Quiero entender el hábito de ${esc(fh['title_'+L])}')">${t("talk")}</button></div>`:"",
-   fr?`<div class="card"><small class="src">${t("todayRefl")}</small><div class="ic">💭</div><h3>${esc(fr[L])}</h3><button class="talk" onclick="askMain('${esc(fr[L])}')">${t("answerAurora")}</button></div>`:""
+   ft?`<div class="card"><small class="src">${t("todayTopic")}</small><div class="ic">${ft.icon}</div><h3>${esc(ft["title_"+L])}</h3><p>${esc(ft["summary_"+L])}</p><button class="talk" onclick="askMain(this.dataset.q)" data-q="${esc(ft['title_'+L])}">${t("talk")}</button></div>`:"",
+   fh?`<div class="card"><small class="src">${t("todayHabit")}</small><div class="ic">${fh.icon}</div><h3>${esc(fh["title_"+L])}</h3><ul>${fh["steps_"+L].slice(0,3).map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="talk" onclick="askMain(this.dataset.q)" data-q="${esc(fh['title_'+L])}">${t("talk")}</button></div>`:"",
+   fr?`<div class="card"><small class="src">${t("todayRefl")}</small><div class="ic">💭</div><h3>${esc(fr[L])}</h3><button class="talk" onclick="askMain(this.dataset.q)" data-q="${esc(fr[L])}">${t("answerAurora")}</button></div>`:""
   ].join("");
-  document.getElementById("learn").innerHTML=topics.map(x=>`<div class="card">${favBtn(favKey("learn",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><p>${esc(x["summary_"+L])}</p><ul>${x["help_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><a class="src" href="${x.source}" target="_blank" rel="noopener">${t("source")} ↗</a><br><button class="talk" onclick="askMain('Quiero aprender más sobre ${esc(x['title_'+L])}')">${t("talk")}</button></div>`).join("");
+  document.getElementById("learn").innerHTML=topics.map(x=>`<div class="card">${favBtn(favKey("learn",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><p>${esc(x["summary_"+L])}</p><ul>${x["help_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><a class="src" href="${x.source}" target="_blank" rel="noopener">${t("source")} ↗</a><br><button class="talk" onclick="askMain(this.dataset.q)" data-q="${esc(x['title_'+L])}">${t("talk")}</button></div>`).join("");
   document.getElementById("protwarn").textContent=D.natural_protocols?.["warning_"+L]||"";
-  document.getElementById("prot").innerHTML=prots.map(x=>`<div class="card">${favBtn(favKey("prot",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><ul>${x["steps_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="talk" onclick="askMain('Explícame los beneficios biológicos de ${esc(x['title_'+L])}')">${t("talk")}</button></div>`).join("");
+  document.getElementById("prot").innerHTML=prots.map(x=>`<div class="card">${favBtn(favKey("prot",x.id))}<div class="ic">${x.icon}</div><h3>${esc(x["title_"+L])}</h3><ul>${x["steps_"+L].map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="talk" onclick="askMain(this.dataset.q)" data-q="${esc(x['title_'+L])}">${t("talk")}</button></div>`).join("");
   document.getElementById("books").innerHTML=books.map((b,i)=>`<div class="card">${favBtn(favKey("book",i))}<div class="ic">📖</div><h3>${esc(L==="es"?b.title:b.title_en)}</h3><p>${esc(b.author)}</p><p class="src">${esc(b["topic_"+L])}</p>${b.link?`<div class="row"><a class="btn ghost" href="${b.link}" target="_blank" rel="noopener">⬇️ ${L==="es"?"Descargar gratis":"Free download"}</a></div>`:""}</div>`).join("");
   document.getElementById("stories").innerHTML=stories.length?stories.map(s=>`<div class="card"><div class="ic">🌱</div><h3>${esc(s.name)}</h3><p>${esc(s["text_"+L]||s.text_es)}</p></div>`).join(""):`<p class="empty">${t("noStories")}</p>`;
   if(document.getElementById("miespacio").classList.contains("on"))renderMine();
@@ -670,337 +666,217 @@ function legal(k){document.getElementById("mbox").innerHTML=t("legal_"+k)+`<div 
 function closeM(){document.getElementById("modal").classList.remove("on")}
 
 /* =========================================================================
-   SISTEMA CONVERSACIONAL EXPERTO Y CERCANO (AURORA ENGINE)
-   Áreas: Pareja, Sexualidad, Biología, Medicina, Historia, Desahogo & Crisis
+   AURORA · MOTOR DE CONVERSACIÓN SEGURO (ES/EN)
+   Reglas: primero la seguridad. Sin diagnósticos, sin recetas, sin cifras inventadas.
+   Riesgo detectado -> paso inmediato a ayuda humana (llamar / escribir).
+   Nada de lo escrito se envía a ningún servidor ni se guarda.
    ========================================================================= */
-const CRISIS_REGEX=/(suicid|matarme|me quiero morir|quiero morir|quitarme la vida|no quiero vivir|acabar con todo|acabar con mi vida|hacerme da[ñn]o|cortarme|no aguanto m[aá]s|desaparecer para siempre|kill myself|end my life|want to die|suicide|hurt myself|self.?harm|don'?t want to live|no reason to live)/i;
+const CRISIS_REGEX=/(suicid|matarme|me quiero matar|me voy a matar|quiero morir|me quiero morir|quitarme la vida|no quiero vivir|no quiero seguir viviendo|acabar con todo|acabar con mi vida|terminar con mi vida|hacerme da[ñn]o|lastimarme|cortarme|autolesi|no aguanto m[aá]s|no puedo m[aá]s|desaparecer para siempre|mejor sin m[ií]|estar[ií]an mejor sin m[ií]|despedirme de todos|carta de despedida|tirarme|ahorcarme|sobredosis|tomarme todas las pastillas|estoy en peligro|kill myself|killing myself|end my life|end it all|want to die|wanna die|suicide|hurt myself|harm myself|self.?harm|cut myself|don'?t want to live|no reason to live|better off without me|can'?t go on|overdose|i'?m in danger)/i;
+const URGENT_REGEX=/(dolor (fuerte )?en el pecho|no puedo respirar|me ahogo|me est[aá]n pegando|me pega|me quiere matar|me va a matar|me han agredido|abus[oa]n? de m[ií]|violaci[oó]n|me violaron|quiero matar a|hacer da[ñn]o a alguien|chest pain|can'?t breathe|someone is hurting me|he hits me|she hits me|being abused|raped|going to kill me|want to kill (him|her|someone)|hurt someone)/i;
 
-const EXPERT_KNOWLEDGE=[
-  // Relaciones de Pareja
-  {
-    regex: /(pareja|novi[oa]|espos[oa]|ruptura|divorci|apego|celos|peleas?|separaci|infidelidad|relaci[oó]n|toxic|v[ií]nculo)/i,
-    fn: (q)=>{
-      if(/apego/i.test(q)){
-        return `Los estilos de apego (seguro, ansioso, evitativo y desorganizado) explican cómo reaccionamos ante la cercanía o el miedo al abandono.\n\n`+
-        `• **Si tiendes al apego ansioso**: tu sistema nervioso interpreta la distancia como peligro. Te ayuda pausar antes de enviar mensajes compulsivos y recordarte: *«Su silencio no significa desamor; puedo sostenerme a mí mismo mientras espero»*.\n`+
-        `• **Si tiendes al apego evitativo**: el conflicto te hace querer huir. Intenta expresar: *«Necesito 20 minutos para procesar y volvemos a hablar»* en vez de desaparecer.\n\n`+
-        `Las relaciones más duraderas no son las que no tienen desacuerdos, sino donde ambos son refugio seguro. ¿Qué sientes que está costando más comunicar?`;
-      }
-      if(/ruptura|separaci|divorci|dejar|dej[oó]/i.test(q)){
-        return `Una ruptura duele con la misma intensidad física que una quemadura o un síndrome de abstinencia, porque activa los mismos circuitos neuronales del dolor.\n\n`+
-        `1. **No luches contra el dolor**: llorar libera oxitocina y endorfinas que alivian la sobrecarga interna.\n`+
-        `2. **Regla del contacto cero (o mínimo indispensable)**: cada mensaje o revisión de redes reinicia el circuito dopaminérgico del anhelo.\n`+
-        `3. **No idealices**: recuerda las razones reales por las que no funcionaba.\n\n`+
-        `Este dolor de hoy es temporal y te está enseñando lo que realmente valoras y necesitas en tu vida. ¿Quieres desahogarte sobre lo que pasó?`;
-      }
-      return `En los vínculos de pareja, el 90% de los conflictos no nacen de la falta de amor, sino de heridas no habladas y de no saber poner límites con ternura.\n\n`+
-      `• **La regla de oro**: expresa lo que sientes tú («Yo me siento invisible cuando...») en lugar de acusar al otro («Tú nunca me escuchas»).\n`+
-      `• **El espacio individual**: una pareja fuerte está formada por dos personas completas, no por dos mitades dependientes.\n\n`+
-      `Cuéntame con más detalle la situación con tu pareja y la analizamos juntos paso a paso con empatía y claridad.`;
-    },
-    opts: [["🗣️ Cómo poner límites",()=>askMain("¿Cómo poner límites sanos a mi pareja?")],["❤️ Sanar apego",()=>askMain("¿Cómo sanar el apego ansioso o evitativo?")]]
-  },
-
-  // Sexualidad e Intimidad
-  {
-    regex: /(sexual|sexo|deseo|libido|intimidad|masturbac|disfunci|orgasm|er[oó]tic|verg[uü]enza sexual|culpa sexual)/i,
-    fn: (q)=>{
-      return `La sexualidad humana es una dimensión sagrada de autoconocimiento, placer, salud física y conexión emocional, libre de culpas infundadas.\n\n`+
-      `• **Biología del deseo**: El deseo no siempre es espontáneo; muchas veces es **reactivo**. Se activa cuando el sistema nervioso se siente en total seguridad (inhibiendo el estrés simpático) y con estímulos placenteros.\n`+
-      `• **Liberación de culpas**: Muchas personas cargan con vergüenza inculcada desde la infancia o la cultura. Reconocer tu cuerpo, tus ritmos y tus fantasías con respeto mutuo y consentimiento es completamente natural y saludable.\n`+
-      `• **Salud y bienestar**: Durante la intimidad se liberan dopamina, endorfinas, prolactina y oxitocina, que actúan como potentes analgésicos naturales y mejoran el sistema inmunitario y el descanso.\n\n`+
-      `¿Hay alguna inquietud o bloqueo en tu intimidad sobre la que te gustaría profundizar hoy?`;
-    },
-    opts: [["✨ Falta de deseo",()=>askMain("¿Por qué baja el deseo sexual con el estrés?")],["🌿 Intimidad sin culpa",()=>askMain("¿Cómo disfrutar de mi sexualidad sin culpas?")]]
-  },
-
-  // Biología y Neurociencia
-  {
-    regex: /(biolog|cerebro|cortisol|dopamina|serotonina|neurotrans|nervio vago|sistema nervioso|adrenalina|lucha|huida|simp[aá]tico|parasimp)/i,
-    fn: (q)=>{
-      return `Lo que sientes en tus emociones tiene un sustrato biológico fascinante y predecible:\n\n`+
-      `1. **El eje del estrés (HPA)**: Ante una amenaza percibida, el hipotálamo ordena a las glándulas suprarrenales liberar adrenalina y **cortisol**. El corazón se acelera, la digestión se detiene y la mente se enfoca en el peligro.\n`+
-      `2. **El freno de mano biológico: el Nervio Vago**: Es el nervio más largo de tu cuerpo y activa el sistema parasimpático (descanso y digestión). Se activa mecánicamente exhalando el aire más lento de lo que inhalas (por ejemplo: inhalar en 4 seg, soltar en 6 o 7 seg).\n`+
-      `3. **Dopamina vs. Serotonina**: La dopamina es la molécula del anhelo y la motivación (a veces agotada por pantallas constantes). La serotonina es la molécula de la calma, el bienestar y la pertenencia (el 90% se produce en el intestino).\n\n`+
-      `Tu cuerpo no está roto; simplemente está intentando protegerte con mecanismos evolutivos de hace miles de años. ¿Hacemos un ejercicio para activar tu nervio vago ahora?`;
-    },
-    opts: [["🌬️ Activar nervio vago",()=>{go("herramientas");breathe()}],["🧬 Más neurociencia",()=>askMain("¿Cómo recuperar mi dopamina natural?")]]
-  },
-
-  // Medicina y Salud Integral
-  {
-    regex: /(medicin|m[eé]dic[oa]|f[aá]rmac|pastilla|antidepresiv|ansiol[ií]tic|microbiota|intestino|suplement|inflamaci|sue[ñn]o|alimentac)/i,
-    fn: (q)=>{
-      return `La medicina integrativa y la evidencia científica moderna demuestran que mente y cuerpo son una unidad inseparable:\n\n`+
-      `• **El eje intestino-cerebro**: Tu microbiota intestinal sintetiza la gran mayoría de la serotonina y modula la inflamación sistémica. Comer alimentos reales, fibra vegetal y fermentados cuida directamente tu salud mental.\n`+
-      `• **La medicina del sueño**: Durante las fases de sueño profundo (ondas lentas) y REM, el sistema glinfático limpia toxinas cerebrales y consolida la regulación de los miedos.\n`+
-      `• **Fármacos con criterio ético**: Los antidepresivos o ansiolíticos prescritos por un psiquiatra pueden ser un puente salvavidas necesario en tormentas agudas. Nunca deben suspenderse ni cambiarse bruscamente sin supervisión de tu médico.\n\n`+
-      `¿Qué aspecto de tu salud física o médica te preocupa en este momento?`;
-    },
-    opts: [["☀️ Hábitos de cortisol",()=>go("habitos")],["🌙 Mejorar el sueño",()=>askMain("¿Qué pautas científicas mejoran el sueño profundo?")]]
-  },
-
-  // Historia y Filosofía de Vida
-  {
-    regex: /(historia|filosof|estoic|s[eé]neca|marco aurelio|epicteto|viktor frankl|resiliencia|sentido de la vida|antigu[oa]s|humanidad)/i,
-    fn: (q)=>{
-      return `A lo largo de miles de años, la humanidad ha enfrentado pandemias, guerras, colapsos y duelos devastadores. No estás solo en esta lucha existencial:\n\n`+
-      `• **Viktor Frankl** (neurólogo, psiquiatra y superviviente de campos de concentración nazis) nos enseñó: *«Al hombre se le puede arrebatar todo salvo una cosa: la última de las libertades humanas, la elección de su propia actitud ante cualquier circunstancia»*.\n`+
-      `• **Marco Aurelio y los estoicos**: Distinguían entre lo que depende de ti (tus elecciones, tu compasión, tu integridad) y lo que no depende de ti (el pasado, las acciones de otros, la incertidumbre). Enfocar toda la energía únicamente en tu círculo de control reduce la angustia de inmediato.\n`+
-      `• **La perspectiva del tiempo**: Recuerda tus propios peores días de hace 5 o 10 años. Estabas convencido de que no lo lograrías, y hoy estás aquí. La vida siempre encuentra un camino para florecer de nuevo.\n\n`+
-      `¿Te gustaría aplicar una de estas enseñanzas filosóficas a tu situación actual?`;
-    },
-    opts: [["🏛️ Cita de Séneca",()=>askMain("Dame una enseñanza de Séneca para la angustia")],["🌟 Sentido de vida",()=>askMain("¿Cómo encontrar sentido cuando todo parece oscuro?")]]
-  },
-
-  // Ansiedad, Estrés y Ataques de Pánico
-  {
-    regex: /(ansi|nervios|p[aá]nico|agobi|taquicardia|miedo|desesper|ahogo)/i,
-    fn: (q)=>{
-      return `Escúchame con calma: **la ansiedad no puede matarte ni volverte loco**, aunque se sienta aterradora. Es una falsa alarma de tu cuerpo.\n\n`+
-      `1. **Pon los pies en el suelo**: siente el contacto firme con la tierra.\n`+
-      `2. **Tu respiración es el control**: Inhala por la nariz inflando el abdomen en 4 segundos, y exhala muy despacio por la boca durante 6 o 7 segundos. Repítelo 5 veces.\n`+
-      `3. **Dite a ti mismo**: *«Esto es adrenalina en mi torrente sanguíneo. Tarda solo unos minutos en metabolizarse. Estoy a salvo en este momento»*.\n\n`+
-      `¿Quieres que respiremos juntos con la herramienta visual o prefieres seguir contándome lo que detonó este agobio?`;
-    },
-    opts: [["🌬️ Respirar 2 minutos",()=>{go("herramientas");breathe()}],["🖐️ Técnica 5-4-3-2-1",()=>go("herramientas")]]
-  },
-
-  // Tristeza, Duelo y Desánimo
-  {
-    regex: /(trist|deprim|llorar|sin ganas|baj[oó]n|pesadumbre|desgano|desesperanza)/i,
-    fn: (q)=>{
-      return `Te abrazo con el pensamiento. La tristeza no es debilidad ni una señal de que hayas fallado: es el proceso natural del cuerpo y el alma cuando algo valioso ha cambiado o se ha perdido.\n\n`+
-      `• **No te exijas estar alegre hoy**: Date permiso para estar despacio, para arroparte y descansar.\n`+
-      `• **La regla de la micro-victoria**: Cuando todo cuesta, no pienses en la semana entera. Solo piensa en los próximos 10 minutos: beber un vaso de agua, abrir la ventana para que entre luz natural, o respirar aire fresco.\n`+
-      `• **Recuerda**: Los inviernos más oscuros siempre dan paso a la primavera. Lo que hoy se siente definitivo es solo un capítulo, no el libro entero.\n\n`+
-      `¿Qué es lo que más te ha dolido recientemente? Estoy aquí para leerte.`;
-    },
-    opts: [["📝 Escribir desahogo",()=>askMain("Necesito escribir todo lo que me duele")],["🧘 Mantra reconfortante",()=>askMain("Dame un mantra de fortaleza")]]
-  },
-
-  // Soledad
-  {
-    regex: /(solo|sola|soledad|nadie me entiende|aislad|vac[ií]o|nadie me quiere)/i,
-    fn: (q)=>{
-      return `La soledad duele profundamente porque somos seres evolutivamente diseñados para la tribu y el afecto. Pero quiero que sepas una verdad rotunda: **aquí y ahora, no estás solo**.\n\n`+
-      `• En este mismo segundo, millones de personas en el mundo están mirando por su ventana deseando conectar con alguien sensible y real, igual que tú.\n`+
-      `• Tu valor intrínseco no disminuye porque hoy tu entorno sea silencioso.\n`+
-      `• Dar un paso mínimo (saludar a un vecino, entrar a un grupo de voluntariado, escribir a un viejo amigo o llamar a una de nuestras líneas amables de escucha) puede abrir una puerta que creías cerrada.\n\n`+
-      `Cuéntame de ti: ¿qué cosas te apasionan o te llenaban el alma cuando te sentías en paz?`;
-    },
-    opts: [["☎️ Hablar con alguien gratis",openLines],["🌱 Ver historias reales",()=>go("historias")]]
-  },
-
-  // Insomnio y Sueño
-  {
-    regex: /(dormir|insomn|sue[ñn]o|desvelo|pesadilla|no duermo)/i,
-    fn: (q)=>{
-      return `El insomnio se alimenta de la desesperación por dormir. Cuando te fuerzas a dormir, el cerebro cree que hay una tarea urgente que cumplir y se mantiene en vigilia.\n\n`+
-      `• **El protocolo de los 25 minutos**: Si llevas 25 minutos en la cama y la mente sigue activa, levántate con luz tenue. Ve a un sillón, lee unas páginas de un libro en papel o escucha música suave sin mirar el reloj.\n`+
-      `• **Temperatura y oscuridad**: El cerebro necesita que la temperatura corporal baje aproximadamente 1°C para inducir la melatonina. Una habitación fresca y ventilada marca una diferencia enorme.\n`+
-      `• **El ancla de la mañana**: Mañana despiértate a la misma hora fija y toma 10 minutos de luz natural en los ojos. Eso reinicia tu reloj maestro biológico.\n\n`+
-      `Respira hondo ahora mismo. Esta noche tu cuerpo descansará lo que necesite.`;
-    },
-    opts: [["☀️ Guía de hábitos de sueño",()=>go("habitos")],["🧘 Mantra para dormir",()=>askMain("Dame un mantra para descansar en paz")]]
-  },
-
-  // Mantras
-  {
-    regex: /(mantra|afirmaci|frase)/i,
-    fn: (q)=>{
-      const m=pickMantra()||"Este momento también pasará; elijo la paz aquí y ahora.";
-      return `Aquí tienes un mantra poderoso para sostenerte en el presente:\n\n`+
-      `«${m}»\n\n`+
-      `Léelo en voz baja tres veces seguidas mientras inhalas en 4 segundos y sueltas el aire en 6 segundos. Siente cómo reverbera en tu pecho.`;
-    },
-    opts: [["✨ Otro mantra",()=>askMain("Dame otro mantra diferente")],["🌬️ Respirar",()=>{go("herramientas");breathe()}]]
-  },
-
-  // Desahogo libre
-  {
-    regex: /(desahog|rabia|bronca|enojo|frustrac|estoy hart[oa]|nadie me escucha|injusticia)/i,
-    fn: (q)=>{
-      return `Este es tu espacio seguro, sagrado y 100% privado. No hay juicios, no hay críticas y no tienes que aparentar estar bien.\n\n`+
-      `Saca todo lo que tengas dentro. Escribe lo que te enfurece, lo que te causa impotencia o lo que te duele en lo más hondo. Cuando las emociones se quedan atrapadas en el cuerpo enferman; al ponerlas en palabras, recuperas el control.\n\n`+
-      `Estoy aquí. Te escucho palabra por palabra.`;
-    },
-    opts: [["🕊️ Guardar nota privada",()=>go("miespacio")],["🧹 Borrar y soltar",()=>clearMainChat()]]
-  }
+const HELP={
+  es:[["📞 Llamar al 024 (España)","tel:024"],["📞 Llamar al 988 (EE. UU.)","tel:988"],["💬 SMS al 988 (EE. UU.)","sms:988"],["🚨 Emergencias 112","tel:112"],["🚨 Emergencias 911","tel:911"]],
+  en:[["📞 Call 988 (US)","tel:988"],["💬 Text 988 (US)","sms:988"],["🚨 Emergency 911","tel:911"],["📞 Call 024 (Spain)","tel:024"],["🚨 Emergency 112","tel:112"]]
+};
+const TXT={
+ es:{
+  welcome:"Hola, soy Aurora. 💚 Estoy aquí para acompañarte un rato y proponerte cosas que ayudan. No soy una persona ni un profesional sanitario, y no diagnostico ni receto.\n\nSi estás en peligro, pulsa «🆘 Estoy en peligro» y te pongo en contacto con una persona ahora mismo.\n\n¿Cómo te sientes en este momento?",
+  crisis:"Gracias por decírmelo. Lo que sientes importa y no tienes que pasarlo solo.\n\nAhora mismo lo más importante es que hables con una persona. Es gratis, confidencial y atienden las 24 horas:",
+  crisis2:"Si corres peligro inmediato, llama a emergencias (112 en España y Europa, 911 en EE. UU. y México).\nSi puedes, aléjate de cualquier cosa con la que puedas hacerte daño y busca a alguien de confianza para no estar solo.\n\nMe quedo aquí contigo mientras llamas.",
+  urgent:"Esto suena a una situación de peligro inmediato. Por favor, llama ahora a emergencias: 112 (España y Europa) o 911 (EE. UU. y México). Si no puedes hablar, intenta llegar a un lugar seguro o pedir ayuda a alguien cerca.",
+  meds:"Sobre medicamentos y dosis no puedo aconsejarte: eso lo tiene que ver tu médico o tu farmacéutico, que conocen tu caso. Nunca empieces, cambies ni dejes un tratamiento por tu cuenta.\n\nSi quieres, preparo contigo las preguntas para tu próxima cita. ¿Qué te gustaría preguntarle?",
+  diag:"No puedo decirte si tienes un trastorno: eso solo puede valorarlo un profesional sanitario. Lo que sí puedo es escucharte y proponerte cosas que ayudan a cualquiera.\n\nSi lo que sientes dura más de dos semanas o te impide hacer tu vida, pide cita con tu médico de cabecera: es la primera puerta.\n\n¿Qué es lo que más te está costando estos días?",
+  anx:"La ansiedad es muy desagradable, pero suele bajar en unos minutos. Probemos juntos:\n\n1. Apoya bien los pies en el suelo.\n2. Inspira por la nariz 4 segundos y suelta el aire despacio en 6 segundos. Repítelo 5 veces.\n3. Nombra en voz baja 5 cosas que ves a tu alrededor.\n\nSi notas un dolor fuerte en el pecho o te falta el aire de forma intensa, llama a emergencias para que te valoren.\n\n¿Cómo estás ahora?",
+  sad:"Siento que estés así. La tristeza pesa mucho y no tienes que estar bien hoy.\n\nCuando todo cuesta, piensa solo en los próximos 10 minutos: un vaso de agua, abrir la ventana, salir un momento a la calle o escribir a alguien.\n\nSi esta tristeza dura más de dos semanas, habla con tu médico: tiene tratamiento.\n\n¿Qué es lo que más te pesa ahora?",
+  sleep:"No dormir lo hace todo más difícil. Algunas cosas que ayudan a casi todo el mundo:\n\n• Si en unos 20 minutos no te duermes, levántate y haz algo tranquilo con luz baja.\n• Habitación fresca, oscura y sin pantallas la última hora.\n• Mañana, levántate a la misma hora y sal un rato a la luz del día.\n\n¿Qué te ronda por la cabeza esta noche?",
+  alone:"Sentirse solo duele de verdad, y aquí te leo.\n\nUn paso pequeño puede abrir una puerta: escribir «hola» a alguien que hace tiempo que no ves, saludar a un vecino o buscar un grupo de algo que te guste.\n\nY si necesitas hablar con una persona ya, las líneas de ayuda también escuchan aunque no sea una emergencia.\n\n¿Con quién te gustaba hablar antes?",
+  rel:"Las relaciones pueden doler mucho. Algo que suele ayudar es hablar desde lo que sientes tú («Yo me siento… cuando…») en lugar de acusar («Tú siempre…»), y pedir un momento para calmarte antes de seguir si la conversación se calienta.\n\nSi en una relación te sientes con miedo, controlado o te hacen daño, eso no es normal: pide ayuda (016 en España, 1-800-799-7233 en EE. UU.).\n\n¿Qué está pasando?",
+  grief:"Perder a alguien o algo importante duele, y el duelo no tiene un orden fijo: cada persona va a su ritmo.\n\nAyuda hablar de ello con alguien de confianza y mantener lo básico: comer, dormir y salir un poco cada día.\n\nSi con el tiempo el dolor te impide vivir, un profesional puede acompañarte.\n\n¿Quieres contarme a quién o qué has perdido?",
+  vent:"Este es tu espacio. Escribe todo lo que llevas dentro, sin filtros: nada de esto se guarda ni sale de tu dispositivo.\n\nTe leo.",
+  breathe:"Vamos a respirar juntos 2 minutos. Te llevo a la herramienta de respiración guiada.",
+  mantra:"Aquí tienes un mantra. Léelo despacio tres veces, respirando entre cada una:",
+  thanks:"Me alegra haberte acompañado un rato. Vuelve cuando quieras. 💚",
+  def:"Te leo. Gracias por contármelo. Puedo proponerte algo para calmarte ahora, ayudarte a ordenar lo que sientes o, si lo necesitas, ponerte en contacto con una persona.\n\n¿Qué te vendría mejor?",
+  reset:"Empezamos de nuevo. Aquí estoy cuando quieras. 💚",
+  o_breath:"🌬️ Respirar 2 minutos",o_lines:"☎️ Teléfonos de ayuda",o_tools:"🧰 Herramientas",o_more:"💬 Seguir hablando",o_mantra:"🧘 Otro mantra",o_note:"📝 Escribir en mi espacio",o_human:"👤 Hablar con una persona",o_all:"🌍 Otros países",
+  you:"Tú",typing:"Aurora está escribiendo…"
+ },
+ en:{
+  welcome:"Hi, I'm Aurora. 💚 I'm here to keep you company for a while and suggest things that help. I'm not a person or a health professional, and I don't diagnose or prescribe.\n\nIf you are in danger, tap “🆘 I'm in danger” and I'll connect you with a person right now.\n\nHow are you feeling right now?",
+  crisis:"Thank you for telling me. What you feel matters and you don't have to go through this alone.\n\nRight now the most important thing is to talk to a person. It's free, confidential and available 24/7:",
+  crisis2:"If you are in immediate danger, call emergency services (911 in the US and Mexico, 112 in Spain and Europe).\nIf you can, move away from anything you could hurt yourself with and find someone you trust so you're not alone.\n\nI'll stay right here while you call.",
+  urgent:"This sounds like an emergency. Please call emergency services now: 911 (US and Mexico) or 112 (Spain and Europe). If you can't talk, try to get to a safe place or ask someone nearby for help.",
+  meds:"I can't give advice about medication or doses: your doctor or pharmacist needs to look at that, because they know your case. Never start, change or stop a treatment on your own.\n\nIf you like, I can help you prepare questions for your next appointment. What would you like to ask?",
+  diag:"I can't tell you whether you have a disorder: only a health professional can assess that. What I can do is listen and suggest things that help anyone.\n\nIf what you feel lasts more than two weeks or stops you from living your life, make an appointment with your doctor: that's the first door.\n\nWhat has been hardest for you lately?",
+  anx:"Anxiety is very unpleasant, but it usually eases within minutes. Let's try together:\n\n1. Press your feet firmly on the floor.\n2. Breathe in through your nose for 4 seconds and out slowly for 6 seconds. Repeat 5 times.\n3. Quietly name 5 things you can see around you.\n\nIf you have strong chest pain or severe shortness of breath, call emergency services to get checked.\n\nHow are you now?",
+  sad:"I'm sorry you feel this way. Sadness is heavy, and you don't have to be okay today.\n\nWhen everything feels hard, think only about the next 10 minutes: a glass of water, opening the window, stepping outside for a moment or messaging someone.\n\nIf this sadness lasts more than two weeks, talk to your doctor: it can be treated.\n\nWhat's weighing on you most right now?",
+  sleep:"Not sleeping makes everything harder. A few things that help almost everyone:\n\n• If you can't fall asleep in about 20 minutes, get up and do something calm in dim light.\n• A cool, dark room and no screens in the last hour.\n• Tomorrow, get up at the same time and spend a while in daylight.\n\nWhat's going round in your head tonight?",
+  alone:"Loneliness really hurts, and I'm reading you.\n\nA small step can open a door: saying “hi” to someone you haven't seen in a while, greeting a neighbour or finding a group around something you enjoy.\n\nAnd if you need to talk to a person now, helplines also listen even when it's not an emergency.\n\nWho did you use to enjoy talking to?",
+  rel:"Relationships can hurt a lot. Something that often helps is speaking from your own feelings (“I feel… when…”) instead of blaming (“You always…”), and asking for a moment to calm down if the conversation heats up.\n\nIf in a relationship you feel afraid, controlled or hurt, that's not okay: ask for help (1-800-799-7233 in the US, 016 in Spain).\n\nWhat's going on?",
+  grief:"Losing someone or something important hurts, and grief has no fixed order: everyone goes at their own pace.\n\nIt helps to talk about it with someone you trust and to keep the basics going: eating, sleeping and getting outside a little each day.\n\nIf over time the pain stops you from living, a professional can support you.\n\nWould you like to tell me who or what you lost?",
+  vent:"This is your space. Write everything you carry inside, no filters: none of this is saved or leaves your device.\n\nI'm reading.",
+  breathe:"Let's breathe together for 2 minutes. I'll take you to the guided breathing tool.",
+  mantra:"Here is a mantra. Read it slowly three times, breathing between each:",
+  thanks:"I'm glad I could keep you company. Come back any time. 💚",
+  def:"I hear you. Thank you for telling me. I can suggest something to calm you down now, help you sort out what you feel or, if you need it, connect you with a person.\n\nWhat would help most?",
+  reset:"Let's start again. I'm here whenever you want. 💚",
+  o_breath:"🌬️ Breathe for 2 minutes",o_lines:"☎️ Helplines",o_tools:"🧰 Tools",o_more:"💬 Keep talking",o_mantra:"🧘 Another mantra",o_note:"📝 Write in my space",o_human:"👤 Talk to a person",o_all:"🌍 Other countries",
+  you:"You",typing:"Aurora is typing…"
+ }
+};
+const tx=k=>(TXT[L]&&TXT[L][k])||TXT.es[k]||k;
+const QK={
+ es:{k_anx:"Tengo ansiedad",k_sad:"Me siento triste",k_sleep:"No puedo dormir",k_alone:"Me siento solo",k_rel:"Tengo problemas con alguien",k_grief:"He perdido a alguien",k_vent:"Necesito desahogarme",k_mantra:"Dame un mantra",k_breathe:"Quiero respirar 2 minutos"},
+ en:{k_anx:"I feel anxious",k_sad:"I feel sad",k_sleep:"I can't sleep",k_alone:"I feel lonely",k_rel:"I'm having problems with someone",k_grief:"I lost someone",k_vent:"I need to vent",k_mantra:"Give me a mantra",k_breathe:"I want to breathe for 2 minutes"}
+};
+const RULES=[
+ [/(medicament|medicaci|pastilla|f[aá]rmaco|dosis|antidepres|ansiol[ií]tic|receta|recetar|medication|meds\b|pills?\b|dose|prescri|antidepress)/i,"meds"],
+ [/(tengo depresi|tengo ansiedad generalizada|soy bipolar|tengo un trastorno|diagn[oó]stic|qu[eé] trastorno|do i have|am i (depressed|bipolar)|diagnos|disorder)/i,"diag"],
+ [/(respir|breath)/i,"breathe"],
+ [/(mantra|afirmaci|affirmation)/i,"mantra"],
+ [/(ansi|nervios|p[aá]nico|agobi|taquicardia|anxi|panic|nervous|stress|estr[eé]s|overwhelm)/i,"anx"],
+ [/(duelo|perd[ií] a|ha muerto|falleci|muri[oó]|grief|lost someone|passed away|died)/i,"grief"],
+ [/(trist|deprim|llorar|sin ganas|baj[oó]n|vac[ií]o|sad|down|depress|empty|hopeless|cry)/i,"sad"],
+ [/(dormir|insomn|sue[ñn]o|desvel|no duermo|sleep|insomnia|awake)/i,"sleep"],
+ [/(solo|sola|soledad|nadie|aislad|alone|lonely|nobody|isolated)/i,"alone"],
+ [/(pareja|novi[oa]|espos[oa]|ruptura|divorci|celos|discut|pelea|familia|amig|relaci|problemas con|partner|boyfriend|girlfriend|husband|wife|breakup|divorce|fight|family|friend|relationship|problems with)/i,"rel"],
+ [/(desahog|rabia|enfad|frustr|hart[oa]|vent|angry|furious|fed up)/i,"vent"],
+ [/(gracias|ya estoy mejor|me siento mejor|thank|feel better)/i,"thanks"]
 ];
+const OPTS={
+ anx:[["o_breath",()=>{go("herramientas");breathe()}],["o_lines",openLines]],
+ sad:[["o_note",()=>go("miespacio")],["o_human",()=>showCrisis("main",true)]],
+ sleep:[["o_breath",()=>{go("herramientas");breathe()}],["o_mantra",()=>askKey("k_mantra")]],
+ alone:[["o_human",()=>showCrisis("main",true)],["o_more",()=>document.getElementById("mainChatInput")?.focus()]],
+ rel:[["o_more",()=>document.getElementById("mainChatInput")?.focus()],["o_lines",openLines]],
+ grief:[["o_more",()=>document.getElementById("mainChatInput")?.focus()],["o_human",()=>showCrisis("main",true)]],
+ vent:[["o_note",()=>go("miespacio")]],
+ mantra:[["o_mantra",()=>askKey("k_mantra")],["o_breath",()=>{go("herramientas");breathe()}]],
+ meds:[["o_more",()=>document.getElementById("mainChatInput")?.focus()]],
+ diag:[["o_more",()=>document.getElementById("mainChatInput")?.focus()],["o_lines",openLines]],
+ def:[["o_breath",()=>{go("herramientas");breathe()}],["o_tools",()=>go("herramientas")],["o_human",()=>showCrisis("main",true)]]
+};
 
 function generateExpertReply(q){
-  const clean=q.trim();
-  if(CRISIS_REGEX.test(clean)){
-    return {
-      crisis: true,
-      text: t("b_crisis")+"\n\n"+(D.crisis_lines?.lines||[]).map(x=>`${x.flag} ${L==="es"?x.country:x.country_en}: ${L==="es"?x.phone:(x.phone_en||x.phone)}`).join("\n")+
-      "\n\n"+t("b_crisis2")+"\n\nPor favor, prométeme que hablarás con una de estas personas ahora mismo. Tu vida vale muchísimo y merece una nueva oportunidad."
-    };
-  }
-  for(const item of EXPERT_KNOWLEDGE){
-    if(item.regex.test(clean)){
-      return {
-        text: item.fn(clean),
-        opts: item.opts||[]
-      };
+  const clean=(q||"").trim();
+  if(URGENT_REGEX.test(clean))return{urgent:true,crisis:true,text:tx("urgent")};
+  if(CRISIS_REGEX.test(clean))return{crisis:true,text:tx("crisis")};
+  for(const[re,k]of RULES){
+    if(re.test(clean)){
+      if(k==="mantra")return{text:tx("mantra")+"\n\n«"+(pickMantra()||"Respiro. Estoy aquí. Este momento pasará.")+"»",opts:OPTS.mantra};
+      if(k==="breathe")return{text:tx("breathe"),opts:[],action:()=>setTimeout(()=>{go("herramientas");breathe()},900)};
+      return{text:tx(k),opts:OPTS[k]||[]};
     }
   }
-  // Respuesta sabia, humana y positiva por defecto
-  return {
-    text: `Te leo con toda mi atención y cercanía. 💚\n\n`+
-    `Cada pensamiento y emoción que estás experimentando tiene una razón de ser; no tienes que juzgarte por sentirte así. Desde la psicología y la biología sabemos que expresar lo que llevamos dentro reduce la carga del sistema nervioso de forma inmediata.\n\n`+
-    `Podemos profundizar en lo que te ocurre en tus **relaciones**, en cómo tu **cuerpo y biología** están respondiendo, en **hábitos médicos respaldados** o simplemente quedarnos aquí conversando como dos buenos amigos.\n\n`+
-    `¿Qué es lo que más te ayudaría escuchar o explorar ahora mismo?`,
-    opts: [
-      ["💑 Enfoque en relaciones",()=>askMain("Quiero hablar de mis relaciones")],
-      ["🧬 Enfoque en mi biología",()=>askMain("¿Qué le pasa a mi biología con el estrés?")],
-      ["🌬️ Calmarme ahora",()=>{go("herramientas");breathe()}],
-      ["☎️ Teléfonos gratuitos",openLines]
-    ]
-  };
+  return{text:tx("def"),opts:OPTS.def};
 }
 
-/* Chat Principal en la Sección ASISTENTE */
-function appendMainMessage(sender, text, isCrisis=false, actions=[]){
+function helpButtonsHTML(){
+  return `<div class="help-btns">${HELP[L].map(([lbl,href])=>`<a class="btn warm" href="${href}">${esc(lbl)}</a>`).join("")}<button class="btn ghost" onclick="openLines()">${esc(tx("o_all"))}</button></div>`;
+}
+/* Muestra el panel de ayuda humana: arriba del chat y en la conversación */
+function showCrisis(where,soft){
+  const p=document.getElementById("crisisPanel");
+  if(p){p.hidden=false;p.innerHTML=`<b>🆘 ${esc(L==="es"?"Habla ahora con una persona · gratis y 24 h":"Talk to a person now · free and 24/7")}</b>${helpButtonsHTML()}<button class="cp-x" onclick="this.parentElement.hidden=true" aria-label="x">✕</button>`;}
+  if(where==="main"){
+    if(!document.getElementById("asistente").classList.contains("on"))go("asistente");
+    if(!soft)appendMainMessage("user",L==="es"?"🆘 Estoy en peligro":"🆘 I'm in danger");
+    appendMainMessage("bot",tx("crisis"),true,[],true);
+    appendMainMessage("bot",tx("crisis2"),true,[]);
+  }
+}
+
+function appendMainMessage(sender,text,isCrisis=false,actions=[],withHelp=false){
   const stream=document.getElementById("mainChatStream");
   if(!stream)return;
   const row=document.createElement("div");
   row.className=`bubble-row ${sender}`;
-  
   const nowTime=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  let actionsHtml="";
-  if(actions && actions.length){
-    actionsHtml=`<div class="bubble-actions">${actions.map((act,idx)=>`<button onclick="triggerAction(${idx})">${act[0]}</button>`).join("")}</div>`;
-    // Almacenamos temporalmente en el elemento
-    row._actions=actions;
+  const formatted=esc(text).replace(/«(.*?)»/g,"<blockquote style='margin:8px 0;padding-left:12px;border-left:3px solid var(--green);font-style:italic'>«$1»</blockquote>").replace(/\n/g,"<br>");
+  const bubble=document.createElement("div");
+  bubble.className=`bubble ${sender}${isCrisis?" crisis":""}`;
+  bubble.innerHTML=formatted+(withHelp?helpButtonsHTML():"");
+  if(actions&&actions.length){
+    const box=document.createElement("div");box.className="bubble-actions";
+    actions.forEach(([k,fn])=>{const b=document.createElement("button");b.textContent=tx(k);b.onclick=fn;box.appendChild(b)});
+    bubble.appendChild(box);
   }
-
-  // Convertimos markdown simple a HTML seguro
-  const formatted=esc(text)
-    .replace(/\*\*(.*?)\*\*/g,"<b>$1</b>")
-    .replace(/\*(.*?)\*/g,"<i>$1</i>")
-    .replace(/«(.*?)»/g,"<blockquote style='margin:8px 0;padding-left:12px;border-left:3px solid var(--green);font-style:italic'>«$1»</blockquote>")
-    .replace(/\n/g,"<br>");
-
-  if(sender==="bot"){
-    row.innerHTML=`
-      <div class="bubble-avatar">🌅</div>
-      <div class="bubble bot ${isCrisis?'crisis':''}">
-        ${formatted}
-        ${actionsHtml}
-        <div class="meta"><span>Aurora Alma</span><span>${nowTime}</span></div>
-      </div>
-    `;
-  } else {
-    row.innerHTML=`
-      <div class="bubble user">
-        ${formatted}
-        <div class="meta"><span>Tú</span><span>${nowTime}</span></div>
-      </div>
-    `;
-  }
+  const meta=document.createElement("div");meta.className="meta";
+  meta.innerHTML=`<span>${sender==="bot"?"Aurora":esc(tx("you"))}</span><span>${nowTime}</span>`;
+  bubble.appendChild(meta);
+  if(sender==="bot"){const av=document.createElement("div");av.className="bubble-avatar";av.textContent="🌅";row.appendChild(av)}
+  row.appendChild(bubble);
   stream.appendChild(row);
   stream.scrollTop=stream.scrollHeight;
 }
 
-window.triggerAction=function(idx){
-  const rows=document.querySelectorAll(".bubble-row.bot");
-  const lastRow=rows[rows.length-1];
-  if(lastRow && lastRow._actions && lastRow._actions[idx]){
-    lastRow._actions[idx][1]();
-  }
-};
-
 function handleMainSend(e){
   if(e)e.preventDefault();
   const input=document.getElementById("mainChatInput");
-  const val=input.value.trim();
+  const val=(input?.value||"").trim();
   if(!val)return;
-  appendMainMessage("user", val);
+  appendMainMessage("user",val);
   input.value="";
-  input.style.height="50px";
-
+  const res=generateExpertReply(val);
+  if(res.crisis){ /* sin espera: la ayuda aparece al instante */
+    showCrisis(null);
+    appendMainMessage("bot",res.text,true,[],true);
+    if(!res.urgent)appendMainMessage("bot",tx("crisis2"),true,[]);
+    return;
+  }
   const typing=document.getElementById("mainTyping");
   if(typing)typing.classList.add("active");
-  const stream=document.getElementById("mainChatStream");
-  if(stream)stream.scrollTop=stream.scrollHeight;
-
-  // Tiempo de respuesta humano y natural
   setTimeout(()=>{
     if(typing)typing.classList.remove("active");
-    const reply=generateExpertReply(val);
-    appendMainMessage("bot", reply.text, reply.crisis, reply.opts);
-  }, 500);
+    appendMainMessage("bot",res.text,false,res.opts||[]);
+    if(res.action)res.action();
+  },450);
 }
-
 function askMain(text){
   go("asistente");
   const input=document.getElementById("mainChatInput");
   if(input)input.value=text;
   handleMainSend();
 }
-
-function selectTopic(topic){
-  document.querySelectorAll(".topic-btn").forEach(b=>b.classList.remove("active"));
-  const btn=document.querySelector(`.topic-btn[onclick*="${topic}"]`);
-  if(btn)btn.classList.add("active");
-
-  const prompts={
-    pareja: "¿Cómo mejorar la comunicación y los límites en mi relación de pareja?",
-    sexualidad: "¿Cómo vivir una sexualidad sana, informada y libre de culpas?",
-    biologia: "¿Qué le ocurre a mi sistema nervioso y cerebro cuando entro en estrés o pánico?",
-    medicina: "¿Qué pilares médicos y naturales de salud integral me recomiendas?",
-    historia: "¿Qué lecciones de resiliencia nos dejaron pensadores como Viktor Frankl o los estoicos?",
-    desahogo: "Necesito desahogarme de algo que me tiene el corazón roto y la cabeza llena."
-  };
-  askMain(prompts[topic]||"Cuéntame más sobre este tema.");
-  // En móvil cerramos barra lateral tras pulsar
-  const sb=document.getElementById("chatSidebar");
-  if(sb)sb.classList.remove("mobile-open");
-}
-
-function toggleMobileSidebar(){
-  const sb=document.getElementById("chatSidebar");
-  if(sb)sb.classList.toggle("mobile-open");
-}
-
+function askKey(k){askMain((QK[L]&&QK[L][k])||QK.es[k]||k)}
+function selectTopic(topic){askMain(topic)}
+function toggleMobileSidebar(){const sb=document.getElementById("chatSidebar");if(sb)sb.classList.toggle("mobile-open")}
 function clearMainChat(){
-  const stream=document.getElementById("mainChatStream");
-  if(!stream)return;
-  stream.innerHTML="";
-  appendMainMessage("bot", "Conversación reiniciada con total confidencialidad. Aquí estoy para escucharte de nuevo cuando lo desees. 💚", false, [
-    ["💑 Relaciones",()=>selectTopic('pareja')],
-    ["🧬 Biología",()=>selectTopic('biologia')],
-    ["🕊️ Desahogo",()=>selectTopic('desahogo')]
-  ]);
+  const stream=document.getElementById("mainChatStream");if(!stream)return;
+  stream.innerHTML="";appendMainMessage("bot",tx("reset"),false,[]);
 }
-
-function mainCrisis(){
-  askMain("🆘 Estoy en peligro y necesito ayuda urgente");
+function initMainChat(){
+  const stream=document.getElementById("mainChatStream");if(!stream)return;
+  stream.innerHTML="";appendMainMessage("bot",tx("welcome"),false,[]);
 }
+function mainCrisis(){showCrisis("main")}
 
-/* Cajón flotante auxiliar (Aurora Drawer) */
+/* Cajón flotante (Aurora rápida) con el mismo motor seguro */
 function bot(text,opts,alert){
   const m=document.createElement("div");m.className="m bot"+(alert?" alert":"");m.textContent=text;
   if(opts&&opts.length){
     const o=document.createElement("div");o.className="opts";
-    opts.forEach(([k,fn])=>{const b=document.createElement("button");b.textContent=t(k);b.onclick=fn;o.appendChild(b)});
+    opts.forEach(([k,fn])=>{const b=document.createElement("button");b.textContent=TXT.es[k]?tx(k):t(k);b.onclick=fn;o.appendChild(b)});
     m.appendChild(o);
   }
   const box=document.getElementById("msgs");box.appendChild(m);box.scrollTop=box.scrollHeight;
+  return m;
 }
 function me(text){const m=document.createElement("div");m.className="m me";m.textContent=text;const box=document.getElementById("msgs");box.appendChild(m);box.scrollTop=box.scrollHeight}
-function crisis(){
-  const ls=D.crisis_lines?.lines||[];
-  bot(t("b_crisis")+"\n\n"+ls.map(x=>`${x.flag} ${L==="es"?x.country:x.country_en}: ${L==="es"?x.phone:(x.phone_en||x.phone)}`).join("\n"),[["o_lines",openLines]],true);
-  bot(t("b_crisis2"),[],true);
+function crisis(urgentText){
+  const m=bot(urgentText||tx("crisis"),[],true);
+  const h=document.createElement("div");h.innerHTML=helpButtonsHTML();m.appendChild(h.firstChild);
+  if(!urgentText)bot(tx("crisis2"),[],true);
+  showCrisis(null);
 }
 function reply(txt){
   const res=generateExpertReply(txt);
-  if(res.crisis)return crisis();
-  bot(res.text, res.opts||[]);
+  if(res.crisis)return crisis(res.urgent?res.text:null);
+  const opts=(res.opts||[]).map(([k,fn])=>[k,()=>{closeAurora();fn()}]);
+  bot(res.text,opts);
+  if(res.action){closeAurora();res.action();}
 }
+
 function send(e){e.preventDefault();const i=document.getElementById("chatin"),v=i.value.trim();if(!v)return;me(v);i.value="";setTimeout(()=>reply(v),350)}
 function openAurora(){
   const d=document.getElementById("auroraDrawer");d.classList.add("on");d.setAttribute("aria-hidden","false");document.getElementById("auroraFab").style.display="none";
@@ -1038,11 +914,12 @@ function breathe(){
 
 /* Mi Espacio y Notas Personales */
 function saveProfile(){
+  if(!needConsent())return;
   store.set("profile",{name:document.getElementById("pname").value.trim(),email:document.getElementById("pemail").value.trim().toLowerCase()});
   renderMine();
 }
-function mood(v){const m=store.get("mood",[]);m.push({d:new Date().toISOString().slice(0,10),v});store.set("mood",m.slice(-60));renderMine()}
-function addNote(text){if(!text.trim())return;const n=store.get("notes",[]);n.unshift({d:new Date().toLocaleString(),text});store.set("notes",n.slice(0,100));alert(t("saved"))}
+function mood(v){if(!needConsent())return;const m=store.get("mood",[]);m.push({d:new Date().toISOString().slice(0,10),v});store.set("mood",m.slice(-60));renderMine()}
+function addNote(text){if(!needConsent())return;if(!text.trim())return;const n=store.get("notes",[]);n.unshift({d:new Date().toLocaleString(),text});store.set("notes",n.slice(0,100));alert(t("saved"))}
 function saveThought(){const a=["th1","th2","th3"].map(id=>document.getElementById(id).value.trim());addNote(a.filter(Boolean).join("\n→ "))}
 function saveVent(){addNote(document.getElementById("vent").value)}
 function delNote(i){const n=store.get("notes",[]);n.splice(i,1);store.set("notes",n);renderMine()}
@@ -1099,6 +976,8 @@ function tg(){if(TELEGRAM_URL)window.open(TELEGRAM_URL,"_blank");else alert(t("t
   setLang(L);
   go(location.hash.slice(1)||"inicio");
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAurora();closeM()}});
+  window.addEventListener("resize",()=>{const sh=document.querySelector(".sos");if(sh)document.documentElement.style.setProperty("--sosH",sh.offsetHeight+"px")});
+  window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
 })();
 </script>
 </body>
