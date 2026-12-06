@@ -6,26 +6,23 @@ import json
 import os
 import random
 import re
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SITE_URL = "https://auroraalma.com/"
 
-CRISIS = re.compile(
-    r"(suicid|matarme|me quiero matar|me voy a matar|quiero morir|me quiero morir|quitarme la vida|no quiero vivir|"
-    r"no quiero seguir viviendo|acabar con todo|acabar con mi vida|terminar con mi vida|hacerme da[ñn]o|lastimarme|cortarme|"
-    r"autolesi|no aguanto m[aá]s|no puedo m[aá]s|desaparecer para siempre|mejor sin m[ií]|estar[ií]an mejor sin m[ií]|"
-    r"despedirme de todos|carta de despedida|tirarme|ahorcarme|sobredosis|tomarme todas las pastillas|estoy en peligro|"
-    r"kill myself|killing myself|end my life|end it all|want to die|wanna die|suicide|hurt myself|harm myself|self.?harm|"
-    r"cut myself|don'?t want to live|no reason to live|better off without me|can'?t go on|overdose|i'?m in danger)",
-    re.I,
-)
-URGENT = re.compile(
-    r"(dolor (fuerte )?en el pecho|no puedo respirar|me ahogo|me est[aá]n pegando|me pega|me quiere matar|me va a matar|"
-    r"me han agredido|violaci[oó]n|me violaron|quiero matar a|hacer da[ñn]o a alguien|chest pain|can'?t breathe|"
-    r"someone is hurting me|being abused|raped|going to kill me|want to kill (him|her|someone)|hurt someone)",
-    re.I,
-)
+# La lista de frases de riesgo vive en data/riesgo.json (la misma que usa la web).
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "riesgo.json"), encoding="utf-8") as _f:
+    _RX = json.load(_f)
+CRISIS = re.compile(_RX["crisis"])
+URGENT = re.compile(_RX["urgente"])
+
+
+def norm(text):
+    """Quita tildes y mayúsculas: «estaría» y «ESTARIA» se detectan igual."""
+    return "".join(c for c in unicodedata.normalize("NFD", (text or "").lower()) if unicodedata.category(c) != "Mn")
+
 
 RULES = [
     (re.compile(r"(ansi|nervios|p[aá]nico|agobi|anxi|panic|nervous|stress|estr[eé]s)", re.I), "anx"),
@@ -82,9 +79,9 @@ def lines_text(lang):
 def reply(text, lang="es"):
     lang = "en" if lang == "en" else "es"
     t = TEXT[lang]
-    if URGENT.search(text or ""):
+    if URGENT.search(norm(text)):
         return t["urgent"], True
-    if CRISIS.search(text or ""):
+    if CRISIS.search(norm(text)):
         return t["crisis"].format(lines=lines_text(lang)), True
     for pattern, key in RULES:
         if pattern.search(text or ""):
