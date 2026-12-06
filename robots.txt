@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://auroraalma.com/sitemap.xml
+Sitemap: https://auroraalma.com/sitemap-guias.xml

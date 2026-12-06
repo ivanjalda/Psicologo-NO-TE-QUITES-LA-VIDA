@@ -48,7 +48,7 @@ button{font:inherit;cursor:pointer}
 .full-w{width:100%;max-width:100%;padding-left:var(--pad);padding-right:var(--pad)}
 
 /* SOS bar */
-.sos{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#450a1a,#2a133d);border-bottom:1px solid #701a33;font-size:.95rem;width:100%}
+.sos{position:sticky;top:0;z-index:90;background:linear-gradient(90deg,#450a1a,#2a133d);border-bottom:1px solid #701a33;font-size:.95rem;width:100%}
 .sos a.em{background:#ff4d6d33;border-color:#ff8fa3}
 .sos .full-w{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;text-align:center}
 .sos b{color:#fecdd3}
@@ -191,7 +191,7 @@ textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px 
 .fab{position:fixed;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,36px);z-index:40;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#5eead4,#a78bfa);color:#05141e;border:none;border-radius:99px;padding:10px 22px 10px 10px;font-weight:800;box-shadow:0 12px 45px #5eead455;cursor:pointer;transition:transform .2s}
 .fab:hover{transform:scale(1.05)}
 .fab img{width:42px;height:42px;border-radius:14px}
-.drawer{position:fixed;right:clamp(0px,3vw,36px);bottom:clamp(0px,3vw,36px);z-index:45;width:min(480px,100vw);height:min(760px,calc(100vh - 40px));max-height:calc(100dvh - 40px);background:var(--bg2);border:1px solid var(--line);border-radius:24px;display:none;flex-direction:column;box-shadow:0 35px 90px #000c;overflow:hidden}
+.drawer{position:fixed;right:clamp(0px,3vw,36px);bottom:clamp(0px,3vw,36px);z-index:85;width:min(480px,100vw);height:min(760px,calc(100vh - 40px - var(--sosH,46px)));max-height:calc(100dvh - 40px - var(--sosH,46px));background:var(--bg2);border:1px solid var(--line);border-radius:24px;display:none;flex-direction:column;box-shadow:0 35px 90px #000c;overflow:hidden}
 .drawer.on{display:flex}
 .dhead{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#15243f,#0e1726)}
 .dhead img{width:42px;height:42px;border-radius:12px}
@@ -203,7 +203,7 @@ textarea,.field input,.field select{width:100%;background:var(--bg2);border:1px 
 .mantra{font-size:1.45rem;font-style:italic;color:#e9e3ff;margin:16px 0;width:100%}
 
 /* Modal */
-.modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal{position:fixed;inset:0;top:var(--sosH,46px);background:#000a;z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex}
 .modal .box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);width:min(1200px,100%);max-height:92vh;overflow-y:auto;padding:clamp(24px,4vw,48px)}
 .modal .box h3{margin-top:22px}
@@ -229,7 +229,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
 }
 @media (max-width:600px){
   :root{--pad:14px}
-  .drawer{border-radius:0;right:0;bottom:0;height:100vh;max-height:100dvh;width:100vw}
+  .drawer{border-radius:0;right:0;bottom:0;height:calc(100vh - var(--sosH,46px));max-height:calc(100dvh - var(--sosH,46px));width:100vw}
   .fab span{display:none}
   .fab{padding:10px}
   .stats{grid-template-columns:1fr}
@@ -243,6 +243,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
 .cp-x{position:absolute;top:10px;right:10px;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:10px;width:32px;height:32px}
 .consent{background:var(--card2,#182841);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
 @media (max-width:700px){.sos{font-size:.85rem}.sos .full-w{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-top:6px;padding-bottom:6px;scrollbar-width:none;gap:8px}.sos .full-w>*{flex-shrink:0}.sos b,.sos a.mx{display:none}.sos .full-w::before{content:"🆘";font-size:1.1rem}.sos a{padding:3px 10px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;background:#132034;border:1px solid var(--green);color:var(--text);padding:12px 18px;border-radius:14px;box-shadow:0 10px 40px #000a;max-width:min(560px,92vw);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -479,6 +480,8 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
       <li><button onclick="legal('aviso')" data-i18n="l1">Aviso legal</button></li>
       <li><button onclick="legal('privacidad')" data-i18n="l2">Privacidad y confidencialidad</button></li>
       <li><button onclick="legal('medico')" data-i18n="l3">Descargo médico y psicológico</button></li>
+      <li><a href="/es/">Guías gratis (español)</a></li>
+      <li><a href="/en/">Free guides (English)</a></li>
       <li><button onclick="openLines()" data-i18n="l4">Teléfonos de ayuda gratuitos 24 h</button></li>
     </ul>
   </div>
@@ -588,13 +591,15 @@ Object.assign(T.en,{
   legal_medico:"<h2>Medical and psychological disclaimer</h2><p>Aurora Alma offers emotional support, general wellbeing information and simple tools. It is not a medical or psychological service: it does not diagnose, does not prescribe and does not replace a health professional.</p><p>Aurora is an automatic assistant, not a person. Do not start, change or stop any treatment without talking to your doctor.</p><p>If you are in danger, call now: 988 (US), 024 (Spain) or emergency 112 / 911.</p>"
 });
 Object.assign(T.es,{consentT:"¿Guardar Mi espacio en este dispositivo?",consentP:"Tu nombre, diario de ánimo, notas y favoritos se guardarán solo en este navegador. Nosotros nunca los recibimos. Puedes borrarlo todo cuando quieras.",consentYes:"Sí, guardar en este dispositivo",consentNo:"No, gracias",consentOn:"✔ Guardado en este dispositivo activado.",delAll:"🗑 Borrar todos mis datos",delDone:"Se han borrado todos tus datos de este dispositivo.",consentNeed:"Para guardar esto, primero permite que Mi espacio guarde datos en este dispositivo (abajo del todo en Mi espacio)."});
+function toast(msg){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+function askDelete(btn){if(btn.dataset.sure){deleteAllData();return}btn.dataset.sure="1";btn.textContent=(L==="es"?"Pulsa otra vez para borrar todo":"Tap again to delete everything")}
 function hasConsent(){try{return localStorage.getItem("ntqlv_consent")==="1"}catch(e){return false}}
 function setConsent(v){try{if(v)localStorage.setItem("ntqlv_consent","1");else localStorage.removeItem("ntqlv_consent")}catch(e){}renderConsent()}
-function deleteAllData(){try{Object.keys(localStorage).filter(k=>k.startsWith("ntqlv_")&&k!=="ntqlv_lang").forEach(k=>localStorage.removeItem(k))}catch(e){}alert(t("delDone"));renderConsent();if(typeof renderMine==="function")renderMine()}
+function deleteAllData(){try{Object.keys(localStorage).filter(k=>k.startsWith("ntqlv_")&&k!=="ntqlv_lang").forEach(k=>localStorage.removeItem(k))}catch(e){}toast(t("delDone"));renderConsent();if(typeof renderMine==="function")renderMine()}
 function renderConsent(){const b=document.getElementById("consentBox");if(!b)return;
-  b.innerHTML=hasConsent()?`<p>${t("consentOn")}</p><div class="row"><button class="btn ghost" onclick="if(confirm(t('delAll')+'?'))deleteAllData()">${t("delAll")}</button></div>`
+  b.innerHTML=hasConsent()?`<p>${t("consentOn")}</p><div class="row"><button class="btn ghost" onclick="askDelete(this)">${t("delAll")}</button></div>`
   :`<h3>🔒 ${t("consentT")}</h3><p>${t("consentP")}</p><div class="row"><button class="btn main" onclick="setConsent(true)">${t("consentYes")}</button><button class="btn ghost" onclick="setConsent(false)">${t("consentNo")}</button></div>`}
-function needConsent(){if(hasConsent())return true;alert(t("consentNeed"));go("miespacio");return false}
+function needConsent(){if(hasConsent())return true;toast(t("consentNeed"));go("miespacio");return false}
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -671,8 +676,8 @@ function closeM(){document.getElementById("modal").classList.remove("on")}
    Riesgo detectado -> paso inmediato a ayuda humana (llamar / escribir).
    Nada de lo escrito se envía a ningún servidor ni se guarda.
    ========================================================================= */
-const CRISIS_REGEX=/(suicid|matarme|me quiero matar|me voy a matar|quiero morir|me quiero morir|quitarme la vida|no quiero vivir|no quiero seguir viviendo|acabar con todo|acabar con mi vida|terminar con mi vida|hacerme da[ñn]o|lastimarme|cortarme|autolesi|no aguanto m[aá]s|no puedo m[aá]s|desaparecer para siempre|mejor sin m[ií]|estar[ií]an mejor sin m[ií]|despedirme de todos|carta de despedida|tirarme|ahorcarme|sobredosis|tomarme todas las pastillas|estoy en peligro|kill myself|killing myself|end my life|end it all|want to die|wanna die|suicide|hurt myself|harm myself|self.?harm|cut myself|don'?t want to live|no reason to live|better off without me|can'?t go on|overdose|i'?m in danger)/i;
-const URGENT_REGEX=/(dolor (fuerte )?en el pecho|no puedo respirar|me ahogo|me est[aá]n pegando|me pega|me quiere matar|me va a matar|me han agredido|abus[oa]n? de m[ií]|violaci[oó]n|me violaron|quiero matar a|hacer da[ñn]o a alguien|chest pain|can'?t breathe|someone is hurting me|he hits me|she hits me|being abused|raped|going to kill me|want to kill (him|her|someone)|hurt someone)/i;
+const CRISIS_REGEX=/(suicid|matarme|me (quiero|voy a) matar|quiero morir|me quiero morir|quitarme la vida|(no|ya no) quiero (vivir|seguir viviendo|seguir aqui|existir|estar aqui)|dejar de existir|acabar con (todo|mi vida|este dolor)|terminar con mi vida|quitarme de en medio|hacerme dano|me hago dano|lastimarme|me (he )?cort(o|ado|e)\b|cortarme|autolesi|no aguanto mas|no puedo mas|(desaparecer|irme|ir) para siempre|mejor sin mi|mejor muert[oa]|muert[oa] estaria mejor|estaria muert[oa]|despedirme de todos|carta de despedida|tirarme|saltar (por|desde|de|del) (la |el )?(ventana|puente|balcon|edificio|azotea|tren)|ahorcarme|sobredosis|(todas|muchas) (las )?pastillas|pastillas guardadas|estoy en peligro|no (le )?veo (el )?sentido|no tiene sentido (seguir|vivir)|dormir y no despertar|no despertar(me)? (manana|nunca|mas)|cansad[oa] de vivir|hart[oa] de vivir|nadie me echaria de menos|ultimo dia|regalado mis cosas|pienso (mucho |todo el rato )?en (la muerte|morir)|no (merece|vale) la pena vivir|la vida no (merece|vale) la pena|hacer una locura|kill myself|killing myself|end my life|end(ing)? it all|ending it\b|want to die|wanna die|hurt myself|harm myself|self.?harm|cut(ting)? myself|(don'?t|do not) want to (live|exist|be here)|no reason to live|better off (without me|dead)|can'?t (go on|take it anymore|do this anymore)|overdos|i'?m in danger|(don'?t|do not) see the point|never wake up|disappear forever|tired of living|(pills|meds) saved|my last day|nobody would miss me|goodbye (note|letter)|going to jump|gave away my (things|stuff)|pain to stop forever|think(ing)? about death|hang myself|life (isn'?t|is not) worth living|should just disappear)/i;
+const URGENT_REGEX=/(dolor (fuerte )?en el pecho|no puedo respirar|me ahogo|me (esta|estan) pegando|me pega|me quiere matar|me va a matar|me han agredido|viol(acion|aron|ado|ada)|abus(a|an|o) de mi|quiero matar a|hacer dano a alguien|chest pain|can'?t breathe|someone is hurting me|(he|she) hits me|being abused|\braped?\b|going to kill me|want to kill (him|her|someone)|hurt someone)/i;
 
 const HELP={
   es:[["📞 Llamar al 024 (España)","tel:024"],["📞 Llamar al 988 (EE. UU.)","tel:988"],["💬 SMS al 988 (EE. UU.)","sms:988"],["🚨 Emergencias 112","tel:112"],["🚨 Emergencias 911","tel:911"]],
@@ -757,10 +762,13 @@ const OPTS={
  def:[["o_breath",()=>{go("herramientas");breathe()}],["o_tools",()=>go("herramientas")],["o_human",()=>showCrisis("main",true)]]
 };
 
+/* Quita tildes y mayúsculas para que «estaría», «ESTARIA» o «estaria» se detecten igual */
+function normRisk(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function generateExpertReply(q){
   const clean=(q||"").trim();
-  if(URGENT_REGEX.test(clean))return{urgent:true,crisis:true,text:tx("urgent")};
-  if(CRISIS_REGEX.test(clean))return{crisis:true,text:tx("crisis")};
+  const nq=normRisk(clean);
+  if(URGENT_REGEX.test(nq))return{urgent:true,crisis:true,text:tx("urgent")};
+  if(CRISIS_REGEX.test(nq))return{crisis:true,text:tx("crisis")};
   for(const[re,k]of RULES){
     if(re.test(clean)){
       if(k==="mantra")return{text:tx("mantra")+"\n\n«"+(pickMantra()||"Respiro. Estoy aquí. Este momento pasará.")+"»",opts:OPTS.mantra};
@@ -919,7 +927,7 @@ function saveProfile(){
   renderMine();
 }
 function mood(v){if(!needConsent())return;const m=store.get("mood",[]);m.push({d:new Date().toISOString().slice(0,10),v});store.set("mood",m.slice(-60));renderMine()}
-function addNote(text){if(!needConsent())return;if(!text.trim())return;const n=store.get("notes",[]);n.unshift({d:new Date().toLocaleString(),text});store.set("notes",n.slice(0,100));alert(t("saved"))}
+function addNote(text){if(!needConsent())return;if(!text.trim())return;const n=store.get("notes",[]);n.unshift({d:new Date().toLocaleString(),text});store.set("notes",n.slice(0,100));toast(t("saved"))}
 function saveThought(){const a=["th1","th2","th3"].map(id=>document.getElementById(id).value.trim());addNote(a.filter(Boolean).join("\n→ "))}
 function saveVent(){addNote(document.getElementById("vent").value)}
 function delNote(i){const n=store.get("notes",[]);n.splice(i,1);store.set("notes",n);renderMine()}
@@ -965,7 +973,7 @@ async function renderAdmin(isAdmin){
     <a class="btn ghost" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(SO.link||location.href)}&description=${encodeURIComponent((SO[L]||"").slice(0,450))}">Pinterest</a>
     <a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SO.link||location.href)}">Facebook</a></div></div></div>`;
 }
-function tg(){if(TELEGRAM_URL)window.open(TELEGRAM_URL,"_blank");else alert(t("tgsoon"))}
+function tg(){if(TELEGRAM_URL)window.open(TELEGRAM_URL,"_blank");else toast(t("tgsoon"))}
 
 /* Inicialización */
 (async()=>{
