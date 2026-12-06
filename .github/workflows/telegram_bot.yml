@@ -1,16 +1,15 @@
-name: Aurora en Telegram (responde mensajes)
+name: Aurora en Telegram (cerrado al público)
+
+# SEGURIDAD: el chat personal de Telegram está preparado pero CERRADO.
+# Solo se abrirá con permiso expreso del dueño, después de la revisión de seguridad
+# y con un almacenamiento privado para los datos (nunca GitHub ni su caché).
+# Por eso no tiene horario automático: solo se puede lanzar a mano para pruebas.
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: aurora-telegram
-  cancel-in-progress: false
 
 jobs:
   reply:
@@ -18,19 +17,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Recuperar la lista privada de Telegram
-        uses: actions/cache/restore@v4
-        with:
-          path: .state
-          key: aurora-tg-${{ github.run_id }}
-          restore-keys: aurora-tg-
-      - name: Contestar a cada persona
+      - name: Comprobar si Aurora en Telegram puede abrirse
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          AURORA_TELEGRAM_ABIERTO: ${{ vars.AURORA_TELEGRAM_ABIERTO }}
+          AURORA_ALMACEN_PRIVADO: ${{ secrets.AURORA_ALMACEN_PRIVADO }}
         run: python3 scripts/telegram_bot.py
-      - name: Guardar la lista privada de Telegram
-        if: always() && hashFiles('.state/telegram_state.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .state
-          key: aurora-tg-${{ github.run_id }}-r
