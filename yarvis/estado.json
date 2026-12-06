@@ -1,0 +1,89 @@
+{
+ "negocio": "Aurora Alma",
+ "repo": "Psicologo-NO-TE-QUITES-LA-VIDA",
+ "director": "comun",
+ "director_version": 1,
+ "actualizado": "2026-12-06T20:16:35+00:00",
+ "dominio": null,
+ "web": {
+  "responde": true,
+  "codigo": 200,
+  "boton_cobro_en_portada": false,
+  "redes_enlazadas": {
+   "instagram": false,
+   "facebook": true,
+   "tiktok": false,
+   "youtube": false,
+   "pinterest": true,
+   "threads": false
+  },
+  "url": "https://ivanjalda.github.io/Psicologo-NO-TE-QUITES-LA-VIDA/"
+ },
+ "canales": {
+  "stripe": false,
+  "meta": false,
+  "threads": false,
+  "tiktok": false,
+  "youtube": false,
+  "pinterest": false,
+  "bing": false,
+  "amazon": false,
+  "google_merchant": false,
+  "correo": false,
+  "telegram": true
+ },
+ "automatizaciones": {
+  "director-yarvis.yml": [
+   "11 */3 * * *"
+  ],
+  "mind_update.yml": [
+   "17 6 * * *"
+  ],
+  "telegram_bot.yml": [
+   "*/10 * * * *"
+  ]
+ },
+ "ejecuciones": {
+  "telegram_bot.yml": {
+   "resultado": "success",
+   "fecha": "2026-12-06T19:30:16Z",
+   "fallos_recientes": 0
+  },
+  "mind_update.yml": {
+   "resultado": "success",
+   "fecha": "2026-12-06T15:35:23Z",
+   "fallos_recientes": 0
+  }
+ },
+ "problemas": [],
+ "pendientes": [
+  {
+   "codigo": "dominio",
+   "texto": "Falta dominio propio"
+  },
+  {
+   "codigo": "cobro",
+   "texto": "Falta un sistema de cobro"
+  },
+  {
+   "codigo": "meta",
+   "texto": "Falta publicación automática en Instagram y Facebook"
+  },
+  {
+   "codigo": "tiktok",
+   "texto": "Falta publicación automática en TikTok"
+  },
+  {
+   "codigo": "youtube",
+   "texto": "Falta publicación automática en YouTube"
+  },
+  {
+   "codigo": "pinterest",
+   "texto": "Falta publicación automática en Pinterest"
+  },
+  {
+   "codigo": "bing",
+   "texto": "Falta publicación automática en Bing"
+  }
+ ]
+}
