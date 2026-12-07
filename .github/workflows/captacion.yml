@@ -1,0 +1,61 @@
+name: Captación EE. UU. (seguridad primero)
+
+# 1) Prueba de seguridad: si falla, no se genera ni se publica nada.
+# 2) Páginas de búsqueda en inglés y español + aviso a Bing (IndexNow).
+# 3) Publicación del día con veto del dueño por Telegram; se publica 3 horas después si no la cancela.
+
+on:
+  schedule:
+    - cron: "41 13 * * *"   # 13:41 UTC: mañana en EE. UU. → aviso con veto
+    - cron: "41 16 * * *"   # 3 horas después → publicar si no hubo veto
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aurora-captacion
+  cancel-in-progress: false
+
+jobs:
+  captacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 1. Prueba de seguridad (bloquea todo si falla)
+        run: python tests/test_seguridad.py
+      - name: 2. Páginas de búsqueda ES/EN
+        if: github.event.schedule != '41 16 * * *'
+        run: python scripts/paginas_captacion.py
+      - name: 3. Aviso a Bing (IndexNow)
+        if: github.event.schedule != '41 16 * * *'
+        run: python scripts/indexnow.py
+      - name: 4a. Publicación del día → aviso con veto al dueño
+        if: github.event.schedule != '41 16 * * *'
+        env:
+          AURORA_AVISOS_TOKEN: ${{ secrets.AURORA_AVISOS_TOKEN }}
+          AURORA_AVISOS_CHAT: ${{ secrets.AURORA_AVISOS_CHAT }}
+        run: python scripts/publicador_veto.py --avisar
+      - name: 4b. Publicar si no hubo veto
+        if: github.event.schedule == '41 16 * * *'
+        env:
+          AURORA_AVISOS_TOKEN: ${{ secrets.AURORA_AVISOS_TOKEN }}
+          AURORA_AVISOS_CHAT: ${{ secrets.AURORA_AVISOS_CHAT }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python scripts/publicador_veto.py --publicar
+      - name: Guardar cambios
+        run: |
+          git config user.name "captacion-aurora"
+          git config user.email "actions@users.noreply.github.com"
+          git add en es sitemap-guias.xml data/publicacion_pendiente.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Captación: páginas de búsqueda y publicación del día"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break
+            sleep $((i * 7))
+          done
