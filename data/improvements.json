@@ -55,10 +55,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-07",
+      "changes": [
+        "portada renovada: tema «ansiedad», hábito «sol» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-06 15:35 UTC",
-  "featured": "depresion",
+  "updated": "2026-12-07 19:07 UTC",
+  "featured": "ansiedad",
   "ai_active": false,
   "totals": {
     "mantras": 12,
@@ -77,10 +85,6 @@
     {
       "es": "Publicar las primeras historias reales que lleguen por correo",
       "en": "Publish the first real stories received by email"
-    },
-    {
-      "es": "Conectar el dominio propio cuando se compre",
-      "en": "Connect the own domain once purchased"
     },
     {
       "es": "Activar la clave gratuita de Gemini para que el motor cree contenido nuevo cada día",

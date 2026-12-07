@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "pill": {
-    "es": "Hoy no tienes que arreglarlo todo. Solo el siguiente paso pequeño.",
-    "en": "Today you don't have to fix everything. Just the next small step."
+    "es": "Reto: sal 10 minutos a la luz del día antes de las 10 de la mañana.",
+    "en": "Challenge: get 10 minutes of daylight before 10 a.m."
   },
   "mantra": {
-    "es": "Respiro. Estoy aquí. Este momento pasará.",
-    "en": "I breathe. I am here. This moment will pass.",
+    "es": "Voy paso a paso, y cada paso cuenta.",
+    "en": "I go step by step, and every step counts.",
     "origin": "base"
   }
 }

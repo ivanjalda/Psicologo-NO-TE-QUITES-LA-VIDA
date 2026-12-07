@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 15:35 UTC",
+  "updated": "2026-12-07 19:07 UTC",
   "ok": true,
   "problems": [],
   "fixed": [],
@@ -25,8 +25,8 @@
       "id": "mejora",
       "name_es": "Motor de mejora diaria",
       "name_en": "Daily improvement engine",
-      "role_es": "Hace crecer la web cada día · hoy: portada renovada: tema «depresion», hábito «sueno» y reflexión nueva",
-      "role_en": "Grows the site every day · today: portada renovada: tema «depresion», hábito «sueno» y reflexión nueva",
+      "role_es": "Hace crecer la web cada día · hoy: portada renovada: tema «ansiedad», hábito «sol» y reflexión nueva",
+      "role_en": "Grows the site every day · today: portada renovada: tema «ansiedad», hábito «sol» y reflexión nueva",
       "state": "basico"
     },
     {
@@ -101,6 +101,10 @@
     },
     {
       "date": "2026-12-06",
+      "ok": true
+    },
+    {
+      "date": "2026-12-07",
       "ok": true
     }
   ]
