@@ -181,6 +181,24 @@ def main():
         write(f"{lang}/{cs}.html", page(lang, cs, ca, t["crisis_title"], t["crisis_lead"], body))
         urls.append(f"{SITE}/{lang}/{cs}.html")
         cards.insert(0, f"<a class='card' style='text-decoration:none;color:inherit' href='/{lang}/{cs}.html'><b>☎️ {esc(t['crisis_title'])}</b><p class='small'>{esc(t['crisis_lead'])}</p></a>")
+        # 988 en español (solo en la versión española: comunidad hispana de EE. UU.)
+        if lang == "es":
+            body = ("<h1>988 en español: ayuda gratis las 24 horas en EE. UU.</h1>"
+                    "<p class='lead'>Si vives en Estados Unidos y estás pasando por una crisis, puedes hablar con una persona que habla español. Es gratis y confidencial, y no hace falta hablar inglés.</p>"
+                    "<div class='grid'>"
+                    "<div class='card'><h2 style='margin-top:0'>📞 Llamar</h2><p>Marca <b>988</b> y luego pulsa <b>2</b> para hablar con un consejero en español.</p><div class='btns'><a class='btn c' href='tel:988'>Llamar al 988</a></div></div>"
+                    "<div class='card'><h2 style='margin-top:0'>💬 Mensaje de texto</h2><p>Envía la palabra <b>AYUDA</b> al <b>988</b> para escribir con alguien en español.</p><div class='btns'><a class='btn c' href='sms:988?body=AYUDA'>Enviar «AYUDA» al 988</a></div></div>"
+                    "<div class='card'><h2 style='margin-top:0'>💻 Chat</h2><p>Puedes chatear en español desde la web oficial de la línea 988.</p><div class='btns'><a class='btn b' href='https://988lifeline.org/es/' rel='noopener'>Abrir el chat oficial</a></div></div>"
+                    "</div>"
+                    "<div class='card' style='margin-top:18px'><h2 style='margin-top:0'>Lo que conviene saber</h2><ul>"
+                    "<li>El 988 no es la policía y no es lo mismo que llamar al 911.</li>"
+                    "<li>No hace falta estar pensando en el suicidio: también es para ansiedad muy fuerte, angustia o cuando sientes que la situación te supera.</li>"
+                    "<li>Si hay un peligro inmediato para tu vida o la de otra persona, llama al 911.</li></ul>"
+                    "<p class='small'>Fuente: <a href='https://988lifeline.org/get-help/' rel='noopener'>988lifeline.org</a></p></div>")
+            write("es/988-en-espanol.html", page("es", "988-en-espanol", "crisis-hotlines", "988 en español: llamar, escribir o chatear gratis",
+                                                 "Cómo usar la línea 988 en español en EE. UU.: marca 988 y pulsa 2, o envía AYUDA al 988. Gratis, confidencial y 24 horas.", body))
+            urls.append(f"{SITE}/es/988-en-espanol.html")
+            cards.insert(1, "<a class='card' style='text-decoration:none;color:inherit' href='/es/988-en-espanol.html'><b>🇺🇸 988 en español</b><p class='small'>Marca 988 y pulsa 2, o envía AYUDA al 988. Gratis y 24 horas.</p></a>")
         # Índice de guías
         body = f"<h1>{esc(t['guides'])}</h1><p class='lead'>{esc(t['guides_lead'])}</p><div class='grid'>{''.join(cards)}</div>"
         write(f"{lang}/index.html", page(lang, "", "", t["guides"], t["guides_lead"], body, faq=True))
