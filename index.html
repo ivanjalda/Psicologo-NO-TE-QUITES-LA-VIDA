@@ -218,6 +218,10 @@ footer ul{list-style:none}
 footer button{background:none;border:none;color:var(--green);padding:4px 0;cursor:pointer}
 .empty{color:var(--muted);font-style:italic}
 
+/* Hero Badges Container */
+.hero-badges{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--soft);padding:8px 16px;border-radius:99px;font-size:.9rem;font-weight:600}
+
 /* Responsivo Móvil 100% Ancho */
 @media (max-width:960px){
   .hero,.plans,footer .full-w{grid-template-columns:1fr}
@@ -236,6 +240,8 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
   .stats{grid-template-columns:1fr}
   .bubble{max-width:92%}
   .chat-app{border-radius:16px;margin-top:10px}
+  .hero-badges{gap:10px}
+  .hero-badge{font-size:.82rem;padding:6px 12px}
 }
 .crisis-panel{position:relative;width:100%;margin:16px 0;background:linear-gradient(90deg,#4a0d1f,#2a133d);border:1px solid #ff8fa3;border-radius:18px;padding:16px 50px 16px 18px}
 .crisis-panel b{color:#ffe4e6;font-size:1.05rem}
@@ -278,6 +284,14 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
         <button class="btn warm" onclick="openLines()" data-i18n="cta2">☎️ Teléfonos de ayuda</button>
         <button class="btn ghost" onclick="go('herramientas')" data-i18n="cta3">🌬️ Calmarme en 2 minutos</button>
       </div>
+      
+      <!-- Contenedor HTML con las tres insignias solicitadas -->
+      <div class="hero-badges">
+        <div class="hero-badge">✨ <span data-i18n="badge1">100% Gratuito y sin registro</span></div>
+        <div class="hero-badge">🔒 <span data-i18n="badge2">Privacidad total en tu dispositivo</span></div>
+        <div class="hero-badge">🛡️ <span data-i18n="badge3">Teléfonos oficiales verificados 24/7</span></div>
+      </div>
+
       <p class="offer" data-i18n="offer">✅ Gratis para siempre, sin registro: Aurora, herramientas y teléfonos de ayuda · Para cualquier persona que lo esté pasando mal o quiera cuidar su mente · Premium opcional próximamente</p>
       <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p><small style="display:block;margin-top:16px" data-i18n="mantratitle">MANTRA DE HOY</small><p class="mantra" id="mantraToday" style="margin:8px 0 0">…</p></div>
     </div>
@@ -583,7 +597,7 @@ Object.assign(T.en,{
   tp_anx:"Anxiety and nerves",tp_anx_s:"Calm your body now",tp_sad:"Sadness and low mood",tp_sad_s:"Small steps",tp_sleep:"Sleep",tp_sleep_s:"When your mind won't stop",tp_alone:"Loneliness",tp_alone_s:"Reconnect",tp_rel:"Relationships",tp_rel_s:"Talking and boundaries",tp_grief:"Grief and loss",tp_grief_s:"At your own pace",tp_vent:"Let it out",tp_vent_s:"Get it all out",
   crisisbtn:"🆘 I'm in danger",botlabel:"Automatic assistant · not a person",topicsBtn:"📚 Topics",resetBtn:"🧹 Start over",sosBtn:"☎️ Help now",
   qp1:"😰 I feel anxious",qp2:"😔 I feel sad",qp3:"🌙 I can't sleep",qp4:"💬 Problems with someone",qp5:"🧘 Give me a mantra",qp6:"🌬️ Breathe for 2 minutes",
-  mainph:"Write how you feel… (Enter to send)",sendbtn:"Send",
+  mainph:"Write how you feel…",sendbtn:"Send",
   sos:"In danger right now? Call for free:",contactL:"Contact",rights:"All rights reserved.",footLegal:"Legal and help",footPriv:"Your privacy",
   foot1:"An emotional support and wellbeing information space. It does not replace a health professional. If you are in immediate danger, call your local emergency number.",
   foot2:"No tracking cookies. Conversations with Aurora are not saved. Your notes and mood diary are only stored on your own device if you agree, and you can delete them at any time.",
@@ -592,7 +606,8 @@ Object.assign(T.en,{
   legal_privacidad:"<h2>Privacy policy</h2><p><b>What you write to Aurora is not saved or sent to any server:</b> the conversation only lives on screen and disappears when you close or reload the page.</p><p><b>My space</b> (name, mood diary, notes and favourites) is only stored in your own browser, and only if you agree first. We never receive it. You can delete everything at any time with the “Delete all my data” button.</p><p>We use no tracking cookies or ads, and we do not sell data. If we ever enable account-based services (daily email, Telegram or chat with memory), we will ask for your clear permission first, store the data in a private, protected place (never in a public repository) and let you delete it whenever you want.</p><p>If you email us, we only use your address to reply. Controller: Community16 LLC · info@auroraalma.com.</p>",
   legal_medico:"<h2>Medical and psychological disclaimer</h2><p>Aurora Alma offers emotional support, general wellbeing information and simple tools. It is not a medical or psychological service: it does not diagnose, does not prescribe and does not replace a health professional.</p><p>Aurora is an automatic assistant, not a person. Do not start, change or stop any treatment without talking to your doctor.</p><p>If you are in danger, call now: 988 (US), 024 (Spain) or emergency 112 / 911.</p>"
 });
-Object.assign(T.es,{consentT:"¿Guardar Mi espacio en este dispositivo?",consentP:"Tu nombre, diario de ánimo, notas y favoritos se guardarán solo en este navegador. Nosotros nunca los recibimos. Puedes borrarlo todo cuando quieras.",consentYes:"Sí, guardar en este dispositivo",consentNo:"No, gracias",consentOn:"✔ Guardado en este dispositivo activado.",delAll:"🗑 Borrar todos mis datos",delDone:"Se han borrado todos tus datos de este dispositivo.",consentNeed:"Para guardar esto, primero permite que Mi espacio guarde datos en este dispositivo (abajo del todo en Mi espacio)."});
+Object.assign(T.es,{badge1:"100% Gratuito y sin registro",badge2:"Privacidad total en tu dispositivo",badge3:"Teléfonos oficiales verificados 24/7",consentT:"¿Guardar Mi espacio en este dispositivo?",consentP:"Tu nombre, diario de ánimo, notas y favoritos se guardarán solo en este navegador. Nosotros nunca los recibimos. Puedes borrarlo todo cuando quieras.",consentYes:"Sí, guardar en este dispositivo",consentNo:"No, gracias",consentOn:"✔ Guardado en este dispositivo activado.",delAll:"🗑 Borrar todos mis datos",delDone:"Se han borrado todos tus datos de este dispositivo.",consentNeed:"Para guardar esto, primero permite que Mi espacio guarde datos en este dispositivo (abajo del todo en Mi espacio)."});
+Object.assign(T.en,{badge1:"100% Free and no sign-up",badge2:"Total privacy on your device",badge3:"Verified official 24/7 helplines"});
 function toast(msg){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
 function askDelete(btn){if(btn.dataset.sure){deleteAllData();return}btn.dataset.sure="1";btn.textContent=(L==="es"?"Pulsa otra vez para borrar todo":"Tap again to delete everything")}
 function hasConsent(){try{return localStorage.getItem("ntqlv_consent")==="1"}catch(e){return false}}
