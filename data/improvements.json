@@ -63,10 +63,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-08",
+      "changes": [
+        "portada renovada: tema «estres», hábito «respiracion» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-07 19:07 UTC",
-  "featured": "ansiedad",
+  "updated": "2026-12-08 18:12 UTC",
+  "featured": "estres",
   "ai_active": false,
   "totals": {
     "mantras": 12,
