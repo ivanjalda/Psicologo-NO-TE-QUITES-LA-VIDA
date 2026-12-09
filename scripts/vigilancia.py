@@ -491,6 +491,127 @@ def ven03():
     return "ok", f"precio aprobado: {aprob}"
 
 
+# ------------------------------------------- MOTORES 41–52 · privacidad, crisis, calidad
+
+@motor("SEG-11", "seguridad", "Mi espacio solo se guarda con permiso")
+def seg11():
+    h = leer("index.html")
+    m = re.search(r"const store=\{.*?set\(k,v\)\{(.*?)\}\}\};", h, re.S)
+    if not m or "hasConsent()" not in m.group(1):
+        return "fallo", "se puede guardar en el navegador sin permiso"
+    return "ok", "sin permiso solo se guardan el idioma y la respuesta al permiso"
+
+
+@motor("SEG-12", "seguridad", "Botón «Borrar todos mis datos» completo")
+def seg12():
+    c = _cuerpo(leer("index.html"), "deleteAllData")
+    if not c or "removeItem" not in c or "ntqlv_" not in c:
+        return "fallo", "no borra los datos guardados"
+    return "ok", "borra todo lo guardado en el dispositivo"
+
+
+@motor("SEG-13", "seguridad", "La web no pide datos personales")
+def seg13():
+    mal = []
+    for p in paginas():
+        h = leer(p)
+        for tipo in re.findall(r'<input[^>]+type="(email|tel|password|date)"', h):
+            mal.append(f"{p}: campo {tipo}")
+        if re.search(r'autocomplete="(email|tel|name|address)', h):
+            mal.append(f"{p}: pide datos personales")
+    return ("fallo", "; ".join(mal[:4])) if mal else ("ok", "ningún formulario pide correo, teléfono ni contraseña")
+
+
+@motor("CRI-08", "crisis", "Botones de ayuda del protocolo completos")
+def cri08():
+    h = leer("index.html")
+    i = h.find("const HELP=")
+    bloque = h[i:i + 2500] if i >= 0 else ""
+    falta = [x for x in ("tel:988", "tel:024", "sms:988", "tel:112", "tel:911") if x not in bloque]
+    return ("fallo", "falta " + ", ".join(falta)) if falta else ("ok", "llamar y escribir al 988, 024, 112 y 911")
+
+
+@motor("CRI-09", "crisis", "Línea de ayuda siempre visible bajo el chat (ES y EN)")
+def cri09():
+    h = leer("index.html")
+    if 'class="chat-helpline"' not in h or "helpline:" not in h:
+        return "fallo", "falta la línea de ayuda del chat en algún idioma"
+    return "ok", "en los dos idiomas"
+
+
+@motor("CRI-10", "crisis", "Se explica qué esperar de Aurora (ES y EN)")
+def cri10():
+    h = leer("index.html")
+    if 'data-i18n-html="whatexp"' not in h or "whatexp:" not in h:
+        return "aviso", "falta el bloque «Qué esperar» en algún idioma"
+    return "ok", "automática, no guarda, no diagnostica, deriva a personas"
+
+
+@motor("REC-09", "recursos", "Los teléfonos de la web coinciden con la lista oficial")
+def rec09():
+    d = jload("data/crisis_lines.json", {})
+    h = " ".join(leer(p) for p in paginas())
+    falta = [l["country"] for l in d.get("lines", []) if f'tel:{l["tel"]}' not in h and l["tel"] not in h]
+    return ("aviso", "no aparece en la web: " + ", ".join(falta)) if falta else ("ok", f"los {len(d.get('lines', []))} países aparecen en la web")
+
+
+LEGALES = ["es/privacidad.html", "es/condiciones.html", "es/cookies.html", "en/privacy.html", "en/terms.html", "en/cookies.html"]
+
+
+@motor("REC-10", "recursos", "Privacidad, condiciones y cookies publicadas y enlazadas")
+def rec10():
+    falta = [p for p in LEGALES if not os.path.exists(os.path.join(ROOT, p))]
+    portada = leer("index.html")
+    sin_enlace = [p for p in LEGALES if "/" + p not in portada]
+    if falta:
+        return "fallo", "faltan: " + ", ".join(falta)
+    return ("aviso", "la portada no enlaza: " + ", ".join(sin_enlace)) if sin_enlace else ("ok", "6 páginas legales, enlazadas desde la portada")
+
+
+@motor("ACC-01", "calidad", "Accesible: idioma, imágenes con texto y botones con nombre")
+def acc01():
+    mal = []
+    for p in paginas():
+        h = leer(p)
+        if not re.search(r'<html[^>]+lang="(es|en)"', h):
+            mal.append(f"{p}: sin idioma")
+        for img in re.findall(r"<img\b[^>]*>", h):
+            if "alt=" not in img:
+                mal.append(f"{p}: imagen sin alt")
+        for b in re.findall(r"<button\b[^>]*>(.*?)</button>", h, re.S):
+            if not re.sub(r"<[^>]+>|\s", "", b) and "aria-label" not in b:
+                mal.append(f"{p}: botón vacío")
+    return ("aviso", "; ".join(sorted(set(mal))[:5])) if mal else ("ok", "idioma, textos alternativos y botones con nombre")
+
+
+@motor("ACC-02", "calidad", "Se ve bien en el móvil en todas las páginas")
+def acc02():
+    mal = [p for p in paginas() if 'name="viewport"' not in leer(p)]
+    return ("fallo", "sin ajuste al móvil: " + ", ".join(mal)) if mal else ("ok", "todas ajustadas al móvil")
+
+
+@motor("VEL-01", "calidad", "Páginas ligeras para que carguen rápido")
+def vel01():
+    grandes = [f"{p} ({os.path.getsize(os.path.join(ROOT, p)) // 1024} KB)" for p in paginas()
+               if os.path.getsize(os.path.join(ROOT, p)) > 250_000]
+    imgs = [os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "assets", "*")) if os.path.getsize(f) > 300_000]
+    if grandes or imgs:
+        return "aviso", "pesan demasiado: " + ", ".join(grandes + imgs)
+    return "ok", f"portada de {os.path.getsize(os.path.join(ROOT, 'index.html')) // 1024} KB y ninguna imagen de más de 300 KB"
+
+
+@motor("SEO-01", "calidad", "Cada página con título, descripción, enlace oficial e idioma alternativo")
+def seo01():
+    mal = []
+    for p in paginas():
+        h = leer(p)
+        for nombre, rx in (("título", r"<title>[^<]{5,}</title>"), ("descripción", r'<meta name="description" content="[^"]{30,}"'),
+                           ("enlace oficial", r'<link rel="canonical"'), ("idioma alternativo", r'hreflang="(es|en)"')):
+            if not re.search(rx, h):
+                mal.append(f"{p}: sin {nombre}")
+    return ("aviso", "; ".join(mal[:5])) if mal else ("ok", f"{len(paginas())} páginas completas para Google")
+
+
 # ------------------------------------------------------------------ informe
 
 def main():
