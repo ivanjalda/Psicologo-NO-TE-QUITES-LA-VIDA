@@ -90,6 +90,7 @@ h3{font-size:1.25rem;margin-bottom:8px}
 .offer{margin:16px 0 0;font-size:.95rem;color:var(--muted,#b9c7d6);line-height:1.5}
 .chat-helpline{font-size:.85rem;color:var(--soft,#cfd8e3);padding:8px 14px 10px;border-top:1px solid var(--line);background:rgba(69,10,26,.35)}
 .chat-helpline a{color:#ffd27a;font-weight:700}
+.wq .card h3{font-size:1.05rem;margin-bottom:6px}
 .btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--text)}
 .btn.warm{background:linear-gradient(90deg,var(--gold),var(--orange));color:#281400;box-shadow:0 8px 25px #fcd34d33}
 .btn.purple{background:linear-gradient(90deg,#a78bfa,#818cf8);color:#100d27}
@@ -305,6 +306,13 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
     <div class="stat"><b id="s-prot">6</b><span data-i18n="st3">guías de hábitos naturales</span></div>
     <div class="stat"><b>24/7</b><span data-i18n="st4">Aurora te acompaña gratis</span></div>
   </div>
+  <div data-i18n-html="whatexp"><h2 style="margin-top:50px">Qué esperar si hablas con Aurora</h2>
+  <div class="grid wq">
+    <div class="card"><h3>🤖 Es una asistente automática</h3><p>Aurora no es una persona ni un profesional sanitario. Te escucha sin juzgar y te propone herramientas sencillas para este momento.</p></div>
+    <div class="card"><h3>🔒 No se guarda lo que escribes</h3><p>La conversación no sale de tu dispositivo y desaparece al cerrar la página. No hace falta registrarse ni dar tu nombre.</p></div>
+    <div class="card"><h3>🧭 No diagnostica ni receta</h3><p>Puede ayudarte a ordenar lo que sientes y explicarte cuándo conviene ver a un psicólogo o a un médico, pero no sustituye a ninguno.</p></div>
+    <div class="card"><h3>🆘 Si estás en peligro, te lleva a personas reales</h3><p>Si escribes algo que indique riesgo, Aurora te muestra al momento cómo llamar o escribir al 988, al 024 o a emergencias (112 / 911).</p></div>
+  </div></div>
   <h2 style="margin-top:50px" data-i18n="todayT">Hoy en Aurora</h2>
   <div class="grid" id="todaybox"></div>
   <div class="grid" id="home-cards"></div>
@@ -499,6 +507,8 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
       <li><button onclick="legal('aviso')" data-i18n="l1">Aviso legal</button></li>
       <li><button onclick="legal('privacidad')" data-i18n="l2">Privacidad y confidencialidad</button></li>
       <li><button onclick="legal('medico')" data-i18n="l3">Descargo médico y psicológico</button></li>
+      <li><a href="/es/privacidad.html">Privacidad</a> · <a href="/es/condiciones.html">Condiciones</a> · <a href="/es/cookies.html">Cookies</a></li>
+      <li><a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/cookies.html">Cookies</a></li>
       <li><a href="/es/">Guías gratis (español)</a></li>
       <li><a href="/en/">Free guides (English)</a></li>
       <li><button onclick="openLines()" data-i18n="l4">Teléfonos de ayuda gratuitos 24 h</button></li>
@@ -543,7 +553,7 @@ const T={
   sos:"In danger right now? Call for free:",sosmore:"See all countries",brandsub:"Emotional wellbeing · there is always a new dawn",tag:"AURORA ALMA · FREE EMOTIONAL SUPPORT 24/7",
   manifest:"THERE IS ALWAYS A NEW DAWN.<br><span>BUILD A LIFE YOU ACTUALLY WANT TO LIVE</span>, FROM HERE.",
   herotext:"What you feel today is not forever. Here you have a wise and warm friend to talk to, rigorous insights on relationships, biology, medicine and history, and tools to calm down right now.",
-  cta1:"💬 Talk to Aurora",cta2:"☎️ Helplines",cta3:"🌬️ Calm down in 2 minutes",helpline:'🆘 In danger right now? Call: <a href="tel:988">988</a> (US, also text) · <a href="tel:024">024</a> (Spain) · <a href="tel:112">112</a> / <a href="tel:911">911</a> emergency · <a href="#" onclick="openLines();return false">other countries</a>',offer:"✅ Free forever, no sign-up: Aurora, calming tools and helplines · For anyone going through a hard time or wanting to care for their mind · Optional Premium coming soon",pilltitle:"TODAY'S STRENGTH PILL",
+  cta1:"💬 Talk to Aurora",cta2:"☎️ Helplines",cta3:"🌬️ Calm down in 2 minutes",whatexp:"<h2 style=\"margin-top:50px\">What to expect when you talk to Aurora</h2>\n  <div class=\"grid wq\">\n    <div class=\"card\"><h3>🤖 She is an automatic assistant</h3><p>Aurora is not a person or a health professional. She listens without judging and suggests simple tools for this moment.</p></div>\n    <div class=\"card\"><h3>🔒 What you write is not saved</h3><p>The conversation never leaves your device and disappears when you close the page. No sign-up, no name needed.</p></div>\n    <div class=\"card\"><h3>🧭 No diagnosis, no prescriptions</h3><p>She can help you sort out what you feel and explain when it is worth seeing a psychologist or a doctor, but she replaces neither.</p></div>\n    <div class=\"card\"><h3>🆘 If you are in danger, she connects you with real people</h3><p>If you write something that signals risk, Aurora instantly shows you how to call or text 988, 024 or emergency services (911 / 112).</p></div>\n  </div>",helpline:'🆘 In danger right now? Call: <a href="tel:988">988</a> (US, also text) · <a href="tel:024">024</a> (Spain) · <a href="tel:112">112</a> / <a href="tel:911">911</a> emergency · <a href="#" onclick="openLines();return false">other countries</a>',offer:"✅ Free forever, no sign-up: Aurora, calming tools and helplines · For anyone going through a hard time or wanting to care for their mind · Optional Premium coming soon",pilltitle:"TODAY'S STRENGTH PILL",
   st1:"countries with a helpline",st2:"mental health topics",st3:"natural habit guides",st4:"Aurora is with you for free",
   chatlead:"A private and safe space to vent without judgment. Ask me about romantic relationships, sexuality, what is happening in your nervous system biology, science-backed medicine, or how people across history endured tough times.",
   chatph:"Write how you feel…",sendbtn:"Send",quick:"Quick access",q1:"😰 I feel anxious",q2:"😔 I feel sad",q3:"🌙 I can't sleep",q4:"🫂 I feel lonely",q5:"🆘 I'm in danger",
@@ -1015,7 +1025,7 @@ async function renderAdmin(isAdmin){
    <div class="card admin"><h3>${t("socialT")}</h3><textarea id="soc" rows="8">${esc(SO[L]||"")}</textarea>
     <div class="row"><button class="btn main" onclick="navigator.clipboard.writeText(document.getElementById('soc').value);this.textContent=t('copied')">${t("copy")}</button>
     <a class="btn ghost" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(SO.link||location.href)}&description=${encodeURIComponent((SO[L]||"").slice(0,450))}">Pinterest</a>
-    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SO.link||location.href)}">Facebook</a></div></div></div>`;
+    <a class="btn ghost" target="_blank" rel="noopener" href="${"https://www.facebook.com/"+"sharer/sharer.php?u="+encodeURIComponent(SO.link||location.href)}">Facebook</a></div></div></div>`;
 }
 function tg(){if(TELEGRAM_URL)window.open(TELEGRAM_URL,"_blank");else toast(t("tgsoon"))}
 
