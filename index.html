@@ -461,11 +461,10 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
 <!-- MI ESPACIO -->
 <section id="miespacio" class="full-w">
   <h2 data-i18n="n_miespacio">Mi espacio</h2>
-  <p class="lead" data-i18n="mylead">Tu rincón personal. Todo se guarda solo en este dispositivo con total privacidad.</p>
+  <p class="lead" data-i18n="mylead">Tu rincón personal. Todo se guarda solo en este dispositivo y solo si tú lo aceptas.</p>
   <div class="grid">
     <div class="card"><h3 data-i18n="profile">👤 Mi perfil</h3>
       <div class="field"><label data-i18n="name">Nombre o apodo</label><input id="pname"></div>
-      <div class="field"><label data-i18n="email">Correo (opcional, solo se guarda en este dispositivo)</label><input id="pemail" type="email"></div>
       <div class="row"><button class="btn main" onclick="saveProfile()" data-i18n="save">Guardar</button></div>
       <p class="src" id="hello"></p></div>
     <div class="card"><h3 data-i18n="moodt">📈 ¿Cómo estás hoy?</h3>
@@ -571,7 +570,7 @@ const T={
   p1:"Free",p1a:"24/7 automatic assistant",p1b:"Helplines for 7 countries",p1c:"All tools and guides",p1d:"My space with favourites and mood diary",p1btn:"Create my space",
   soon:"COMING SOON",month:"/ month",p2a:"Daily pill by Telegram and email",p2b:"Guided 30-day programmes (sleep, anxiety, habits)",p2c:"Personal reminders",p2d:"Extra content and early access",p2btn:"Notify me when it opens",
   p3:"Aurora on your Telegram",p3a:"Aurora greets you every morning by name",p3b:"Encouragement, a mantra and a healthy-living tip every day",p3c:"Write to her any time and she replies",p3btn:"Talk to Aurora on Telegram",
-  mylead:"Your personal corner. Everything is saved only on this device.",profile:"👤 My profile",name:"Name or nickname",email:"Email (optional)",save:"Save",
+  mylead:"Your personal corner. Everything is saved only on this device, and only if you agree.",profile:"👤 My profile",name:"Name or nickname",email:"Email (optional)",save:"Save",
   moodt:"📈 How are you today?",moodnote:"Your last 14 check-ins.",favs:"❤️ My favourites",notes:"📝 My notes",
   foot1:"A support and information space. It does not replace a health professional. If you are in danger, call your local emergency number.",
   l1:"Legal notice",l2:"Privacy",l3:"Medical disclaimer",l4:"Helplines",foot2:"No tracking cookies.",
@@ -977,7 +976,7 @@ function breathe(){
 /* Mi Espacio y Notas Personales */
 function saveProfile(){
   if(!needConsent())return;
-  store.set("profile",{name:document.getElementById("pname").value.trim(),email:document.getElementById("pemail").value.trim().toLowerCase()});
+  store.set("profile",{name:document.getElementById("pname").value.trim()});
   renderMine();
 }
 function mood(v){if(!needConsent())return;const m=store.get("mood",[]);m.push({d:new Date().toISOString().slice(0,10),v});store.set("mood",m.slice(-60));renderMine()}
@@ -986,7 +985,7 @@ function saveThought(){const a=["th1","th2","th3"].map(id=>document.getElementBy
 function saveVent(){addNote(document.getElementById("vent").value)}
 function delNote(i){const n=store.get("notes",[]);n.splice(i,1);store.set("notes",n);renderMine()}
 function renderMine(){
-  const p=store.get("profile",{});document.getElementById("pname").value=p.name||"";document.getElementById("pemail").value=p.email||"";
+  const p=store.get("profile",{});document.getElementById("pname").value=p.name||"";
   document.getElementById("hello").textContent=p.name?t("hello")+p.name+" 💚":"";
   const m=store.get("mood",[]).slice(-14);document.getElementById("bars").innerHTML=m.map(x=>`<div style="height:${x.v*20}%" title="${x.d}"></div>`).join("");
   const f=store.get("favs",[]);const items=[];
