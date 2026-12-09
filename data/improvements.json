@@ -71,10 +71,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-09",
+      "changes": [
+        "portada renovada: tema «insomnio», hábito «movimiento» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-08 18:12 UTC",
-  "featured": "estres",
+  "updated": "2026-12-09 20:45 UTC",
+  "featured": "insomnio",
   "ai_active": false,
   "totals": {
     "mantras": 12,
