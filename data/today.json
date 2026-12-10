@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "pill": {
-    "es": "Escribe a una persona hoy, aunque sea un 'hola'. La conexión protege.",
-    "en": "Message one person today, even just 'hi'. Connection protects."
+    "es": "Los pensamientos no son hechos. Pregúntate: ¿qué le diría a un amigo?",
+    "en": "Thoughts are not facts. Ask yourself: what would I tell a friend?"
   },
   "mantra": {
-    "es": "No tengo que poder con todo hoy.",
-    "en": "I don't have to handle everything today.",
+    "es": "Lo que siento es real, y también puede cambiar.",
+    "en": "What I feel is real, and it can also change.",
     "origin": "base"
   }
 }
