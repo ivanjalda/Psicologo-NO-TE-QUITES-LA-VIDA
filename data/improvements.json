@@ -87,10 +87,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-11",
+      "changes": [
+        "portada renovada: tema «psiquiatria», hábito «suplementos» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-10 22:31 UTC",
-  "featured": "duelo",
+  "updated": "2026-12-11 23:20 UTC",
+  "featured": "psiquiatria",
   "ai_active": false,
   "totals": {
     "mantras": 12,
