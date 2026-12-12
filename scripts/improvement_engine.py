@@ -93,35 +93,34 @@ def grow_content(today, changes):
     if not new:
         return False
 
-    def add(pool, key, items, label):
-        seen = {x["es"].strip().lower() for x in pool[key]}
-        n = 0
-        for it in (items or [])[:4]:
+    # SEGURIDAD: nada escrito por una IA se publica directamente en una web de prevención del suicidio.
+    # Todo va a data/ia_pendiente.json; solo pasa a la web cuando Claude lo revisa
+    # (python3 scripts/revisar_ia.py --aprobar <id> …).
+    pend = load("ia_pendiente.json", {"items": []})
+    pend.setdefault("items", [])
+    seen = {x["es"].strip().lower() for x in pend["items"]}
+    for pool in (mantras["mantras"], mantras["tips"], pills["pills"], refl["reflections"]):
+        seen |= {x["es"].strip().lower() for x in pool}
+    destinos = {"mantras": ("mantras.json", "mantras"), "tips": ("mantras.json", "tips"),
+                "pills": ("daily_pills.json", "pills"), "reflections": ("reflections.json", "reflections")}
+    n = 0
+    for clave, (fname, key) in destinos.items():
+        for it in (new.get(clave) or [])[:4]:
             if safe(it) and it["es"].strip().lower() not in seen:
-                pool[key].append({"es": it["es"].strip(), "en": it["en"].strip(), "origin": today.isoformat()})
-                seen.add(it["es"].strip().lower())
                 n += 1
-        pool[key] = pool[key][-MAX_POOL:]
-        if n:
-            changes.append(f"+{n} {label}")
-        return n
-
-    add(mantras, "mantras", new.get("mantras"), "mantras")
-    add(mantras, "tips", new.get("tips"), "consejos de vida sana")
-    mantras["updated"] = today.isoformat()
-    save("mantras.json", mantras)
-    if add(pills, "pills", new.get("pills"), "píldoras de ánimo"):
-        save("daily_pills.json", pills)
-    if add(refl, "reflections", new.get("reflections"), "preguntas de reflexión"):
-        refl["updated"] = today.isoformat()
-        save("reflections.json", refl)
+                pend["items"].append({"id": f"{today.isoformat()}-{clave}-{n}", "archivo": fname, "lista": key,
+                                      "es": it["es"].strip(), "en": it["en"].strip(), "origin": today.isoformat()})
+                seen.add(it["es"].strip().lower())
+    pend["items"] = pend["items"][-60:]
+    save("ia_pendiente.json", pend)
+    if n:
+        changes.append(f"{n} textos nuevos de IA esperando revisión (no publicados)")
     return True
 
 
 def fill_translations(changes):
-    """Si a algún texto le falta el español o el inglés, lo traduce (con Gemini)."""
-    if not os.environ.get("GEMINI_API_KEY"):
-        return
+    """Las traducciones automáticas ya no se publican solas: si falta un idioma, se avisa en el panel."""
+    return
     targets = [("mantras.json", "mantras"), ("mantras.json", "tips"), ("daily_pills.json", "pills"), ("reflections.json", "reflections")]
     fixed = 0
     for fname, key in targets:
