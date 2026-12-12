@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "pill": {
-    "es": "Hábito: levántate a la misma hora mañana. El sueño empieza por la mañana.",
-    "en": "Habit: get up at the same time tomorrow. Good sleep starts in the morning."
+    "es": "Pedir ayuda es de valientes. Hay líneas gratuitas 24 h en tu país.",
+    "en": "Asking for help takes courage. There are free 24/7 lines in your country."
   },
   "mantra": {
-    "es": "Pedir ayuda es un acto de fuerza.",
-    "en": "Asking for help is an act of strength.",
+    "es": "Hoy elijo una cosa pequeña que me haga bien.",
+    "en": "Today I choose one small thing that does me good.",
     "origin": "base"
   }
 }
