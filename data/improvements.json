@@ -103,10 +103,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-13",
+      "changes": [
+        "portada renovada: tema «depresion», hábito «sol» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-12 22:00 UTC",
-  "featured": "senales",
+  "updated": "2026-12-13 21:24 UTC",
+  "featured": "depresion",
   "ai_active": false,
   "totals": {
     "mantras": 12,
