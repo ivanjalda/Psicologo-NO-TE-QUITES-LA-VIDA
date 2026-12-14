@@ -20,6 +20,12 @@
 <meta property="og:url" content="https://auroraalma.com/">
 <meta property="og:image" content="https://auroraalma.com/assets/social-card.svg">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Aurora Alma">
+<meta property="og:image:alt" content="Aurora Alma · Siempre hay un nuevo amanecer">
+<meta name="twitter:title" content="Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h">
+<meta name="twitter:description" content="Apoyo emocional gratis 24/7 en español e inglés, herramientas para calmarte y teléfonos de crisis siempre a mano. No es un servicio médico.">
+<meta name="twitter:image" content="https://auroraalma.com/assets/social-card.svg">
+<meta name="twitter:image:alt" content="Aurora Alma · Apoyo emocional gratis 24 h">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","name":"Aurora Alma","url":"https://auroraalma.com/","logo":"https://auroraalma.com/assets/logo.svg","email":"info@auroraalma.com","parentOrganization":{"@type":"Organization","name":"Community16 LLC","address":{"@type":"PostalAddress","streetAddress":"500 4th St NW, Suite 102 #1327","addressLocality":"Albuquerque","addressRegion":"NM","postalCode":"87102","addressCountry":"US"},"telephone":"+1 505 437 5675","email":"info@auroraalma.com"}},
@@ -611,7 +617,7 @@ Object.assign(T.en,{
   qp1:"😰 I feel anxious",qp2:"😔 I feel sad",qp3:"🌙 I can't sleep",qp4:"💬 Problems with someone",qp5:"🧘 Give me a mantra",qp6:"🌬️ Breathe for 2 minutes",
   mainph:"Write how you feel…",sendbtn:"Send",
   sos:"In danger right now? Call for free:",contactL:"Contact",rights:"All rights reserved.",footLegal:"Legal and help",footPriv:"Your privacy",
-  foot1:"An emotional support and wellbeing information space. It does not replace a health professional. If you are in immediate danger, call your local emergency number.",
+  foot1:"An emotional support and wellbeing information space. It does not replace a health professional. If you are in danger, call your local emergency number.",
   foot2:"No tracking cookies. Conversations with Aurora are not saved. Your notes and mood diary are only stored on your own device if you agree, and you can delete them at any time.",
   email:"Email (optional, only stored on this device)",
   consentT:"Save My space on this device?",consentP:"Your name, mood diary, notes and favourites will be stored only in this browser. We never receive them. You can delete everything at any time.",consentYes:"Yes, save on this device",consentNo:"No, thanks",consentOn:"✔ Saving on this device is on.",delAll:"🗑 Delete all my data",delDone:"All your data on this device has been deleted.",consentNeed:"To save this, first allow My space to store data on this device (at the bottom of My space).",
@@ -639,6 +645,8 @@ function setLang(l){
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{if(!e.dataset.es)e.dataset.es=e.placeholder;e.placeholder=l==="es"?e.dataset.es:(T.en[e.dataset.i18nPh]||e.dataset.es)});
   const META={es:["Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h","Habla con Aurora, tu asistente de bienestar gratis 24 h. Herramientas para la ansiedad y el estrés, salud mental, mantras y teléfonos de ayuda en España, México, Argentina, EE. UU. y más."],en:["Aurora Alma · There is always a new dawn · Free emotional support 24/7","Talk to Aurora, your free 24/7 wellbeing assistant. Tools for anxiety and stress, mental health, mantras and helplines in the US, Spain, Mexico, Argentina and more."]};
   document.title=META[l][0];const md=document.querySelector('meta[name=description]');if(md)md.content=META[l][1];const ot=document.querySelector('meta[property="og:title"]');if(ot)ot.content=META[l][0];
+  const twt=document.querySelector('meta[name="twitter:title"]');if(twt)twt.content=META[l][0];
+  const twd=document.querySelector('meta[name="twitter:description"]');if(twd)twd.content=META[l][1];
   document.getElementById("l-es").classList.toggle("on",l==="es");document.getElementById("l-en").classList.toggle("on",l==="en");
   buildNav();renderAll();renderConsent();
   const ms=document.getElementById("mainChatStream");if(ms&&ms.children.length<=1)initMainChat();
@@ -766,7 +774,7 @@ const TXT={
   isbot:"I'm an automatic assistant, not a person or a health professional. I can keep you company and share ideas, and if you need it I'll connect you with real people: 988 (US), 024 (Spain) or 112 / 911 in an emergency.",
   pro:"Looking for professional help is a big step. A psychologist helps through therapy (talking and learning tools); a psychiatrist is a doctor who can assess whether treatment is needed. Your family doctor is a good first step. Our guide explains the differences and, if you are in crisis now, call 988 or 024.",
   reset:"Let's start again. I'm here whenever you want. 💚",
-  o_breath:"🌬️ Breathe for 2 minutes",o_lines:"☎️ Helplines",o_tools:"🧰 Tools",o_more:"💬 Keep talking",o_mantra:"🧘 Another mantra",o_note:"📝 Write in my space",o_human:"👤 Talk to a person",o_all:"🌍 Other countries",o_guide:"📖 Read the guide",
+  o_breath:"🌬️ Breathe for 2 minutes",o_lines:"☎️ Helplines",o_tools:"🧰 Tools",o_more:"💬 Keep talking",o_mantra:"Another mantra",o_note:"📝 Write in my space",o_human:"👤 Talk to a person",o_all:"🌍 Other countries",o_guide:"📖 Read the guide",
   you:"You",typing:"Aurora is typing…"
  }
 };
@@ -812,7 +820,7 @@ const OPTS={
  mantra:[["o_mantra",()=>askKey("k_mantra")],["o_breath",()=>{go("herramientas");breathe()}]],
  meds:[["o_more",()=>document.getElementById("mainChatInput")?.focus()]],
  diag:[["o_more",()=>document.getElementById("mainChatInput")?.focus()],["o_lines",openLines]],
- def:[["o_breath",()=>{go("herramientas");breathe()}],["o_tools",()=>go("herramientas")],["o_human",()=>showCrisis("main",true)]]
+ def:[["o_breath",()=>go("herramientas");breathe()}],["o_tools",()=>go("herramientas")],["o_human",()=>showCrisis("main",true)]]
 };
 
 /* Quita tildes y mayúsculas para que «estaría», «ESTARIA» o «estaria» se detecten igual */
@@ -863,7 +871,7 @@ function appendMainMessage(sender,text,isCrisis=false,actions=[],withHelp=false)
     bubble.appendChild(box);
   }
   const meta=document.createElement("div");meta.className="meta";
-  meta.innerHTML=`<span>${sender==="bot"?"Aurora":esc(tx("you"))}</span><span>${nowTime}</span>`;
+  meta.innerHTML=`<span>${sender==="bot"?"Aurora":esc(tx("now"))}</span><span>${nowTime}</span>`;
   bubble.appendChild(meta);
   if(sender==="bot"){const av=document.createElement("div");av.className="bubble-avatar";av.textContent="🌅";row.appendChild(av)}
   row.appendChild(bubble);
