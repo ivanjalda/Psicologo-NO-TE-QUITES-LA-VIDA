@@ -113,6 +113,7 @@ h3{font-size:1.25rem;margin-bottom:8px}
 .pill{background:linear-gradient(135deg,#0e372e,#12233a);border:1px solid #206554;border-radius:var(--radius);padding:24px;margin-top:26px;width:100%}
 .pill small{color:var(--green);font-weight:800;letter-spacing:2px}
 .pill p{font-size:1.2rem;margin-top:6px}
+.pill-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;width:100%}.pill-actions .btn{padding:8px 16px;font-size:.92rem;border-radius:12px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;width:100%}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;width:100%}
 .stat b{font-size:1.8rem;color:var(--gold);display:block}
@@ -302,7 +303,7 @@ footer button{background:none;border:none;color:var(--green);padding:4px 0;curso
       </div>
 
       <p class="offer" data-i18n="offer">✅ Gratis para siempre, sin registro: Aurora, herramientas y teléfonos de ayuda · Para cualquier persona que lo esté pasando mal o quiera cuidar su mente · Premium opcional próximamente</p>
-      <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p><small style="display:block;margin-top:16px" data-i18n="mantratitle">MANTRA DE HOY</small><p class="mantra" id="mantraToday" style="margin:8px 0 0">…</p></div>
+      <div class="pill"><small data-i18n="pilltitle">PÍLDORA DE FORTALEZA DE HOY</small><p id="pill">…</p><small style="display:block;margin-top:16px" data-i18n="mantratitle">MANTRA DE HOY</small><p class="mantra" id="mantraToday" style="margin:8px 0 0">…</p><div class="pill-actions"><button class="btn ghost" onclick="copyTodayMantra()" id="btnCopyMantra" data-i18n="shareCopy">📋 Copiar mantra</button><button class="btn warm" onclick="shareTodayMantra()" data-i18n="shareWa">📲 Compartir en WhatsApp</button></div></div>
     </div>
     <div class="sunbox"><img src="assets/logo.svg" alt="Logo"></div>
   </div>
@@ -551,6 +552,7 @@ const T={
   b_thanks:"Me alegra haber podido acompañarte un rato. Vuelve cuando quieras. 💚",
   o_breath:"Respirar juntos",o_tools:"Ver herramientas",o_lines:"Teléfonos de ayuda",o_learn:"Entender lo que me pasa",o_more:"Seguir hablando",
   adminT:"🛠️ Panel de administración",adminSub:"Solo lo ves tú. Estado de los motores automáticos.",engines:"Motores",lastrun:"Última ejecución",review:"Revisión diaria",allok:"Todo correcto",warn:"Hay avisos",content:"Contenido publicado",socialT:"📣 Publicación de hoy para redes",copy:"Copiar texto",copied:"Copiado ✔",hist:"Últimos días",
+  shareCopy:"📋 Copiar mantra",shareWa:"📲 Compartir en WhatsApp",mantraCopied:"Mantra copiado al portapapeles ✔",
   legal_aviso:"<h2>Aviso legal</h2><p>Titular: Community16 LLC, sociedad registrada en Nuevo México (EE. UU.) en junio de 2023. Dirección: 500 4th St NW, Suite 102 #1327, Albuquerque, NM 87102, USA. Correo de contacto: info@auroraalma.com. Teléfono: +1 505 437 5675.</p><p>Esta web ofrece información general, apoyo emocional y herramientas de bienestar de forma gratuita. El uso de la web implica la aceptación de estas condiciones.</p><h3>Propiedad Intelectual</h3><p>Los textos, software y diseño pertenecen a Community16 LLC, salvo los contenidos y citas de terceros con sus respectivas fuentes.</p>",
   legal_privacidad:"<h2>Política de Privacidad y Confidencialidad</h2><p>Lo que escribes en el asistente, en el chat de pantalla completa, en el desahogo, en tus notas o en tu perfil se guarda únicamente en tu propio dispositivo (almacenamiento local del navegador). Ninguna de tus conversaciones se envía ni se vende a servidores externos de publicidad.</p><p>Usamos analítica de visitas sin cookies que cuenta visitas de forma puramente anónima y agregada.</p><p>Si nos contactas por correo electrónico, utilizaremos tu información exclusivamente para responderte. Puedes solicitar el borrado de cualquier dato escribiendo a community16jalda@gmail.com.</p>",
   legal_medico:"<h2>Descargo de Responsabilidad Médica y Psicológica</h2><p>El contenido de esta web y las respuestas de Aurora son de carácter informativo, educativo y de apoyo emocional humano. No constituyen un diagnóstico clínico, psicoterapia formal ni tratamiento médico, ni sustituyen la consulta personalizada con un médico, psicólogo o psiquiatra colegiado.</p><p>No inicies, modifiques ni interrumpas ningún tratamiento farmacológico sin supervisión médica directa.</p><p>Si sientes que estás en peligro inminente de dañarte a ti mismo o a otros, por favor contacta de inmediato con los teléfonos de emergencia o acude al centro de urgencias más cercano.</p>"},
@@ -582,6 +584,7 @@ const T={
   l1:"Legal notice",l2:"Privacy",l3:"Medical disclaimer",l4:"Helplines",foot2:"No tracking cookies.",
   todayT:"Today at Aurora",todayTopic:"TOPIC OF THE DAY",todayHabit:"HABIT OF THE DAY",todayRefl:"REFLECTION OF THE DAY",answerAurora:"💬 Answer with Aurora",scoreT:"Site score",growT:"Content growth",suggT:"Next improvements",fab:"Talk to Aurora",dsub:"Your wellbeing assistant · replies instantly",dq1:"Anxiety",dq2:"Sadness",dq3:"Sleep",dq4:"Mantra",dq5:"🆘 Help",talk:"💬 Talk to Aurora about this",b_mantra:"Here is a mantra. Read it slowly three times, breathing between each:",b_topic:"Let's talk about “{t}”. In a few words:",b_topic2:"Would you like to tell me how you experience it?",tgsoon:"Very soon you will be able to talk to Aurora on Telegram. Meanwhile, she is here on the site whenever you need her.",maintT:"🔧 Automatic maintenance",improvT:"🌱 Daily improvement",fixedL:"Fixed today",noissues:"No errors. All in order.",tgusers:"People with Aurora on Telegram",aiOn:"AI-powered improvement: active",aiOff:"Basic improvement active (AI turns on with the Gemini key)",totalM:"mantras",totalT:"tips",
   auroratag:"YOUR EXPERT EMOTIONAL SUPPORT & FRIEND",auroratitle:"Talk to Aurora 🌅",talknow:"💬 Start talking",tgme:"✈️ Aurora on my Telegram",q6:"🧘 Give me a mantra",t0:"🧘 Mantra for this moment",another:"Another mantra",withaurora:"Repeat it with Aurora",mantrahow:"Read it slowly three times while you breathe.",mantratitle:"TODAY'S MANTRA",p3d:"Helplines with /help",
+  shareCopy:"📋 Copy mantra",shareWa:"📲 Share on WhatsApp",mantraCopied:"Mantra copied to clipboard ✔",
   noStories:"We will soon publish the first real stories you send us.",source:"Source",nofav:"Tap ❤️ on any topic, habit or book to save it here.",nonote:"No saved notes yet.",
   saved:"Saved ✔",hello:"Hi, ",linesT:"Free helplines",emerg:"Emergency",close:"Close",
   inhale:"Breathe in…",exhale:"Breathe out…",done:"Well done 💚",
@@ -958,6 +961,8 @@ function openAurora(){
 function closeAurora(){const d=document.getElementById("auroraDrawer");d.classList.remove("on");d.setAttribute("aria-hidden","true");document.getElementById("auroraFab").style.display=""}
 function pickMantra(){const m=D.mantras?.mantras||[];return m.length?m[Math.floor(Math.random()*m.length)][L]:""}
 function newMantra(){const b=document.getElementById("mantraBox");const m=pickMantra();if(m)b.textContent="«"+m+"»"}
+function copyTodayMantra(){const m=document.getElementById("mantraToday").textContent;const txt=(L==="es"?"Mantra de hoy en Aurora Alma:\n":"Today's mantra at Aurora Alma:\n")+m+"\nhttps://auroraalma.com/";navigator.clipboard.writeText(txt).then(()=>toast(t("mantraCopied")));}
+function shareTodayMantra(){const m=document.getElementById("mantraToday").textContent;const txt=encodeURIComponent((L==="es"?"Mantra de hoy en Aurora Alma:\n":"Today's mantra at Aurora Alma:\n")+m+"\nhttps://auroraalma.com/");window.open("https://api.whatsapp.com/send?text="+txt,"_blank");}
 function say(k){
   openAurora();
   if(k==="mantra"){me(t("dq4"));setTimeout(()=>bot(t("b_mantra")+"\n\n«"+pickMantra()+"»",[["o_breath",()=>{closeAurora();go("herramientas");breathe()}],["dq4",()=>say("mantra")]]),300);return}
