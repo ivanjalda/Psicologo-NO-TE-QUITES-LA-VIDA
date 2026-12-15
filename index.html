@@ -620,7 +620,7 @@ Object.assign(T.en,{
   qp1:"😰 I feel anxious",qp2:"😔 I feel sad",qp3:"🌙 I can't sleep",qp4:"💬 Problems with someone",qp5:"🧘 Give me a mantra",qp6:"🌬️ Breathe for 2 minutes",
   mainph:"Write how you feel…",sendbtn:"Send",
   sos:"In danger right now? Call for free:",contactL:"Contact",rights:"All rights reserved.",footLegal:"Legal and help",footPriv:"Your privacy",
-  foot1:"An emotional support and wellbeing information space. It does not replace a health professional. If you are in danger, call your local emergency number.",
+  foot1:"An emotional support and wellbeing information space. It does not replace a health professional. If you are in immediate danger, call your local emergency number.",
   foot2:"No tracking cookies. Conversations with Aurora are not saved. Your notes and mood diary are only stored on your own device if you agree, and you can delete them at any time.",
   email:"Email (optional, only stored on this device)",
   consentT:"Save My space on this device?",consentP:"Your name, mood diary, notes and favourites will be stored only in this browser. We never receive them. You can delete everything at any time.",consentYes:"Yes, save on this device",consentNo:"No, thanks",consentOn:"✔ Saving on this device is on.",delAll:"🗑 Delete all my data",delDone:"All your data on this device has been deleted.",consentNeed:"To save this, first allow My space to store data on this device (at the bottom of My space).",
@@ -777,7 +777,7 @@ const TXT={
   isbot:"I'm an automatic assistant, not a person or a health professional. I can keep you company and share ideas, and if you need it I'll connect you with real people: 988 (US), 024 (Spain) or 112 / 911 in an emergency.",
   pro:"Looking for professional help is a big step. A psychologist helps through therapy (talking and learning tools); a psychiatrist is a doctor who can assess whether treatment is needed. Your family doctor is a good first step. Our guide explains the differences and, if you are in crisis now, call 988 or 024.",
   reset:"Let's start again. I'm here whenever you want. 💚",
-  o_breath:"🌬️ Breathe for 2 minutes",o_lines:"☎️ Helplines",o_tools:"🧰 Tools",o_more:"💬 Keep talking",o_mantra:"Another mantra",o_note:"📝 Write in my space",o_human:"👤 Talk to a person",o_all:"🌍 Other countries",o_guide:"📖 Read the guide",
+  o_breath:"🌬️ Breathe for 2 minutes",o_lines:"☎️ Helplines",o_tools:"🧰 Tools",o_more:"💬 Keep talking",o_mantra:"🧘 Another mantra",o_note:"📝 Write in my space",o_human:"👤 Talk to a person",o_all:"🌍 Other countries",o_guide:"📖 Read the guide",
   you:"You",typing:"Aurora is typing…"
  }
 };
@@ -823,7 +823,7 @@ const OPTS={
  mantra:[["o_mantra",()=>askKey("k_mantra")],["o_breath",()=>{go("herramientas");breathe()}]],
  meds:[["o_more",()=>document.getElementById("mainChatInput")?.focus()]],
  diag:[["o_more",()=>document.getElementById("mainChatInput")?.focus()],["o_lines",openLines]],
- def:[["o_breath",()=>go("herramientas");breathe()}],["o_tools",()=>go("herramientas")],["o_human",()=>showCrisis("main",true)]]
+ def:[["o_breath",()=>{go("herramientas");breathe()}],["o_tools",()=>go("herramientas")],["o_human",()=>showCrisis("main",true)]]
 };
 
 /* Quita tildes y mayúsculas para que «estaría», «ESTARIA» o «estaria» se detecten igual */
@@ -874,7 +874,7 @@ function appendMainMessage(sender,text,isCrisis=false,actions=[],withHelp=false)
     bubble.appendChild(box);
   }
   const meta=document.createElement("div");meta.className="meta";
-  meta.innerHTML=`<span>${sender==="bot"?"Aurora":esc(tx("now"))}</span><span>${nowTime}</span>`;
+  meta.innerHTML=`<span>${sender==="bot"?"Aurora":esc(tx("you"))}</span><span>${nowTime}</span>`;
   bubble.appendChild(meta);
   if(sender==="bot"){const av=document.createElement("div");av.className="bubble-avatar";av.textContent="🌅";row.appendChild(av)}
   row.appendChild(bubble);
