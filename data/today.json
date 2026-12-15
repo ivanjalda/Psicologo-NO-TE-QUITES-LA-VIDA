@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "pill": {
-    "es": "Reto: camina 15 minutos sin el móvil. Solo mira a tu alrededor.",
-    "en": "Challenge: walk 15 minutes without your phone. Just look around."
+    "es": "Bebe un vaso de agua y come algo nutritivo. Cuidar el cuerpo cuida la mente.",
+    "en": "Drink a glass of water and eat something nourishing. Caring for the body cares for the mind."
   },
   "mantra": {
-    "es": "Mi valor no depende de un mal día.",
-    "en": "My worth does not depend on a bad day.",
+    "es": "Suelto lo que no puedo controlar.",
+    "en": "I let go of what I cannot control.",
     "origin": "base"
   }
 }

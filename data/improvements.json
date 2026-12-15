@@ -111,10 +111,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-15",
+      "changes": [
+        "portada renovada: tema «estres», hábito «movimiento» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-13 21:24 UTC",
-  "featured": "depresion",
+  "updated": "2026-12-15 01:27 UTC",
+  "featured": "estres",
   "ai_active": false,
   "totals": {
     "mantras": 12,
