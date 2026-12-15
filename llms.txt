@@ -1,0 +1,20 @@
+# Aurora Alma
+
+> Apoyo emocional gratis 24 h en español e inglés: habla con Aurora, herramientas para la ansiedad y el estrés, guías claras y teléfonos de crisis (988, 024, 112, 911). No es un servicio médico.
+
+Aurora Alma (https://auroraalma.com/) is a website of Community16 LLC, available in Spanish and English.
+
+## Main pages
+- [Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h](https://auroraalma.com/)
+- [Aurora Alma · Siempre hay un nuevo amanecer · Apoyo emocional gratis 24 h](https://auroraalma.com/?lang=en)
+- [Free guides · Aurora Alma](https://auroraalma.com/en/)
+- [Guías gratis · Aurora Alma](https://auroraalma.com/es/)
+
+## Site map
+- [XML sitemap](https://auroraalma.com/sitemap.xml)
+
+## Optional
+- [Privacy policy · Aurora Alma](https://auroraalma.com/en/privacy.html)
+- [Terms of use · Aurora Alma](https://auroraalma.com/en/terms.html)
+- [Política de privacidad · Aurora Alma](https://auroraalma.com/es/privacidad.html)
+- [Condiciones de uso · Aurora Alma](https://auroraalma.com/es/condiciones.html)
