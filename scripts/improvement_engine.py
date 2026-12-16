@@ -51,20 +51,33 @@ def safe(item, max_len=170):
     return 8 <= len(es) <= max_len and 8 <= len(en) <= max_len and not FORBIDDEN.search(es + " " + en)
 
 
+# Modelos de Gemini en orden (Google retira modelos para cuentas nuevas: 404). GEMINI_MODELS (separados por comas) los cambia.
+MODELOS_GEMINI = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"]
+
+
 def gemini(prompt):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         return None
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"},
     }).encode()
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        out = json.load(r)
-    return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
+    ultimo = None
+    for model in list(dict.fromkeys([m.strip() for m in [os.environ.get("GEMINI_MODEL", "")] + os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()]
+                         + MODELOS_GEMINI)):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                out = json.load(r)
+        except urllib.error.HTTPError as ex:
+            if ex.code in (400, 403, 404, 429, 500, 503):
+                ultimo = ex
+                continue  # modelo retirado, sin cuota u ocupado: el siguiente
+            raise
+        return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
+    raise ultimo or RuntimeError("Gemini sin modelos")
 
 
 def grow_content(today, changes):
