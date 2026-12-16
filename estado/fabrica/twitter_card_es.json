@@ -1,0 +1,23 @@
+{
+ "estado": "aviso",
+ "resumen": "13 paginas sin twitter:card en es",
+ "acciones": [
+  "Anadir <meta name=twitter:card content=summary_large_image>"
+ ],
+ "muestra": [
+  "es/988-en-espanol.html",
+  "es/ansiedad.html",
+  "es/ayudar-a-alguien.html",
+  "es/condiciones.html",
+  "es/cookies.html",
+  "es/duelo.html",
+  "es/estres.html",
+  "es/index.html"
+ ],
+ "n": 13,
+ "segundos": 0.0,
+ "rol": "Jefa de SEO",
+ "motor": "twitter_card_es",
+ "fecha": "2026-12-16",
+ "firma": "— Equipo de Motores · Aurora Alma, Jefa de SEO"
+}

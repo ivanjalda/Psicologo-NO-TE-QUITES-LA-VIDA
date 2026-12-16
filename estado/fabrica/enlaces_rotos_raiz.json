@@ -1,0 +1,19 @@
+{
+ "estado": "aviso",
+ "resumen": "4 enlaces internos rotos en (raíz)",
+ "acciones": [
+  "Corregir o quitar los enlaces que apuntan a páginas que no existen"
+ ],
+ "muestra": [
+  "index.html -> ${x.source}",
+  "index.html -> ${b.link}",
+  "index.html -> ${href}",
+  "index.html -> ${"
+ ],
+ "n": 4,
+ "segundos": 0.0,
+ "rol": "Ingeniería Web",
+ "motor": "enlaces_rotos_raiz",
+ "fecha": "2026-12-16",
+ "firma": "— Equipo de Motores · Aurora Alma, Ingeniería Web"
+}

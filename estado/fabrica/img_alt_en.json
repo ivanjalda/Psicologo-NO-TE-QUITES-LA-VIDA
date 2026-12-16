@@ -1,0 +1,23 @@
+{
+ "estado": "aviso",
+ "resumen": "12 páginas con imágenes sin alt en en",
+ "acciones": [
+  "Añadir un alt descriptivo a cada <img> (accesibilidad y SEO de imágenes)"
+ ],
+ "muestra": [
+  "en/anxiety-relief.html (1 sin alt)",
+  "en/cant-sleep.html (1 sin alt)",
+  "en/cookies.html (1 sin alt)",
+  "en/crisis-hotlines.html (1 sin alt)",
+  "en/feeling-down.html (1 sin alt)",
+  "en/grief-support.html (1 sin alt)",
+  "en/help-someone-in-crisis.html (1 sin alt)",
+  "en/index.html (1 sin alt)"
+ ],
+ "n": 12,
+ "segundos": 0.0,
+ "rol": "Ingeniería Web",
+ "motor": "img_alt_en",
+ "fecha": "2026-12-16",
+ "firma": "— Equipo de Motores · Aurora Alma, Ingeniería Web"
+}

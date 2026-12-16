@@ -1,0 +1,23 @@
+{
+ "estado": "aviso",
+ "resumen": "12 enlaces internos rotos en en",
+ "acciones": [
+  "Corregir o quitar los enlaces que apuntan a páginas que no existen"
+ ],
+ "muestra": [
+  "en/anxiety-relief.html -> sms:988",
+  "en/cant-sleep.html -> sms:988",
+  "en/cookies.html -> sms:988",
+  "en/crisis-hotlines.html -> sms:988",
+  "en/feeling-down.html -> sms:988",
+  "en/grief-support.html -> sms:988",
+  "en/help-someone-in-crisis.html -> sms:988",
+  "en/index.html -> sms:988"
+ ],
+ "n": 12,
+ "segundos": 0.0,
+ "rol": "Ingeniería Web",
+ "motor": "enlaces_rotos_en",
+ "fecha": "2026-12-16",
+ "firma": "— Equipo de Motores · Aurora Alma, Ingeniería Web"
+}

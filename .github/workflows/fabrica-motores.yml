@@ -1,0 +1,51 @@
+name: Fábrica de motores
+
+# Cada noche: prueba los motores, crea los próximos que falten (hasta 200) y los pasa todos.
+# Gratis (GitHub Actions). Solo lectura: no toca pagos ni publica nada. Repositorio público: nunca imprime secretos.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+    inputs:
+      cuantos:
+        description: "Cuántos motores nuevos crear ahora (1-15)"
+        required: false
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica-motores
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  FABRICA_MAX: ${{ inputs.cuantos }}
+
+jobs:
+  fabrica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probar los motores (si algo falla, no se publica)
+        run: python motores/pruebas.py
+      - name: Fabricar los motores nuevos de esta noche
+        run: python scripts/fabrica_motores.py
+      - name: Pasar todos los motores (estado del día)
+        run: python motores/ejecutar.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A motores estado data
+          git diff --cached --quiet && exit 0
+          git commit -m "Fábrica de motores: motores nuevos y revisión diaria"
+          for i in 1 2 3; do git pull --rebase -X ours && git push && exit 0; git rebase --abort 2>/dev/null; sleep 6; done
+          exit 1

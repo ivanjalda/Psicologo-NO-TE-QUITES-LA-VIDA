@@ -1,0 +1,23 @@
+{
+ "estado": "aviso",
+ "resumen": "25 páginas públicas no están en el sitemap",
+ "acciones": [
+  "Añadir al sitemap.xml las páginas que faltan"
+ ],
+ "muestra": [
+  "en/anxiety-relief.html",
+  "en/cant-sleep.html",
+  "en/cookies.html",
+  "en/crisis-hotlines.html",
+  "en/feeling-down.html",
+  "en/grief-support.html",
+  "en/help-someone-in-crisis.html",
+  "en/index.html"
+ ],
+ "n": 25,
+ "segundos": 0.0,
+ "rol": "Jefa de SEO",
+ "motor": "sitemap_cobertura",
+ "fecha": "2026-12-16",
+ "firma": "— Equipo de Motores · Aurora Alma, Jefa de SEO"
+}

@@ -1,0 +1,17 @@
+{
+ "estado": "aviso",
+ "resumen": "2 paginas con texto de relleno o pendiente en es",
+ "acciones": [
+  "Sustituir el texto de relleno por contenido real"
+ ],
+ "muestra": [
+  "es/privacidad.html",
+  "es/telefonos-de-crisis.html"
+ ],
+ "n": 2,
+ "segundos": 0.0,
+ "rol": "Jefa de SEO",
+ "motor": "sin_placeholder_es",
+ "fecha": "2026-12-16",
+ "firma": "— Equipo de Motores · Aurora Alma, Jefa de SEO"
+}
