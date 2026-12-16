@@ -3,7 +3,7 @@
  "repo": "Psicologo-NO-TE-QUITES-LA-VIDA",
  "director": "comun",
  "director_version": 1,
- "actualizado": "2026-12-16T05:52:29+00:00",
+ "actualizado": "2026-12-16T17:03:05+00:00",
  "dominio": "auroraalma.com",
  "web": {
   "responde": true,
@@ -47,24 +47,24 @@
   ]
  },
  "ejecuciones": {
+  "telegram_bot.yml": {
+   "resultado": "success",
+   "fecha": "2026-12-16T10:08:32Z",
+   "fallos_recientes": 0
+  },
+  "director-yarvis.yml": {
+   "resultado": "success",
+   "fecha": "2026-12-16T05:52:36Z",
+   "fallos_recientes": 0
+  },
   "mind_update.yml": {
    "resultado": "success",
    "fecha": "2026-12-16T02:15:19Z",
    "fallos_recientes": 0
   },
-  "telegram_bot.yml": {
-   "resultado": "success",
-   "fecha": "2026-12-15T22:52:05Z",
-   "fallos_recientes": 0
-  },
   "c16-seo-diario.yml": {
    "resultado": "success",
    "fecha": "2026-12-15T15:34:24Z",
-   "fallos_recientes": 0
-  },
-  "director-yarvis.yml": {
-   "resultado": "success",
-   "fecha": "2026-12-15T11:58:10Z",
    "fallos_recientes": 0
   }
  },
