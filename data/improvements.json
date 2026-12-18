@@ -135,10 +135,18 @@
       ],
       "score": 78,
       "content": 54
+    },
+    {
+      "date": "2026-12-18",
+      "changes": [
+        "portada renovada: tema «psiquiatria», hábito «sueno» y reflexión nueva"
+      ],
+      "score": 78,
+      "content": 54
     }
   ],
-  "updated": "2026-12-17 12:54 UTC",
-  "featured": "duelo",
+  "updated": "2026-12-18 12:35 UTC",
+  "featured": "psiquiatria",
   "ai_active": false,
   "totals": {
     "mantras": 12,
