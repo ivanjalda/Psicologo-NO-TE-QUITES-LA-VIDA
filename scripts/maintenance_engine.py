@@ -11,6 +11,7 @@ Guarda lo que ha hecho en data/maintenance_log.json.
 """
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import urllib.request
@@ -61,10 +62,34 @@ def safety_problems(text):
     return missing, unsafe
 
 
+def js_errors(text):
+    """Comprueba con Node que los programas de la portada no tienen errores de sintaxis.
+    Un error así para el chat y la detección de crisis (pasó el 14/12/2026).
+    Devuelve None si Node no está instalado (entonces no bloquea)."""
+    import shutil
+    import subprocess
+    import tempfile
+    node = shutil.which("node")
+    if not node:
+        return None
+    bloques = [b for b in re.findall(r"(?is)<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", text) if b.strip()]
+    errores = 0
+    for b in bloques:
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+            f.write(b)
+            ruta = f.name
+        try:
+            if subprocess.run([node, "--check", ruta], capture_output=True, timeout=30).returncode != 0:
+                errores += 1
+        finally:
+            os.unlink(ruta)
+    return errores
+
+
 def valid_index(text):
     missing, unsafe = safety_problems(text)
     return (all(m in text for m in INDEX_MARKERS) and text.strip().endswith("</html>")
-            and not missing and not unsafe)
+            and not missing and not unsafe and not js_errors(text))
 
 
 def restore(path, check):

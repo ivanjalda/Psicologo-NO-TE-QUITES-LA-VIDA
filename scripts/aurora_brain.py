@@ -26,10 +26,10 @@ def norm(text):
 
 RULES = [
     (re.compile(r"(ansi|nervios|p[aá]nico|agobi|anxi|panic|nervous|stress|estr[eé]s)", re.I), "anx"),
-    (re.compile(r"(trist|deprim|vac[ií]o|llorar|sin ganas|sad|depress|empty|cry|hopeless)", re.I), "sad"),
+    (re.compile(r"(trist|deprim|vac[ií]o|llorar|sin ganas|no estoy bien|no me siento bien|estoy mal|me siento mal|fatal|sad|depress|empty|cry|hopeless|not (ok|okay|good|well|fine)|feel (bad|awful|terrible))", re.I), "sad"),
     (re.compile(r"(dormir|insomn|sue[ñn]o|sleep|insomnia|awake)", re.I), "sleep"),
     (re.compile(r"(solo|sola|soledad|nadie|alone|lonely|nobody)", re.I), "alone"),
-    (re.compile(r"(gracias|mejor|bien|thank|better|good)", re.I), "thanks"),
+    (re.compile(r"(gracias|ya estoy mejor|me siento mejor|estoy mucho mejor|thank|feel better|i'?m better|feeling better)", re.I), "thanks"),
 ]
 
 TEXT = {

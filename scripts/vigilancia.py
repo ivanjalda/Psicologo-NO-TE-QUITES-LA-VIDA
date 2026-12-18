@@ -612,6 +612,22 @@ def seo01():
     return ("aviso", "; ".join(mal[:5])) if mal else ("ok", f"{len(paginas())} páginas completas para Google")
 
 
+@motor("SEG-14", "seguridad", "El programa de la portada funciona (sin errores de JavaScript)")
+def seg14():
+    import maintenance_engine as me
+    n = me.js_errors(leer("index.html"))
+    if n is None:
+        return "ok", "se comprueba en GitHub (aquí no hay Node)"
+    return ("fallo", f"{n} bloques con errores: el chat y la detección de crisis no funcionarían") if n else ("ok", "chat y detección de crisis operativos")
+
+
+@motor("SEG-15", "seguridad", "Ninguna IA reescribe la portada sin revisión")
+def seg15():
+    aut = (jload("yarvis/negocio.json", {}) or {}).get("autonomia", {})
+    mal = [k for k in ("mejora_diaria", "arreglos_automaticos") if aut.get(k) in (True, "si")]
+    return ("fallo", "YARVIS puede cambiar la web sola: " + ", ".join(mal)) if mal else ("ok", "las mejoras de IA esperan revisión")
+
+
 # ------------------------------------------------------------------ informe
 
 def main():
