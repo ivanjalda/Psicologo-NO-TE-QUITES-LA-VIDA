@@ -157,7 +157,53 @@ def daily(state):
     print("Mensajes diarios enviados:", sent)
 
 
+PAUSA = (
+    "🌅 Aurora Alma\n\n"
+    "Si estás en peligro ahora, llama ya:\n"
+    "🇺🇸 988 (llamada o SMS, también en español) · 🇪🇸 024 · 🚨 Emergencias 112 / 911\n\n"
+    "El chat de Aurora en Telegram está en pausa mientras lo mejoramos. "
+    "Puedes hablar con Aurora gratis y sin registro en https://auroraalma.com\n\n"
+    "— — —\n\n"
+    "If you are in danger right now, call now:\n"
+    "🇺🇸 988 (call or text) · 🇪🇸 024 · 🚨 Emergency 112 / 911\n\n"
+    "Aurora's Telegram chat is paused while we improve it. "
+    "You can talk to Aurora for free, no sign-up, at https://auroraalma.com/?lang=en\n\n"
+    "Aurora es una asistente automática, no un servicio médico. · Aurora is an automatic assistant, not a medical service."
+)
+
+
+def contestador_seguro():
+    """Bot CERRADO: a cada mensaje privado contesta con los teléfonos de crisis y la web.
+    No guarda nada: ni nombres, ni mensajes, ni identificadores. Solo confirma a Telegram
+    los mensajes ya contestados para no repetirlos."""
+    res = api("getUpdates", timeout=0, allowed_updates='["message"]')
+    ups = res.get("result", []) if isinstance(res, dict) else []
+    vistos = set()
+    for upd in ups:
+        chat = (upd.get("message") or {}).get("chat") or {}
+        if chat.get("type") == "private" and chat.get("id") not in vistos:
+            vistos.add(chat.get("id"))
+            say(str(chat["id"]), PAUSA)
+    if ups:
+        api("getUpdates", offset=ups[-1]["update_id"] + 1, timeout=0, limit=1)
+    print(f"Contestador seguro: {len(vistos)} personas recibieron los teléfonos de ayuda (no se guarda ningún dato).")
+
+
 def main():
+    # SEGURIDAD: el bot personal NO se abre al público hasta pasar la revisión de seguridad
+    # y con permiso expreso del dueño. Además, los datos de los usuarios solo pueden guardarse
+    # en un almacenamiento privado (nunca en GitHub, tampoco en su caché).
+    abierto = os.environ.get("AURORA_TELEGRAM_ABIERTO", "").strip().lower() == "si"
+    almacen = os.environ.get("AURORA_ALMACEN_PRIVADO", "").strip()
+    if not abierto or not almacen or "--daily" in sys.argv:
+        if not TOKEN:
+            print("Telegram sin configurar (falta TELEGRAM_BOT_TOKEN). No se hace nada.")
+            return
+        if "--daily" in sys.argv:
+            print("Saludo diario apagado mientras el chat esté cerrado.")
+            return
+        contestador_seguro()
+        return
     if not TOKEN:
         print("Telegram sin configurar todavía (falta TELEGRAM_BOT_TOKEN). No se hace nada.")
         return

@@ -11,6 +11,7 @@ Guarda lo que ha hecho en data/maintenance_log.json.
 """
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import urllib.request
@@ -29,6 +30,12 @@ JSON_LISTS = {
     "data/daily_pills.json": "pills", "data/mantras.json": "mantras", "data/reflections.json": "reflections",
 }
 INDEX_MARKERS = ["setLang", "crisis_lines", "Aurora", "openLines", "auroraFab"]
+# Seguridad (Aurora Alma): estas piezas tienen que estar SIEMPRE en la web.
+SAFETY_MARKERS = ['class="sos"', 'href="tel:988"', 'href="tel:024"', 'href="tel:112"', 'href="tel:911"',
+                  "CRISIS_REGEX", "URGENT_REGEX", "showCrisis", "no es una persona", "not a person"]
+# Frases que nunca deben aparecer (promesas, diagnósticos o consejos peligrosos).
+UNSAFE_PHRASES = ["prométeme", "promise me", "no puede matarte", "cannot kill you", "can't kill you",
+                  "te diagnostico", "tu diagnóstico es", "your diagnosis is", "toma esta dosis", "take this dose"]
 
 
 def git(*args):
@@ -48,8 +55,41 @@ def valid_json(text, key=None):
     return key == "stories" or len(items) > 0
 
 
+def safety_problems(text):
+    low = text.lower()
+    missing = [m for m in SAFETY_MARKERS if m not in text]
+    unsafe = [p for p in UNSAFE_PHRASES if p in low]
+    return missing, unsafe
+
+
+def js_errors(text):
+    """Comprueba con Node que los programas de la portada no tienen errores de sintaxis.
+    Un error así para el chat y la detección de crisis (pasó el 14/12/2026).
+    Devuelve None si Node no está instalado (entonces no bloquea)."""
+    import shutil
+    import subprocess
+    import tempfile
+    node = shutil.which("node")
+    if not node:
+        return None
+    bloques = [b for b in re.findall(r"(?is)<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", text) if b.strip()]
+    errores = 0
+    for b in bloques:
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+            f.write(b)
+            ruta = f.name
+        try:
+            if subprocess.run([node, "--check", ruta], capture_output=True, timeout=30).returncode != 0:
+                errores += 1
+        finally:
+            os.unlink(ruta)
+    return errores
+
+
 def valid_index(text):
-    return all(m in text for m in INDEX_MARKERS) and text.strip().endswith("</html>")
+    missing, unsafe = safety_problems(text)
+    return (all(m in text for m in INDEX_MARKERS) and text.strip().endswith("</html>")
+            and not missing and not unsafe and not js_errors(text))
 
 
 def restore(path, check):
@@ -112,9 +152,21 @@ def main():
                 sha = restore("index.html", valid_index)
                 (fixed if sha else warnings).append(f"index.html: {'incompleto, restaurado (' + sha + ')' if sha else 'incompleto y sin copia buena'}")
 
+    if os.path.exists(index):
+        with open(index, encoding="utf-8") as f:
+            missing, unsafe = safety_problems(f.read())
+        for m in missing:
+            warnings.append(f"SEGURIDAD: falta en la web «{m}»")
+        for u in unsafe:
+            warnings.append(f"SEGURIDAD: frase no permitida en la web «{u}»")
+
     try:
         with open(os.path.join(DATA, "crisis_lines.json"), encoding="utf-8") as f:
             lines = json.load(f)["lines"]
+        tels = {x.get("tel") for x in lines}
+        for must in ("988", "024"):
+            if must not in tels:
+                warnings.append(f"SEGURIDAD: falta la línea de crisis {must}")
         bad = [x.get("country", "?") for x in lines if not x.get("phone") or not x.get("tel")]
         if bad:
             warnings.append("Teléfonos incompletos: " + ", ".join(bad))

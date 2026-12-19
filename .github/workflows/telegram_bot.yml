@@ -1,4 +1,9 @@
-name: Aurora en Telegram (responde mensajes)
+name: Aurora en Telegram (contestador seguro)
+
+# SEGURIDAD: el chat personal de Telegram está CERRADO al público hasta la revisión de
+# seguridad y el permiso expreso del dueño. Mientras tanto, a quien escriba se le contesta
+# al momento con los teléfonos de crisis (988, 024, 112, 911) y la web, sin guardar ningún dato.
+# Nada de caché de GitHub: los datos de usuarios nunca se guardan en GitHub.
 
 on:
   schedule:
@@ -18,19 +23,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Recuperar la lista privada de Telegram
-        uses: actions/cache/restore@v4
-        with:
-          path: .state
-          key: aurora-tg-${{ github.run_id }}
-          restore-keys: aurora-tg-
-      - name: Contestar a cada persona
+      - name: Contestar con los teléfonos de ayuda (sin guardar datos)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          AURORA_TELEGRAM_ABIERTO: ${{ vars.AURORA_TELEGRAM_ABIERTO }}
+          AURORA_ALMACEN_PRIVADO: ${{ secrets.AURORA_ALMACEN_PRIVADO }}
         run: python3 scripts/telegram_bot.py
-      - name: Guardar la lista privada de Telegram
-        if: always() && hashFiles('.state/telegram_state.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .state
-          key: aurora-tg-${{ github.run_id }}-r

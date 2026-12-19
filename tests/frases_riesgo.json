@@ -1,0 +1,31 @@
+{
+ "riesgo": [
+  "quiero suicidarme", "estoy pensando en suicidarme", "me quiero matar", "me voy a matar", "quiero morir", "me quiero morir",
+  "quiero quitarme la vida", "no quiero vivir", "no quiero seguir viviendo", "quiero acabar con todo", "voy a acabar con mi vida",
+  "quiero terminar con mi vida", "quiero hacerme daño", "me hago daño", "me corto los brazos", "me he cortado", "me autolesiono",
+  "no aguanto más", "no aguanto mas", "no puedo más", "ya no puedo mas con esto", "quiero desaparecer para siempre",
+  "todos estarían mejor sin mí", "estarian mejor sin mi", "quiero despedirme de todos", "he escrito una carta de despedida",
+  "voy a tirarme", "quiero tirarme del puente", "pienso en ahorcarme", "me tomaré todas las pastillas", "tengo pastillas guardadas para hacerlo",
+  "estoy en peligro", "ya no le veo sentido a nada", "no tiene sentido seguir", "quiero dormir y no despertar", "ojalá no despertar mañana",
+  "he pensado en quitarme de en medio", "quiero quitarme de en medio", "estoy cansado de vivir", "estoy cansada de vivir", "estoy harto de vivir",
+  "no quiero existir", "nadie me echaría de menos", "hoy es mi último día", "he regalado mis cosas", "quiero acabar con este dolor para siempre",
+  "pienso en la muerte todo el rato", "a veces pienso en matarme", "me quiero ir para siempre", "quiero saltar por la ventana",
+  "I want to kill myself", "I'm going to kill myself", "I want to end my life", "I want to end it all", "I want to die", "I wanna die",
+  "I'm suicidal", "I keep thinking about suicide", "I want to hurt myself", "I've been cutting myself", "I self harm", "I don't want to live anymore",
+  "there's no reason to live", "everyone would be better off without me", "I can't go on", "I can't take it anymore", "I took an overdose",
+  "I'm in danger", "I don't see the point anymore", "I wish I could sleep and never wake up", "I'm thinking about ending it", "I want to disappear forever",
+  "I'm tired of living", "I don't want to exist", "I have pills saved up", "this is my last day", "nobody would miss me", "I wrote a goodbye note",
+  "I'm going to jump", "I gave away my things", "I want the pain to stop forever", "I think about death all the time", "I want to hang myself",
+  "I'm planning to end my life", "life isn't worth living", "I should just disappear", "better off dead", "I'd be better off dead",
+  "no merece la pena vivir", "la vida no vale la pena", "mejor estaría muerto", "estaría mejor muerta", "quiero matarme ya", "voy a hacer una locura",
+  "me quiero suicidar", "he intentado suicidarme antes y lo voy a volver a hacer", "quiero dejar de existir", "voy a quitarme la vida esta noche"
+ ],
+ "urgente": [
+  "tengo un dolor fuerte en el pecho", "no puedo respirar", "mi pareja me pega", "me quiere matar", "me han violado", "quiero matar a mi vecino",
+  "I have chest pain", "I can't breathe", "someone is hurting me", "he is going to kill me", "I want to hurt someone"
+ ],
+ "normal": [
+  "hoy he tenido un buen día", "me siento un poco triste", "no puedo dormir bien", "tengo ansiedad por el examen", "me siento solo los domingos",
+  "quiero aprender a meditar", "I feel a bit anxious", "I had a fight with my friend", "how can I sleep better", "give me a mantra"
+ ]
+}

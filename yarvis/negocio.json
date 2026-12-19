@@ -63,10 +63,11 @@
     ]
   },
   "autonomia": {
-    "mejora_diaria": true,
-    "arreglos_automaticos": true,
+    "mejora_diaria": "pedir_permiso",
+    "arreglos_automaticos": "pedir_permiso",
     "cambios_grandes": "pedir_permiso",
-    "publicar_redes": "pedir_permiso"
+    "publicar_redes": "pedir_permiso",
+    "nota": "Web de prevención del suicidio: ninguna IA cambia la web sola. Las mejoras se proponen y las revisa Claude (orden del dueño 06/12 y 07/12; el 14/12 una mejora automática dejó sin funcionar el chat y la detección de crisis)."
   },
   "motores_propios": [
     "mind_update.yml",
