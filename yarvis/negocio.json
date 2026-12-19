@@ -32,14 +32,15 @@
       "precio": 5,
       "moneda": "EUR",
       "periodo": "mes",
-      "enlace_pago": "mailto:community16jalda@gmail.com?subject=Quiero%20Premium%20-%20Aurora%20Alma"
+      "enlace_pago": ""
     },
     {
       "nombre": "Aurora en tu Telegram",
       "precio": 0,
       "moneda": "EUR",
       "periodo": "",
-      "enlace_pago": ""
+      "enlace_pago": "",
+      "estado": "cerrado hasta permiso del dueño"
     }
   ],
   "enlaces_pago": [],
@@ -48,13 +49,13 @@
     "en"
   ],
   "paises": [
+    "Estados Unidos",
     "España",
     "México",
-    "Argentina",
-    "Estados Unidos"
+    "Argentina"
   ],
   "publico": "Público general que busca apoyo emocional, herramientas para la ansiedad o recursos de salud mental.",
-  "llamada_a_la_accion": "Avísame cuando abra",
+  "llamada_a_la_accion": "Habla con Aurora",
   "objetivo_mensual_eur": null,
   "stripe": {
     "productos": [],
@@ -73,5 +74,23 @@
     "telegram_bot.yml"
   ],
   "creada": "2026-12-04",
-  "revisada_por_dueno": false
+  "revisada_por_dueno": false,
+  "contacto": "info@auroraalma.com",
+  "correo_redes": "social@auroraalma.com",
+  "seguridad": {
+    "prioridad": "absoluta",
+    "telefonos_crisis_siempre_visibles": [
+      "988 (EE. UU.)",
+      "024 (España)",
+      "112",
+      "911"
+    ],
+    "protocolo_riesgo": "paso inmediato a ayuda humana (llamar o escribir) antes de cualquier otra respuesta",
+    "sin_diagnosticos_ni_recetas": true,
+    "datos": "solo con consentimiento; conversaciones no se guardan; Mi espacio solo en el dispositivo del usuario; nunca en GitHub",
+    "asistente_con_memoria": "preparado y cerrado (docs/CHAT-DIARIO.md); se abre solo con permiso del dueño",
+    "telegram_personal": "cerrado hasta permiso del dueño y almacenamiento privado",
+    "revision_obligatoria": "maintenance_engine.py restaura la última versión segura si falta un teléfono de crisis o aparece una frase peligrosa",
+    "cambios_web_por_motores_externos": "pedir_permiso"
+  }
 }
